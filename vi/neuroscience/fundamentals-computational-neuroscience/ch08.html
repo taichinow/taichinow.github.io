@@ -40,8 +40,8 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <div class="reader-topnav"><a href="index.html">&#8592; Mục lục</a><div class="nav-links"><a href="/vi/">Trang chủ</a> · <a href="/vi/neuroscience/">Thần Kinh Học</a></div></div><div class="wrap"><div class="crumb"><a href="/vi/">Trang chủ</a> &#8250; <a href="/vi/neuroscience/">Thần Kinh Học</a> &#8250; Nền Tảng Khoa Học Thần Kinh Tính Toán</div>
 <div class="book-cover-banner"><div class="cover-art"><img src="img/cover.jpg" alt="Nền Tảng Khoa Học Thần Kinh Tính Toán — Thomas P. Trappenberg"></div>
 <div class="book-meta-details"><h1>Nền Tảng Khoa Học Thần Kinh Tính Toán</h1><p class="sub"><em>Fundamentals of Computational Neuroscience (3rd Ed.)</em> — Thomas P. Trappenberg (Oxford University Press, 2023). Bản dịch tiếng Việt toàn văn.</p>
-<div class="tocbar"><a class="primary-btn" href="ch01.html">&#128214; Bắt đầu đọc &#8594;</a><a href="full.html">&#128214; Đọc toàn bộ trong một trang</a><a href="https://raw.githubusercontent.com/taichikb/taichinow-media/main/assets/pdf/neuroscience/fundamentals-computational-neuroscience.pdf" target="_blank" rel="noopener" download>&#11015; Tải PDF gốc</a></div></div></div><h2 class="chapter-title">Phần III · Chương 7 — Mạng ánh xạ truyền thẳng</h2><div class="reader-body"><h3>III</h3>
-<h3>Mạng nơ-ron</h3>
+<div class="tocbar"><a class="primary-btn" href="ch01.html">&#128214; Bắt đầu đọc &#8594;</a><a href="full.html">&#128214; Đọc toàn bộ trong một trang</a><a href="https://raw.githubusercontent.com/taichikb/taichinow-media/main/assets/pdf/neuroscience/fundamentals-computational-neuroscience.pdf" target="_blank" rel="noopener" download>&#11015; Tải PDF gốc</a></div></div></div><h2 class="chapter-title">Phần III · Chương 7 — Mạng ánh xạ truyền thẳng</h2><div class="reader-body">
+
 <h2>7 Mạng ánh xạ truyền thẳng</h2>
 <p>Trong chương này, chúng ta sẽ khám phá khả năng của các mạng nơ-ron cơ bản truyền đầu vào từ một tầng đầu vào qua các tầng nút ẩn khả dĩ đến tầng đầu ra. Chúng ta sẽ chứng minh rằng những mạng nơ-ron như vậy có thể thực hiện các hàm ánh xạ. Các biểu diễn nơ-ron dạng ánh xạ đóng vai trò quan trọng trong nhiều quá trình của não bộ và đã thống trị các mô hình trong khoa học nhận thức dưới dạng perceptron đa tầng. Chúng ta bắt đầu khám phá tác động của việc lựa chọn các giá trị phù hợp cho trọng số synap thông qua các thuật toán học. Mặc dù các mạng truyền thẳng một mình không đủ để giải thích các chức năng nhận thức, nhưng chúng là một thành phần quan trọng của quá trình xử lý thông tin kiểu não bộ và đã đóng góp rất lớn vào hiểu biết của chúng ta về các hệ thống thích nghi. Chương này bao gồm một số ôn tập về các khái niệm học máy và các phát triển gần đây hơn như học sâu. Những kỹ thuật như vậy ngày càng trở nên quan trọng đối với các ứng dụng công nghiệp cũng như việc phân tích dữ liệu khoa học thần kinh. Tuy nhiên, chúng ta sẽ tập trung chủ yếu vào mối liên hệ của chúng với quá trình xử lý thông tin kiểu não bộ.</p>
 <p>7.1 Học biểu diễn sâu</p>
@@ -51,7 +51,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Hãy thảo luận ví dụ về việc nhận dạng số ‘2’ viết tay như minh họa ở phía bên trái của Hình 7.1. Bước đầu tiên hướng tới nhận thức chữ cái này là đưa tín hiệu vào não. Điều này được thực hiện bởi một cảm biến quang học gọi là mắt với các tế bào thụ cảm ánh sáng có khả năng chuyển đổi ánh sáng chiếu lên võng mạc thành các tín hiệu được truyền đến não. Chúng ta xấp xỉ quá trình này bằng một võng mạc mô hình số hóa đơn giản hóa chỉ gồm 12 · 12 = 144 tế bào thụ cảm ánh sáng. Mỗi tế bào thụ cảm ánh sáng này truyền một tín hiệu có giá trị 1 nếu vùng được bao phủ bởi thụ thể (trường tiếp nhận của nó) bị hình ảnh che phủ với một tỷ lệ phần trăm nhất định. Bằng cách này, chúng ta thu được phiên bản số hóa của hình ảnh như minh họa ở phía bên phải của Hình 7.1.</p>
 <p>Hình 7.1 (Trái) Một phiên bản in của số 2 và (phải) một phiên bản nhị phân của cùng chữ cái đó sử dụng lưới 12 × 12.</p>
 <p>Mô hình này chắc chắn là một phép xấp xỉ thô sơ của mắt người. Độ phân giải trong võng mạc người cao hơn nhiều; một võng mạc điển hình có khoảng 125 triệu tế bào thụ cảm ánh sáng. Ngoài ra, các thụ thể trong võng mạc người không phân bố đồng đều như trong ví dụ của chúng ta, mà có mật độ cao nhất ở trung tâm của thị trường gọi là điểm vàng (fovea). Thêm vào đó, ai cũng biết rằng quá trình xử lý tín hiệu tinh vi hơn nhiều diễn ra trong mắt người thông qua một số tầng nơ-ron với các nơ-ron chuyên biệt và mô hình kết nối phức tạp trước khi tín hiệu rời khỏi mắt qua sợi trục của các tế bào hạch. Tuy nhiên, mô hình thô sơ này đơn giản chỉ nhằm minh họa ý tưởng về một biểu diễn cơ bản.</p>
-<p>0 1 2 3 4 5 6 7 8 9</p>
+
 <p>Hình 7.2 Một mạng nơ-ron sâu (tương đối) cho bài toán chuẩn nhận dạng chữ số viết tay MNIST.</p>
 <p>Một vectơ hoặc mảng đặc trưng cảm giác là đầu vào cần thiết cho bất kỳ hệ thống nhận dạng đối tượng nào. Với đầu vào cảm giác đã cho, chúng ta có thể phát biểu bài toán nhận dạng ký tự như quá trình ánh xạ vectơ đặc trưng cảm giác này thành một vectơ mới biểu diễn ý nghĩa của đối tượng, y dưới dạng f : x ∈Sn</p>
 <p>1 →y ∈Sm 2 , (7.1) trong đó n là số chiều của không gian đặc trưng cảm giác (n = 144 trong ví dụ của chúng ta), và m là số chiều của không gian biểu diễn đối tượng ngữ nghĩa (m = 8 nếu chúng ta xét phép biến đổi sang mã ASCII). S1 và S2 là các tập hợp các giá trị khả dĩ cho từng thành phần riêng lẻ của các vectơ. Ví dụ, các thành phần của vectơ có thể bao gồm các giá trị nhị phân (S = [0, 1]), các giá trị rời rạc (S = N), hoặc các giá trị thực (S = R) chẳng hạn như tốc độ phát xung của nơ-ron. Ví dụ OCR của chúng ta là một ánh xạ từ vectơ đặc trưng nhị phân sang vectơ nhị phân của mã ASCII. Hoặc, như được minh họa trong Hình 7.2, có thể là một vectơ với các thành phần mà sự kích hoạt của một thành phần duy nhất sẽ chỉ ra một con số cụ thể như minh họa ở bên phải trong Hình 7.2. Trong não, đây sẽ là mẫu phát xung cảm giác của các nơ-ron võng mạc dẫn đến có thể là các mẫu phát xung của nơ-ron vận động gây ra phản ứng vật lý là phát âm ý nghĩa của con số trực quan đó.</p>
@@ -59,9 +59,9 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Ngày nay, việc sử dụng nhiều tầng ẩn trong các ứng dụng của mạng ánh xạ như vậy, chẳng hạn như trong thị giác máy tính, đã trở nên phổ biến. Đây là lý do tại sao các phương pháp như vậy trong AI ngày nay được gọi là học sâu (deep learning). Việc mở rộng quy mô mạng với nhiều tầng và số lượng lớn nơ-ron ở mỗi tầng đã từng là thách thức trong nhiều năm vì chi phí tính toán của các mô phỏng như vậy tăng lên đáng kể khi kích thước mạng tăng. Hơn nữa, số lượng tham số trong mô hình như vậy cũng tăng lên đáng kể, đòi hỏi phải tăng số lượng mẫu huấn luyện để ngăn ngừa hiện tượng quá khớp (overfitting). Tiến bộ vượt bậc trong vài năm qua là nhờ sự kết hợp của nhiều yếu tố, trong số đó có sự sẵn có của các tập huấn luyện lớn, việc triển khai hiệu quả các mạng như vậy trên Bộ xử lý Đồ họa (GPU), và những tiến bộ trong các kỹ thuật chính quy hóa (regularization) để ngăn ngừa quá khớp. Thành công của học sâu có thể được quy cho thực tế là rất nhiều bài toán có cấu trúc phân cấp vốn có, giống như nhận dạng đối tượng nơi các đối tượng được tạo thành từ việc kết hợp các đặc trưng cơ bản. Một cách hay để nghĩ về học sâu là nó chủ yếu nói về việc học các biểu diễn. Điều này sau đó cho phép một phép biến đổi khó được chia nhỏ thành các phép biến đổi đơn giản hơn như được chỉ ra trong Hình 7.2.</p>
 <p>Để thảo luận về cách học biểu diễn và xây dựng một hệ thống nhận dạng, chúng ta bắt đầu với hệ thống nhỏ nhất có thể gọi là perceptron, thứ thậm chí không có tầng ẩn nào. Sau đó chúng ta chuyển sang perceptron đa tầng có các nút ẩn, và cuối cùng tổng quát hóa điều này lên nhiều tầng hơn cũng như các phép toán được sửa đổi đôi chút cho mỗi tầng như thường thấy trong các ứng dụng học sâu. Chuỗi các phép toán tổng quát với những mạng như vậy do đó khá trực tiếp. Mỗi nút nhận ở mỗi tầng lấy một tổ hợp các giá trị kích hoạt của tầng trước đó, hãy gọi chúng là ri,j cho nút thứ j ở tầng i, để xác định giá trị kích hoạt của chúng,</p>
 <h3>Hàm kích hoạt nơ-ron: ri+1,j = f(ri; w, ). (7.2)</h3>
-<p>Ví dụ, các mạng cơ bản được thảo luận tiếp theo đơn giản chỉ cộng từng thành phần w1 r out g</p>
+<p>Ví dụ, các mạng cơ bản được thảo luận tiếp theo đơn giản chỉ cộng từng thành phần</p>
 <h3>Σ</h3>
-<p>w2 r2 in</p>
+
 <p>Hình 7.3 Nút quần thể đơn giản với hai kênh đầu vào đóng vai trò là một perceptron mô hình cho không gian đặc trưng hai chiều.</p>
 <p>hoạt động của các nút trước đó với các giá trị trọng số tương ứng và có thể thêm một tính phi tuyến vào đầu vào ròng này. Đây là hàm kích hoạt của một nơ-ron. Nhiệm vụ chính sau đó là tìm các tham số w sao cho đầu ra thực tế của mạng này rout giống với đầu ra mục tiêu mong muốn rtarget chẳng hạn như được cung cấp bởi một người thầy. Điều này được cung cấp bởi một quy tắc học cho chúng ta biết cách thay đổi các giá trị trọng số trong mỗi bước học:</p>
 <h3>Quy tắc học: δ∆w = l(w, r, rtarget). (7.3)</h3>
@@ -69,14 +69,14 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>7.2 Perceptron</p>
 <p>7.2.1 Perceptron đơn giản như một hàm Boolean</p>
 <p>Chúng ta chứng minh trong phần này rằng một nút quần thể, còn gọi là perceptron trong trường hợp của một hệ thống học máy đơn giản này, có thể biểu diễn một số loại hàm vectơ nhất định. Để làm điều này, chúng ta đặt tốc độ phát xung của các kênh đầu vào thành rin i = xi. (7.4)</p>
-<p>Nút trong hệ thống perceptron đơn giản này phải có ít nhất n kênh đầu vào, trong đó n là số chiều của không gian đặc trưng. Chúng ta có thể minh họa ý tưởng chung với một nút duy nhất chỉ có hai giá trị đầu vào nhị phân, r1 = x1 và r2 = x2. Một perceptron đơn giản như vậy trong không gian đặc trưng hai chiều sẽ trông giống như hình minh họa trong Hình 7.3. Tốc độ phát xung của đầu ra biểu diễn một hàm Đầu ra của perceptron này</p>
+<p>Nút trong hệ thống perceptron đơn giản này phải có ít nhất n kênh đầu vào, trong đó n là số chiều của không gian đặc trưng. Chúng ta có thể minh họa ý tưởng chung với một nút duy nhất chỉ có hai giá trị đầu vào nhị phân, r1 = x1 và r2 = x2. Một perceptron đơn giản như vậy trong không gian đặc trưng hai chiều sẽ trông giống như hình minh họa trong Hình 7.3. Tốc độ phát xung của đầu ra biểu diễn một hàm</p>
 <h3>Bảng 7.1 Hàm Boolean AND</h3>
-<p>x1 x2 y</p>
+
 <h2>0 0 1</h2>
 <h2>0 1 0</h2>
 <h2>1 0 0 1 1 1</h2>
-<p>y y= 1+e-b(x-x0)</p>
-<p>1 x x0</p>
+
+
 <p>Hình 7.4 Hàm logistic fl(x) như một ví dụ về hàm sigmoid. Trong lịch sử, nhiều perceptron cũng sử dụng hàm tanh(x) = 2 ∗flx −1 có liên quan.</p>
 <p>có thể biểu diễn giá trị hàm</p>
 <p>˜y = rout = g(w1x1 + w2x2; θ), (7.5) trong đó g là một hàm kích hoạt có thể có tham số θ chẳng hạn như ngưỡng phát xung, và w1, w2 là các giá trị trọng số được gán cho mỗi kênh đầu vào. Lưu ý rằng chúng ta có thể dễ dàng mở rộng điều này ra nhiều kênh đầu vào hơn và thậm chí cho các hệ thống có nhiều nút đầu ra, rout = g(wrin; θ). (7.6)</p>
@@ -149,31 +149,31 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Programs/PerceptronOr.py 1 import numpy as np 2 import m a t p l o t l i b . pyplot as p l t 3 4 X=np . a r r a y ( [ [ 0 , 0 , 1 , 1 ] , 5 [ 0 , 1 , 0 , 1 ] , 6 [ 1 , 1 , 1 , 1 ] ] ) 7 Y=np . a r r a y ( [ [ 0 , 1 , 1 , 1 ] ] ) 8 9 # model s p e c i f i c a t i o n s 10 Ni =3; No=1; 11 12 # parameter and a r r a y i n i t i a l i z a t i o n 13 N t r i a l s =100 14 wo=np . random . randn (No , Ni ) ; dwo=np . zeros (wo . shape ) 15 e r r o r 1 =np . a r r a y ( [ ] ) 16 e r r o r 2 =np . a r r a y ( [ ] ) 17 18 f o r t r i a l in range ( N t r i a l s ) :</p>
 <p>19 y = 1/(1+ np . exp(−wo@X) ) # out put f o r a l l p a t t e r n 20 do = y∗(1−y ) ∗(Y−y ) # d e l t a output 21 # update weights with momentum 22 dwo = 0.9∗dwo+do@X. T 23 wo = wo+0.5∗dwo 24 e r r o r 1 = np . append ( error1 , np . sum ( (Y−y )∗∗2)) 25 e r r o r 2 = np . append ( error2 , np . sum(1−( abs (Y−y ) <0.1))) 26 27 p l t . p l o t ( e r r o r 1 ) ; p l t . p l o t ( e r r o r 2 / 4 )</p>
 <p>Một ví dụ về đường cong học tập nơi chúng ta hiển thị hiệu tuyệt đối giữa đầu ra mong muốn và đầu ra thực tế của mạng được thể hiện ở bên trái Hình 7.6 bằng đường màu xanh lam. Nhìn chung, lỗi ngày càng nhỏ đi, cho thấy quá trình học đang diễn ra. Tuy nhiên, lỗi không chạm tới 0. Điều này xuất phát từ thực tế là chúng ta sử dụng hàm sigmoid chỉ tiệm cận giá trị 1. Tuy nhiên, chúng ta có thể đưa vào một bước hậu xử lý khác trong đó chúng ta áp dụng hàm ngưỡng. Điều này tương ứng với lỗi mà chúng ta tính toán trong chương trình trên. Đường cong học tập tương ứng được hiển thị bằng màu cam trên đồ thị bên trái trong Hình 7.6. Điều này chứng minh rằng perceptron này có thể giải quyết hàm Boolean OR với bước hậu xử lý này. Hàm lỗi chẳng hạn như hàm mất mát dùng để huấn luyện phần nào hữu ích vì nó cho thấy có sự tiến bộ liên tục trong quá trình học ngay cả khi giá trị đã qua ngưỡng vẫn giữ nguyên, mặc dù bản thân các giá trị này không kể hết toàn bộ câu chuyện. Các giá trị đã qua ngưỡng cho chúng ta một số chỉ dấu về việc có bao nhiêu mẫu được nhận dạng, nhưng sẽ tốt hơn nếu kiểm tra riêng từng mẫu, điều mà chúng ta đã lược bỏ để giữ cho chương trình ngắn gọn. Việc luôn tính toán các con số lỗi có thể diễn giải được theo hiệu suất mà người dùng đang tìm kiếm là rất hữu ích, điều này không nhất thiết phải là hàm mất mát được sử dụng cho hạ gradient.</p>
-<h3>Số lần lặp (SGD)</h3>
-<p>0 100 200 300 400</p>
-<p>4</p>
-<h3>Sai khác qua ngưỡng</h3>
-<h3>Sai khác tuyệt đối</h3>
-<h3>Sai khác tuyệt đối</h3>
-<p>0.8</p>
-<p>0.6</p>
-<p>3</p>
-<p>0.6</p>
-<p>0.4</p>
-<p>2</p>
-<p>0.4</p>
-<p>0.2</p>
-<p>1</p>
-<p>0.2</p>
-<p>0</p>
-<p>0.0</p>
-<p>0.0</p>
-<p>0 25 50 75 100 Số lần lặp (theo lô)</p>
-<p>0 25 50 75 100 Số lần lặp</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 7.6 Đường cong học tập của perceptron sigmoid được huấn luyện trên hàm Boolean OR. Đồ thị ở phía bên trái cho thấy đường cong học tập cho học theo lô (batch learning). Đường màu xanh lam cho thấy sai khác tuyệt đối giữa đầu ra mong muốn và kích hoạt sigmoid của nút đầu ra. Đường màu cam cho thấy sai khác qua ngưỡng. Đồ thị bên phải so sánh đường cong học theo lô (xanh lam) từ đồ thị bên trái với đường cong học SGD (đỏ).</p>
 <p>Chúng ta đã thảo luận về học theo lô (batch) so với học trực tuyến (online) trong trường hợp tuyến tính và có lẽ nên ôn lại điều này một lần nữa đối với lan truyền ngược. Ở đây chúng ta đã suy ra quy tắc học dựa trên lỗi bình phương trung bình trên tất cả các điểm huấn luyện. Điều này tương ứng với việc áp dụng tất cả các ví dụ huấn luyện và tính toán gradient trung bình</p>
 <h3>Bảng 7.3 Hàm Boolean XOR</h3>
-<p>x1 x2 y</p>
+
 <h2>0 0 1</h2>
 <h2>0 1 0</h2>
 <h2>1 0 0</h2>
@@ -185,16 +185,16 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Bây giờ hãy xét hàm XOR, hàm này có y = 1 nếu cả hai đối số giống nhau và bằng 0 nếu ngược lại như trình bày trong Bảng 7.3.</p>
 <p>Thật thú vị khi thử học trường hợp này bằng chương trình perceptron vì điều này dường như không hoạt động. Thật vậy, hàm này không thể học được bởi perceptron vì hàm XOR không khả tách tuyến tính (linearly separable). Điều này đã dẫn đến sự suy tàn của perceptron vào những năm 1970 mặc dù rõ ràng là các perceptron tinh vi hơn với nhiều tầng có thể giải quyết bài toán này. Frank Rosenblatt đã bắt đầu xây dựng những mạng như vậy từ các mô hình nơ-ron đơn giản và viết một cuốn sách về chúng. Ông thậm chí đã bắt đầu xây dựng các máy tính nơ-ron dựa trên các perceptron như vậy và huấn luyện chúng tương tự như thuật toán được trình bày dưới đây. Có vẻ như do cái chết sớm của Rosenblatt và sự phản đối mạnh mẽ của Marvin Minsky đối với perceptron mà nhiều nhà nghiên cứu trong lĩnh vực này đã bị thuyết phục rằng việc học gặp vấn đề với các cấu trúc phức tạp hơn này. Do đó, perceptron đa tầng chỉ trở nên phổ biến trở lại khi việc huấn luyện hiệu quả được tái khám phá và phổ biến vào năm 1986 bởi Rumelhart, Hinton, và Williams.</p>
 <p>x</p>
-<p>1 y</p>
-<p>1</p>
-<p>2 x y n m x o w w h</p>
+
+
+
 <p>Hình 7.7 Kiến trúc tiêu chuẩn của một mạng truyền thẳng đa tầng với một tầng ẩn, trong đó các giá trị đầu vào được phân phối đến tất cả các nút ẩn với các hệ số trọng số được tổng hợp trong ma trận trọng số wh. Các giá trị đầu ra của các nút thuộc tầng ẩn được truyền đến tầng đầu ra, một lần nữa được nhân tỷ lệ bởi các giá trị độ mạnh kết nối được xác định bởi các phần tử trong ma trận trọng số wo.</p>
 <p>Bây giờ chúng ta sẽ xem xét các mạng gồm các nơ-ron sigmoid đơn giản để xây dựng thứ thường được gọi là mạng nơ-ron nhân tạo vì perceptron về cơ bản chỉ là một nơ-ron. Trước tiên chúng ta sẽ xem xét một cấu trúc mạng như minh họa trong Hình 7.7. Mạng có một tầng gồm m nút đầu vào, một tầng gồm h nút ẩn, và một tầng gồm n nút đầu ra. Tầng đầu vào chỉ đơn thuần biểu diễn các giá trị đầu vào, trong khi tầng ẩn và tầng đầu ra thực hiện các phép tính tích cực đã xác định trước đó với nơ-ron perceptron (phương trình 7.7). Thuật ngữ nút ẩn xuất phát từ thực tế là các nút này không có kết nối với thế giới bên ngoài như các nút đầu vào và đầu ra. Mạng là một biểu diễn đồ họa của một hàm phi tuyến có dạng y = g(wog(whx)). (7.22)</p>
 <p>Rất dễ để đưa thêm nhiều tầng ẩn hơn vào công thức này. Ví dụ, quy tắc kích hoạt cho đầu ra của một mạng bốn tầng với ba tầng ẩn và một tầng đầu ra có thể được viết là y = g(wog(wh3g(wh2g(wh1x)))), (7.23) trong đó mỗi tầng sử dụng cùng một hàm kích hoạt. Hãy thảo luận một trường hợp đặc biệt của mạng ánh xạ đa tầng trong đó tất cả các nút ở tất cả các tầng ẩn đều có hàm kích hoạt tuyến tính (g(x) = x). Phương trình 7.23 khi đó đơn giản hóa thành y = wowh3wh2wh1x</p>
 <p>= ˜wx. (7.24)</p>
 <p>Ở bước cuối cùng, chúng ta đã sử dụng thực tế là phép nhân của một chuỗi các ma trận đơn giản chỉ tạo ra một ma trận khác, mà chúng ta ký hiệu là ˜w. Phương trình 7.24 biểu diễn một mạng một tầng như đã thảo luận trước đó. Do đó, việc đưa vào các hàm kích hoạt phi tuyến, ít nhất là ở các tầng ẩn, là thiết yếu để tận dụng các lợi thế tính toán của các tầng ẩn mà chúng ta sắp thảo luận. Lưu ý rằng cũng có thể xây dựng các mạng đa dạng hơn, chẳng hạn như bằng cách bao gồm các kết nối giữa các tầng ẩn khác nhau, không chỉ giữa các tầng liên tiếp như minh họa trong Hình 7.7. Tuy nhiên, cấu trúc phân tầng cơ bản là đủ cho các thảo luận sau đây và chúng ta sẽ quay lại điểm này sau trong cuốn sách.</p>
 <p>Vì perceptron không thể biểu diễn một số hàm Boolean nhất định, bây giờ chúng ta nên hỏi những hàm nào có thể được xấp xỉ bởi perceptron đa tầng. Câu trả lời về nguyên tắc là bất kỳ hàm nào. Một mạng truyền thẳng đa tầng là một bộ xấp xỉ hàm vạn năng (universal function approximator). Điều này có nghĩa là, với đủ số nút ẩn, bất kỳ hàm ánh xạ nào cũng có thể được xấp xỉ với độ chính xác tùy ý bởi các mạng này. Mặc dù điều này có thể được chứng minh một cách hình thức, nhưng cũng rất dễ hiểu tại sao lại như vậy. Mỗi nút ẩn thêm vào một nhân tố khác với các tham số tự do riêng của nó vào hàm được biểu diễn bởi mạng. Ví dụ, bằng cách kết hợp hai nút sigmoid có trọng số đối ngược nhau và độ dịch khác nhau, người ta có thể xây dựng một hàm cục bộ giống như hàm được hiển thị ở bên trái trong Hình 7.8. Với những hàm cục bộ như vậy, có thể điều chỉnh kích thước và vị trí của phần nhô lên, người ta có thể xây dựng các hàm phi tuyến tùy ý với độ chính xác nhiều như mong muốn.</p>
-<p>y y x x</p>
+
 <p>Hình 7.8 Trái: Một hàm cơ sở dưới dạng hàm sigmoid. Hàm bên phải được tạo thành từ hàm cơ sở chỉ bằng cách cộng các bản sao đã được co giãn, dịch chuyển và phản chiếu của hàm cơ sở.</p>
 <p>Các vấn đề còn lại liên quan đến việc biết chúng ta cần bao nhiêu nút ẩn, và tìm ra các giá trị phù hợp cho các trọng số. Ngoài ra, đặc tính xấp xỉ tổng quát không cho chúng ta biết liệu sử dụng nhiều tầng ẩn hơn hay chỉ tăng số lượng nút trong một tầng ẩn sẽ tốt hơn. Đây là những mối quan tâm quan trọng đối với các ứng dụng kỹ thuật thực tế của những mạng đó. Những câu hỏi này liên quan đến sự đánh đổi độ chệch–phương sai (bias-variance tradeoff) vì nhiều nút hơn sẽ làm tăng độ phức tạp của mô hình và do đó có thể làm tăng khả năng phương sai cao (quá khớp), trong khi quá ít số hạng có khả năng gây ra độ chệch (dưới khớp - underfitting).</p>
 <p>Để huấn luyện các mạng này, chúng ta xét lại việc cực tiểu hóa MSE. Quy tắc học khi đó được cho bởi hạ gradient trên hàm lỗi này, j −α ∂E wl j ←wl , (7.25)</p>
@@ -256,10 +256,10 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Programs/MLPxor.py 1 #MLP f o r the xor f u n c t i o n 2 import numpy as np 3 import m a t p l o t l i b . pyplot as p l t 4 5 X=np . a r r a y ( [ [ 0 , 0 , 1 , 1 ] , 6 [ 0 , 1 , 0 , 1 ] , 7 [ 1 , 1 , 1 , 1 ] ] ) 8 Y=np . a r r a y ( [ [ 1 , 0 , 0 , 1 ] ] ) 9 10 # model s p e c i f i c a t i o n s 11 Ni =3; Nh=4; No=1; 12 13 # parameter and a r r a y i n i t i a l i z a t i o n 14 N t r i a l s =1000 15 wh=np . random . randn (Nh , Ni ) ; dwh=np . zeros (wh . shape ) 16 wo=np . random . randn (No , Nh ) ; dwo=np . zeros (wo . shape )</p>
 <p>17 e r r o r =np . a r r a y ( [ ] ) 18 19 f o r t r i a l in range ( N t r i a l s ) : 20 h =1/(1+ np . exp(−wh@X) ) # hidden a c t i v a t i o n f o r a l l p a t t e r n 21 y =1/(1+ np . exp(−wo@h) ) # outpu t f o r a l l p a t t e r n 22 23 do=y∗(1−y ) ∗(Y−y ) # d e l t a output 24 dh=h∗(1−h ) ∗(wo . t r a n s p o s e ( )@do) # d e l t a backpropagated 25 26 # update weights with momentum 27 dwo=0.9∗dwo+do@h . T 28 wo=wo+0.1∗dwo 29 dwh=0.9∗dwh+dh@X. T 30 wh=wh+0.1∗dwh 31 32 e r r o r =np . append ( e r r o r , np . sum ( abs (Y−y ) ) ) 33 p l t . p l o t ( e r r o r )</p>
 <p>Một ví dụ về đường cong học tập nơi chúng ta hiển thị sai khác tuyệt đối giữa đầu ra mong muốn và đầu ra thực tế của mạng xuất hiện ở bên trái của Hình 7.9, trong khi ở bên phải là lỗi khi sử dụng hậu xử lý ngưỡng như chúng ta đã làm với perceptron. Điều này chứng minh rằng MLP có thể giải quyết hàm Boolean XOR.</p>
-<h3>Sai khác tuyệt đối > 0.1</h3>
-<h3>Sai khác tuyệt đối</h3>
-<h3>Số lần lặp</h3>
-<h3>Số lần lặp</h3>
+
+
+
+
 <p>Hình 7.9 Đường cong học tập của một MLP được huấn luyện trên hàm Boolean XOR. Đồ thị ở phía bên trái cho thấy đường cong học tập của sai khác tuyệt đối giữa đầu ra mong muốn và kích hoạt sigmoid của nút đầu ra. Đồ thị bên phải cho thấy một ví dụ về hiệu suất khi chúng ta sử dụng giá trị làm tròn của nút đầu ra làm dự đoán.</p>
 <p>7.2.3 MNIST với MLP</p>
 <p>Hầu hết các kỹ thuật perceptron đa tầng đã được biết đến ít nhất là từ cuối những năm 1960, mặc dù chúng chỉ được công nhận rộng rãi hơn vào giữa những năm 1980. Mặc dù vào thời điểm đó có rất nhiều sự phấn khích, việc mở rộng quy mô các mạng này lên các kích thước bài toán lớn hơn trong thực tế lại khó khăn hơn dự kiến. Ví dụ, khi chỉ đơn giản thay thế mẫu XOR ở trên bằng tập dữ liệu MNIST hóa ra lại khó huấn luyện. Một vấn đề khác khi huấn luyện mạng sâu hơn nữa, các MLP với nhiều tầng ẩn hơn, là vấn đề tiêu biến gradient (vanishing gradient) đã được Sepp Hochreiter và Jürgen Schmidhuber nhận ra. Bản chất của vấn đề này là các gradient có thể trở nên rất nhỏ, chẳng hạn như ở các phần đuôi của hàm sigmoid, và việc lan truyền ngược các gradient nhỏ như vậy càng làm loãng chúng hơn nữa. Giải pháp của họ đã dẫn Schmidhuber và Hochreiter đến đề xuất Bộ nhớ Ngắn-Dài hạn (LSTM) sẽ được thảo luận thêm trong Chương 9. Ở đây chúng ta sẽ chỉ đơn giản cho thấy vấn đề phần nào được giảm bớt bằng cách sử dụng hàm độ lợi tuyến tính chỉnh lưu rò rỉ (leaky-rectified-linear), x if x > 0 0.1 otherwise (7.32) g(x) = thay vì hàm sigmoid. Mặc dù hàm này khả vi tại x = 0 (theo nghĩa một phía), chúng ta có thể đơn giản lấy đạo hàm một phía tại điểm này. Hơn nữa, chúng ta cũng sẽ thay đổi hàm đầu ra thành một hàm phù hợp hơn cho phân loại đa lớp xác suất. Đầu tiên chúng ta yêu cầu vectơ đầu ra được chuẩn hóa sao cho tổng các phần tử vectơ bằng một.</p>
@@ -283,11 +283,11 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>MLP được đặc trưng bởi một tầng kết nối đầy đủ (fully connected layer) nơi mỗi nơ-ron của tầng trước được kết nối với mọi nơ-ron ở tầng nhận. Các tầng như vậy ngày nay thường được gọi là tầng dày đặc (dense layers). Chúng ta phải chỉ định hàm kích hoạt cho mỗi tầng nếu nó không tuyến tính, ở đây là hàm tuyến tính chỉnh lưu (relu) xi if xi > 0 0 otherwise (7.36) g(xi) = ngoại trừ tầng cuối cùng có hàm kích hoạt là hàm softmax g(xi) = e−xi P j e−xj . (7.37)</p>
 <p>Mô hình phải được biên dịch, điều này là cần thiết để chương trình được chuẩn bị cho việc thực thi trên GPU nếu có sẵn. Hầu hết các ví dụ trong cuốn sách này được chuẩn bị đủ nhỏ để không cần đến GPU. Trong bước biên dịch, chúng ta chỉ định hàm mất mát nào sẽ sử dụng, bộ tối ưu hóa (optimizer) nào chúng ta sẽ dùng, và cả thước đo nào chúng ta dùng để đánh giá kết quả. Tất nhiên, chúng ta sẽ phải thảo luận chi tiết hơn về các lựa chọn này, nhưng hiện tại chúng ta muốn cho thấy rằng những mạng như vậy với các lựa chọn phổ biến này có thể hoạt động tốt một cách đáng kinh ngạc. Thông thường mô hình đơn giản này đạt độ chính xác trên tập kiểm tra khoảng 98% trên tập dữ liệu MNIST. Ngược lại, một Máy vectơ hỗ trợ (SVM) tương đương, vốn là một phương pháp phổ biến trước thời kỳ học sâu, đạt khoảng 91% trên tập dữ liệu MNIST.</p>
 <p>Hiệu suất của mô hình sau khi học là quan trọng đối với chúng ta. Tuy nhiên, việc theo dõi hiệu suất của mô hình trong quá trình học cũng rất bổ ích và quan trọng đối với việc phát triển mô hình. Chúng ta gọi các đồ thị như vậy là đường cong học tập (learning curves). Chúng ta có thể vẽ các loại đường cong khác nhau, hoặc được đánh giá trên tập huấn luyện hoặc được đánh giá trên tập thẩm định (validation set). Rất dễ vẽ các đường cong như vậy trong Keras vì hàm fit đã bao gồm lịch sử đánh giá dưới dạng một hàm gọi lại (callback function), và Keras cung cấp khuôn khổ để tự viết hàm gọi lại của riêng bạn. Các khuôn khổ học sâu khác cũng thường bao gồm cách trực quan hóa tiến trình trong khi học. Trong đoạn mã trên, chúng ta đã gán con trỏ trả về của hàm fit cho biến danh sách từ điển history. Hàm key() liệt kê tên các khóa cho các giá trị được bao gồm, cho ra đồ thị như trong Hình 7.11. Chúng ta có thể thấy rằng độ chính xác thẩm định khá ổn định quanh mức 0.975, trong khi độ chính xác huấn luyện đang tăng lên, điều này có thể là dấu hiệu của hiện tượng quá khớp. Hành vi của các đường cong như vậy rất hữu ích để quan sát khi phát triển mô hình. Nó có thể cung cấp một số giá trị chẩn đoán khi mô hình không học đúng cách.</p>
-<p>0.98 độ chính xác</p>
-<p>0.96</p>
-<p>0.94 huấn luyện kiểm tra</p>
-<p>0.92</p>
-<p>0 2 4 6 8 epoch</p>
+
+
+
+
+
 <p>Hình 7.11 Ví dụ về các đường cong học tập. Đường chấm xanh lam tương ứng với độ chính xác trên dữ liệu huấn luyện, trong khi đường nét liền màu đỏ tương ứng với độ chính xác trên dữ liệu thẩm định.</p>
 <p>7.2.5 Một số nhận xét về học bằng gradient và tính hợp lý sinh học của MLP</p>
 <p>MLP đã dạy cho chúng ta nhiều bài học về xử lý mạng chẳng hạn như học biểu diễn và khả năng thực hiện các hàm ánh xạ phức tạp của chúng. Những bài học này dường như vô giá khi xem xét chức năng của não bộ. Tuy nhiên, việc tranh luận về tính hợp lý sinh học phụ thuộc rất nhiều vào ngữ cảnh và cấp độ mà các mô hình này hướng tới. Ví dụ, một số người đã chỉ trích MLP là không thực tế về mặt sinh học vì các nơ-ron phát xung và do đó có hàm đáp ứng nhị phân. Tuy nhiên, như chúng ta đã lập luận trong Chương 5, các nơ-ron mô hình ở đây có thể được mô tả chính xác hơn là mô hình hóa một quần thể nơ-ron. Tuy nhiên, khi đó lại có một số sự không chắc chắn về việc diễn giải các trọng số mà chúng ta thường đồng nhất với hiệu lực synap.</p>
@@ -298,31 +298,31 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>7.3.1 Nhận dạng đối tượng bất biến</p>
 <p>Con người có khả năng nhận dạng các đối tượng ngay cả khi chúng thay đổi về hình dạng, kích thước, vị trí và góc nhìn, v.v. Ví dụ, hãy cầm một chiếc cốc và di chuyển nó trước mắt bạn, xoay nó hoặc nhìn nó từ các khoảng cách khác nhau. Việc nhận ra chiếc cốc không phụ thuộc một cách cốt yếu vào các điều kiện quan sát. Mặc dù chúng ta đã thấy rằng các hệ thống nơ-ron có thể học cách nhận dạng đối tượng thông qua học có giám sát trong các mạng ánh xạ, nhưng các quá trình nhận dạng như vậy khá nhạy cảm với những thay đổi trong vectơ đầu vào, và những thay đổi về điều kiện quan sát chiếc cốc dẫn đến các mẫu kích hoạt rất khác nhau trên võng mạc. Do đó, nhận dạng đối tượng bất biến từ lâu đã làm đau đầu cả các nhà khoa học thần kinh lẫn các kỹ sư. Việc giải quyết nhận dạng đối tượng bất biến có thể đạt được trong các mạng phân cấp.</p>
 <p>Phần lớn não người tham gia vào quá trình xử lý thị giác ở một mức độ nào đó, và nghiên cứu thị giác là một lĩnh vực mạnh mẽ trong khoa học thần kinh. Ở đây chúng ta phác thảo ngắn gọn một giả thuyết về cách nhận dạng đối tượng bất biến đạt được trong con đường thị giác bụng (ventral visual pathway) của não bộ (xem phần thảo luận về con đường cái gì và ở đâu trong Mục 10.1.2). Kunihiko Fukushima đã đề xuất những mô hình nhận dạng đối tượng bất biến như vậy từ năm 1979, một mạng nơ-ron nhân tạo phân cấp, đa tầng được thúc đẩy từ việc nghiên cứu hệ thống thị giác của khỉ. Ở đây chúng ta phác thảo ngắn gọn mô hình sinh lý hơn có tên là VisNet theo đề xuất của Edmund Rolls, Simon Stringer và các cộng sự trước khi thảo luận về các hiện thân phổ biến của mạng bất biến với mạng nơ-ron tích chập đã được Yann LeCun và các đồng nghiệp phát triển.</p>
-<h3>A. Con đường thị giác bụng B. Các bản đồ vỏ não phân tầng</h3>
-<h3>Tầng 4</h3>
-<h3>Tầng 4</h3>
-<p>50</p>
-<h3>Vỏ não thái dương dưới</h3>
-<h3>Vùng thái dương</h3>
-<h3>Kích thước trường tiếp nhận / độ</h3>
-<p>20</p>
-<h3>Phía sau</h3>
-<h3>Tầng 3</h3>
-<h3>Tầng 3</h3>
-<p>8.0</p>
-<h3>V4</h3>
-<h3>Đồi thị }</h3>
-<p>3.2</p>
-<h3>V2</h3>
-<h3>Vỏ não chẩm</h3>
-<h3>Tầng 2</h3>
-<h3>Tầng 2</h3>
-<p>1.3</p>
-<h3>V1</h3>
-<h3>LGN</h3>
-<h3>Tầng 1 Tầng 1</h3>
-<p>50 20 8.0 3.2 1.3 0</p>
-<h3>Độ lệch tâm / độ</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 7.12 (A) Minh họa sự gia tăng kích thước trường tiếp nhận trong con đường thị giác bụng. (B) Mô hình phân tầng có tên VisNet của con đường thị giác bụng, bao gồm các tầng cạnh tranh trong đó mỗi nút ở một tầng được kết nối với một vùng hạn chế các nút ở tầng trước đó [chỉnh sửa từ Stringer and Rolls, Neural Networks 21: 888–903 (2008), và các tài liệu tham khảo trong đó].</p>
 <p>Các cấp độ phân cấp trong con đường thị giác bụng được phác thảo trong Hình 7.12A. Sau một số tiền xử lý các mẫu thị giác ở võng mạc, nơi các chức năng quan trọng được thực hiện chẳng hạn như thích nghi với độ sáng, các mẫu được ánh xạ vào nhân gối ngoài (LGN) của đồi thị, vốn là đích đến chính của các dây thần kinh thị giác từ mắt. Sau đó, tín hiệu đến vỏ não thị giác sơ cấp V1, và rồi được truyền đến các vùng vỏ não cao hơn. Trong VisNet, các vùng này thường được gắn với V2, và sau đó là các vùng ở vỏ não thái dương sau và thái dương dưới. Do đó, VisNet được biểu diễn với bốn tầng vỏ não, như minh họa trong Hình 7.12B. Một thành phần cốt yếu của mô hình là mỗi nút ở một tầng được kết nối với một vùng hạn chế về mặt không gian gồm các nút ở tầng bên dưới. Hệ quả là, trường tiếp nhận của các nút, tức là vùng của thị trường mà chúng có thể đáp ứng, tăng lên theo từng cấp độ. Các trường tiếp nhận ở vỏ não thái dương dưới rất lớn và bao phủ hiệu quả toàn bộ thị trường.</p>
 <p>Mỗi tầng trong mô hình là một bản đồ cạnh tranh, nơi sự cạnh tranh được thực hiện thông qua việc điều chỉnh ngưỡng phát xung của các nút cho đến khi đạt được độ thưa (sparseness) xác định trước ở mỗi tầng, như đã thảo luận trong Mục 8.5.1. Mô hình được huấn luyện trên các chuỗi mẫu từ chuyển động của đối tượng trong thị trường, chẳng hạn như phép tịnh tiến hoặc phép xoay của đối tượng. Trọng số giữa các tầng được điều chỉnh bằng học Hebb tỷ lệ với sự kích hoạt của hoạt động tiền và hậu synap. Các phiên bản đầu của mô hình sử dụng một dạng học Hebb với quy tắc vết (trace rule), trong đó một phần ký ức trong hoạt động nơ-ron (vết) được dùng cho các thay đổi trọng số Hebb. Các quy tắc như vậy sử dụng các liên kết thời gian giữa các đối tượng chuyển động. Tuy nhiên, các mô phỏng gần đây cũng cho thấy kết quả tương tự có thể đạt được mà không cần vết khi các đối tượng trong các bước thời gian liên tiếp có sự chồng lấn nhất định với các biểu diễn nơ-ron trước đó. Các quy tắc này do đó sử dụng các liên kết không gian. Các mô phỏng đã chỉ ra rằng VisNet có khả năng học nhận dạng đối tượng bất biến, bao gồm bất biến đối với phép tịnh tiến, phép xoay và kích thước. Các nghiên cứu gần đây cũng cho thấy nhiều đối tượng có thể được huấn luyện đồng thời. VisNet chứng minh rõ ràng cách một mạng cạnh tranh phân cấp với kích thước trường tiếp nhận tăng dần và các biểu diễn trừu tượng hóa tăng dần tương ứng, từ biểu diễn dựa trên hình ảnh ban đầu đến biểu diễn dựa trên đối tượng sau này, có thể đạt được nhận dạng đối tượng bất biến. Vì đây là một kiến trúc phổ biến của quá trình xử lý vỏ não, kết quả cũng sẽ đúng đối với các phương thức cảm giác khác.</p>
@@ -370,7 +370,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <figure class="bookfig"><img src="img/img_p209_2.webp" alt="" loading="lazy"></figure>
 <figure class="bookfig"><img src="img/img_p209_3.webp" alt="" loading="lazy"></figure>
 <h2>1 * =</h2>
-<p>-1 -1 1</p>
+
 <p>Hình 7.13 Một ví dụ về bộ phát hiện cạnh nhỏ được áp dụng cho chữ số 4 từ tập dữ liệu MNIST.</p>
 <p>của bộ lọc cạnh chẳng hạn được mô tả bởi các hàm Gabor như những hàm được minh họa trong Hình 7.14A và B. Một hàm Gabor được mô tả bởi một hàm Gaussian điều biến hình sin,</p>
 <p>2∗σ2 cos(2π f(u, v) = e−u2+γv2 λ u + φ). (7.43)</p>
@@ -380,7 +380,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p></p>
 <p>← (7.44)</p>
 <p>−sin(φ) cos(φ) y y như minh họa trong Hình 7.14B cho φ = π. Điều thú vị là những hàm như vậy mô tả một số nơ-ron trong vỏ não thị giác sơ cấp của linh trưởng. Do đó, việc phát hiện cạnh dường như là một bước đầu tiên tốt để xử lý hình ảnh, một thực tế mà chúng ta sẽ gặp lại trong phần thảo luận sau.</p>
-<h3>A. Hàm Gabor với B. Phiên bản xoay của A</h3>
+
 <p>Hình 7.14 Ví dụ về các hàm Gabor để phát hiện cạnh (A) dọc và (B) ngang.</p>
 <p>7.3.3 CNN và MNIST</p>
 <p>Ý tưởng thiết kế các bộ phát hiện đặc trưng bất biến vị trí trong mạng nơ-ron lần đầu tiên được mô tả bởi Fukushima vào năm 1980. Fukushima làm việc vào thời điểm đó cho NHK, đài truyền hình công cộng Nhật Bản, cùng với các nhà sinh lý học vì NHK quan tâm đến việc tìm hiểu cơ chế thị giác của con người. Từ đầu những năm 1960, qua các thí nghiệm của Hubel và Wiesel, người ta đã biết rõ rằng một số nơ-ron trong vỏ não thị giác sơ cấp, giai đoạn đầu tiên của quá trình xử lý thị giác ở vỏ não, là các bộ phát hiện cạnh, và các bộ phát hiện đặc trưng như vậy phải được kết hợp theo cách sao cho việc nhận dạng đối tượng trở nên bất biến đối với vị trí trong không gian.</p>
@@ -403,21 +403,21 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>= 1 √</p>
 <p>2π exp (−1 2(y −wx)2). (7.46)</p>
 <p>Hàm này xác định hợp lý (likelihood - xác suất) của các giá trị đối với y, khi biết đầu vào x và mô hình với tham số w. Mặc dù ở đây chúng ta minh họa điều này bằng hàm một chiều đơn giản này, nguyên lý tổng quát có thể được tổng quát hóa ngay lập tức cho các hàm phi tuyến nhiều chiều như những hàm được thực hiện bởi MLP. Việc đặc tả một mô hình bằng hàm mật độ là một bước quan trọng trong mô hình hóa và học máy hiện đại. Theo lối tư duy này, chúng ta coi dữ liệu ngay từ đầu về cơ bản là ngẫu nhiên. Nghĩa là, dữ liệu có thể khác nhau ngay cả trong những tình huống mà chúng ta có các đầu vào giống hệt nhau.</p>
-<p># A.</p>
-<p>80 B.</p>
-<p>100</p>
-<p>80</p>
-<p>60</p>
-<h3>Khoảng cách</h3>
-<p>60</p>
-<p>40</p>
-<p>40</p>
-<p>20</p>
-<p>20</p>
-<p>1 2 3 4 0</p>
-<p>−10 0 10 0</p>
-<h3>Thời gian</h3>
-<h3>Dữ liệu-Giả thuyết</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 7.16 (A) Khoảng cách di chuyển của một robot nhỏ đi tới đi lui trước một bức tường và đo khoảng cách bằng cảm biến siêu âm. (B) Phân bố các điểm dữ liệu xung quanh đường hồi quy màu đỏ trong (A).</p>
 <p>Câu hỏi về việc học lúc này là làm thế nào để xác định các tham số của mô hình từ dữ liệu mẫu. Trong khuôn khổ xác suất, chúng ta tìm kiếm các tham số làm cho dữ liệu mẫu trở nên hợp lý nhất dưới mô hình. Nguyên lý hợp lý cực đại (maximum likelihood principle) này được thực hiện bằng cách xem xét mỗi điểm huấn luyện đã cho có khả năng xảy ra đến mức nào. Nếu các mẫu huấn luyện độc lập với nhau, thì xác suất gặp tất cả m giá trị là tích xác suất của từng điểm dữ liệu, p(y(1), y(2), ..., y(m)|x(1), x(2), ..., x(m); w) = Πm i p(y(i)|x(i); w). (7.47)</p>
 <p>Việc thay các giá trị của điểm dữ liệu đã cho vào sẽ tạo ra một hàm của các tham số. Hàm này được gọi là hàm hợp lý (likelihood function)</p>
@@ -463,12 +463,12 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>1 1 + e−wx (7.60)</p>
 <p>∂w</p>
 <p>= 1 (1 + e−wx)2 e−wx(−x) (7.61)</p>
-<p>1</p>
-<p>0.8</p>
-<p>0.6 y</p>
-<p>0.4</p>
-<p>0.2</p>
-<p>−1 −0.5 0 0.5 1 1.5 2 0 x</p>
+
+
+
+
+
+
 <p>Hình 7.17 Các số ngẫu nhiên nhị phân (dấu sao) được rút ra từ mật độ p(y = 1) = 1 1+exp(−w1x−w0) (đường nét liền).</p>
 <p>= 1 (1 + e−wx)(1 − 1 (1 + e−wx))(−x) (7.62)</p>
 <p>= −ϕ(1 −ϕ)x (7.63)</p>
@@ -482,8 +482,8 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>7.4.3 Cực đại hậu nghiệm (MAP) và chính quy hóa với phân bố tiên nghiệm</p>
 <p>Trước khi chuyển sang các mô hình đa biến phức tạp hơn, đây là cơ hội tốt để thảo luận về chính quy hóa dưới dạng suy giảm trọng số (weight decay) trong một khuôn khổ xác suất (Bayes). Ước lượng hợp lý cực đại là công cụ chủ lực của học có giám sát xác suất, mặc dù việc đặt điều này vào một bối cảnh rộng hơn nữa của mô hình hóa xác suất là rất hữu ích. Theo nghĩa xác suất, việc chọn các giá trị tham số khi biết dữ liệu nên dựa trên một mô hình của chính các tham số đó, p(w|x, y). (7.68)</p>
 <p>Hãy giả sử chúng ta có thể biết phân bố có điều kiện này. Ví dụ, hãy giả sử nó trông giống như ví dụ một chiều được hiển thị trong Hình 7.18. Nếu chúng ta biết phân bố này, chúng ta có thể chọn một giá trị tham số mà mình thích. Chẳng hạn, chúng ta có thể chọn giá trị w1, là giá trị có xác suất cao nhất khi biết dữ liệu cụ thể. Điều này được gọi là cực đại hậu nghiệm (maximum a posteriori - MAP) wMAP = argmaxwp(w|x, y). (7.69)</p>
-<h3>P(w|x,y)</h3>
-<p>w w w 1 2</p>
+
+
 <p>Hình 7.18 Ví dụ về một phân bố xác suất khả dĩ của tham số w khi biết một số dữ liệu.</p>
 <p>Khó khăn chính với MAP hoặc việc sử dụng một quy trình khác dựa trên phân bố p(w|x, y) là chúng ta thường không biết trước (a priori) phân bố này. Thay vào đó, cách tiếp cận của chúng ta là phát biểu một mô hình xác suất dưới dạng một hàm mật độ được tham số hóa như p(y|x; w). (7.70)</p>
 <p>Bây giờ chúng ta sẽ thảo luận mối liên hệ của các hàm mật độ này. Để bắt đầu, trong mô hình xác suất của phương trình 7.70, chúng ta giả sử rằng dữ liệu đặc trưng được cho sẵn một cách kỳ diệu, nhưng chúng ta cũng có thể xem xét cách chúng ta chọn các giá trị dữ liệu theo kiểu ngẫu nhiên hóa để có thể xét lại trường hợp tổng quát hơn p(y, x|w) = p(y|x; w)p(x|w). (7.71)</p>
@@ -511,7 +511,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Việc nghiên cứu các khả năng nhận thức của con người cho thấy hành vi của chúng ta, ví dụ như việc thực hiện các hành động vận động cụ thể, thường phụ thuộc vào ngữ cảnh mà chúng ta gặp phải một tình huống nhất định. Chẳng hạn, chúng ta có thể gặp một tình huống tương đương vào hai ngày liên tiếp, chẳng hạn như nhìn thấy một người trước một ngôi nhà dường như đang quan sát tòa nhà một cách khá chi tiết. Vào ngày đầu tiên, chúng ta có thể chỉ nghĩ rằng người này quan tâm đến kiến trúc và có lẽ sẽ tiếp tục đi mà không có hành động gì thêm đối với cuộc chạm trán này. Vào buổi sáng ngày thứ hai, chúng ta có thể đọc trên báo về sự gia tăng các vụ trộm trong khu vực, và việc nhìn thấy người của ngày hôm trước lại đang quan sát một ngôi nhà rất có thể sẽ thúc đẩy chúng ta hỏi thăm về ý định của anh ta hoặc cô ta.</p>
 <p>Một kiến trúc đơn giản chứng minh một số hình thức xử lý theo ngữ cảnh đã được Jeffrey Elman đề xuất và đôi khi được gọi là mạng Elman (Elman-net). Một ví dụ được phác thảo trong Hình 7.20, minh họa một mạng ánh xạ với bốn nút đầu vào, ba nút ẩn và bốn nút đầu ra. Ngoài các thành phần ánh xạ truyền thẳng tiêu chuẩn, mạng còn có các nút ngữ cảnh (context nodes). Ba nút ngữ cảnh được hiển thị trong hình chứa kích hoạt của các nút ẩn ở bước thời gian trước đó. Hơn nữa, các kích hoạt của các đơn vị ngữ cảnh được đưa ngược trở lại vào hệ thống như các đầu vào nội bộ (thay vì đầu vào bên ngoài) cho bước thời gian tiếp theo. Kiến trúc này do đó bao gồm một lớp các đường chiếu mới đưa vào các tế bào mà đến lượt mình có thể ảnh hưởng đến nút gửi ở một thời điểm sau đó. Do đó mạng được gọi là mạng hồi quy (recurrent). Loại đường chiếu ngược vật lý này không nên bị nhầm lẫn với luồng thông tin được sử dụng trong quá trình huấn luyện mạng, chẳng hạn như trong thuật toán lan truyền ngược lỗi đã thảo luận ở trên.</p>
 <p>Mạng trong Hình 7.20 chỉ là một ví dụ về lớp mạng này, trong đó chúng ta đã đưa vào các nút ngữ cảnh nhận đầu vào từ các nút ẩn. Chúng ta cũng có thể đưa vào các đơn vị ngữ cảnh nhận đầu vào trực tiếp từ các nút đầu ra hoặc đầu vào. Loại sau ghi nhớ đầu vào của bước thời gian trước đó, và một cơ chế như vậy thường được gọi là</p>
-<h3>Các nút đầu vào Các nút ngữ cảnh</h3>
+
 <p>Hình 7.20 Các mạng ánh xạ hồi quy như đề xuất bởi Jeffrey Elman bao gồm một mạng ánh xạ truyền thẳng tiêu chuẩn với bốn nút đầu vào, ba nút ẩn và bốn nút đầu ra. Tuy nhiên, mạng cũng nhận đầu vào nội bộ từ các nút ngữ cảnh là các bản sao ly tâm (efferent copies) của hoạt động các nút ẩn. Bản sao ly tâm đạt được thông qua các đường chiếu một-một cố định từ các nút ẩn đến các nút ngữ cảnh có thể được triển khai bằng các trọng số cố định với một độ trễ thời gian nào đó.</p>
 <p>trí nhớ ngắn hạn. Chúng ta sẽ thảo luận các dạng trí nhớ ngắn hạn liên quan nhưng riêng biệt như được sử dụng trong tài liệu sinh lý học và tâm lý học trong Chương 9.</p>
 <p>Các đơn vị ngữ cảnh trong ví dụ của Hình 7.20 được thiết kế để chứa hoạt động của các nút ẩn ở bước thời gian trước đó. Điều này về mặt hình thức có thể đạt được với các đơn vị tuyến tính và đặt các giá trị trọng số bằng một trong khi giả sử có một độ trễ nào đó trong các đường chiếu. Mạng hoạt động như sau. Đối với mỗi đầu vào của mạng, bao gồm đầu vào bên ngoài từ các nút đầu vào và từ các nút ngữ cảnh (vốn ghi nhớ các tốc độ phát xung trước đó của các nút ẩn), chúng ta tính toán kích hoạt của các nút ẩn và sau đó là kích hoạt của các nút đầu ra. Kích hoạt của các nút ẩn cũng được sao chép sang các nút ngữ cảnh. Tất cả những điều này có thể được coi là một bước thời gian cơ bản của mạng. Do đó, chúng ta có thể coi mạng tại mỗi bước thời gian như một mạng ánh xạ truyền thẳng tiêu chuẩn và do đó có thể sử dụng thuật toán lan truyền ngược đã thảo luận trước đây. Tuy nhiên, hàm của mạng giờ đây có động lực học thời gian nội tại ở chỗ có một đầu vào mới đến các nút ẩn ở bước thời gian tiếp theo (ngay cả với cùng đầu vào bên ngoài từ các nút đầu vào như ở bước thời gian trước). Để tính đến ngữ cảnh trong quá trình huấn luyện, chúng ta phải huấn luyện mạng trên toàn bộ các chuỗi đầu vào. Ưu điểm là mạng có thể tạo ra các chuỗi đầu ra, và do đó chúng ta có thể sử dụng những mô hình này trong một bối cảnh rộng hơn. Đặc biệt, các mạng này có thể học cách dự đoán đầu ra tiếp theo trong một chuỗi ký hiệu, và chúng chủ yếu được sử dụng trong bối cảnh này.</p>
@@ -535,24 +535,24 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Ở mức độ trừu tượng, chúng ta xem não bộ như một mô hình sinh của thế giới, G, thứ có thể tạo ra các phân bố xác suất của các khái niệm ở các cấp độ khác nhau, cuối cùng tạo ra các kỳ vọng về trạng thái cảm giác:</p>
 <p>p(s′; G). (7.85)</p>
 <p>Nghịch đảo của mô hình có thể được xem như một mô hình nhận dạng (recognition model), Q, thứ khơi gợi các khái niệm nội tại từ các nguyên nhân trong môi trường. Mô hình thế giới, vốn được nhúng trong hệ thần kinh trung ương, được mổ xẻ theo cuộc thảo luận trên trong Hình 7.21 với một cấu trúc phân tầng bao gồm các kết nối hai chiều cần thiết. Các mô hình liên quan như vậy được gọi là mạng niềm tin sâu (deep belief networks); ‘mạng niềm tin’ vì khả năng tạo ra kỳ vọng của chúng, và ‘sâu’ vì kiến trúc phân tầng của chúng. Ở giai đoạn này không dễ để tách bạch rõ ràng mô hình sinh khỏi mô hình nhận dạng, vì toàn bộ hệ thống có tính tương tác cao, nhưng sự phân biệt giữa mô hình sinh và mô hình nhận dạng đôi khi có thể được làm rõ ràng, như sẽ thảo luận bên dưới.</p>
-<h3>Tác nhân Môi trường</h3>
+
 <figure class="bookfig"><img src="img/img_p223_1.webp" alt="" loading="lazy"></figure>
-<h3>Cảm giác PNS</h3>
-<h3>Cảm giác CNS</h3>
-<h3>Nội tại</h3>
-<p>) | c, a ( s p ) |s , c ( s p trạng thái ,c ) | ( s p c ) | ( a c p Ngoại tại c ,c ) | ( p c</p>
+
+
+
+
 <figure class="bookfig"><img src="img/img_p223_2.webp" alt="" loading="lazy"></figure>
 <figure class="bookfig"><img src="img/img_p223_3.webp" alt="" loading="lazy"></figure>
-<p>trạng thái ) | ( a , s p a ) ( p a</p>
-<p>|s , c</p>
-<h3>Hành động PNS</h3>
-<h3>Hành động CNS</h3>
+
+
+
+
 <p>Hình 7.21 Minh họa một hệ thống tác nhân–môi trường với các ký hiệu xác suất mô tả các thành phần khác nhau của hệ thống. Minh họa bao gồm môi trường gây ra các trải nghiệm cảm giác của tác nhân. Giao diện giữa môi trường được minh họa là hệ thần kinh ngoại biên (PNS) với các thành phần cảm giác và hành động điển hình. Hệ thần kinh trung ương (CNS) là một hệ thống trí nhớ dự đoán với các biểu diễn phân tầng [mở rộng từ Friston, Philosophical Transactions of the Royal Society B 360, 815–36 (2005)].</p>
 <p>Các khái niệm ở các mức độ biểu diễn vỏ não khác nhau phải được học theo cách tự giám sát (self-supervised) thông qua tương tác với môi trường và khắc sâu vào một hệ thống trí nhớ. Ví dụ, hệ thống thị giác sớm có thể học cách nhận dạng các chuỗi mẫu võng mạc khác nhau. Các chuỗi khái niệm này sau đó có thể được học bởi các vùng vỏ não bậc cao hơn. Đổi lại, các khái niệm bậc cao hơn được khơi gợi bởi đầu vào cảm giác cụ thể có thể ảnh hưởng đến các kỳ vọng về khái niệm ở các biểu diễn vỏ não thấp hơn, cuối cùng dự báo các mẫu đầu vào cảm giác cụ thể. Dưới đây chúng ta thảo luận một hệ thống cụ thể hơn cho thấy một số khả năng này.</p>
 <p>Việc kiểm định xem mô hình thế giới tốt đến mức nào chỉ có thể đạt được thông qua các tương tác với môi trường. Điều này có thể được xem như việc kiểm định giả thuyết, hoặc suy diễn, của mô hình thế giới với dữ liệu môi trường. Chúng ta đã trình bày trạng thái của môi trường, p(c|a) như một đại lượng xác suất, điều không chỉ có nghĩa là các nguyên nhân có nhiễu, mà còn bao hàm việc các nguyên nhân đang thay đổi ngoài tầm kiểm soát của chúng ta. Xác suất có điều kiện trên các hành động do tác nhân tạo ra mô tả rằng các trạng thái thế giới có thể bị ảnh hưởng bởi các hành động do tác nhân tạo ra. Do đó, việc kiểm định giả thuyết của tác nhân hơi khác so với các kỹ thuật suy diễn phổ biến trong thống kê ở chỗ tác nhân dường như có thể tương tác chủ động với môi trường. Sự kích hoạt các khái niệm cụ thể có thể dẫn hướng các hành động cụ thể, mà đến lượt nó, có thể thao tác môi trường theo một cách cụ thể, mà đến lượt nó có thể dẫn hướng việc học sâu hơn. Chẳng hạn, khi huýt sáo với một đứa trẻ, ban đầu nó có thể nhận ra khuôn mặt ngộ nghĩnh và hình dạng khác thường của cái miệng. Đứa trẻ sau đó có thể hình thành giả thuyết rằng cái miệng có liên quan gì đó đến âm thanh huýt sáo và có thể chạm vào miệng để xác minh giả thuyết này. Việc học chủ động như vậy có thể là cần thiết để giảm bớt gánh nặng cho việc học trong các hệ thống lớn.</p>
 <p>7.5.2 Nguyên lý năng lượng tự do biến phân</p>
 <p>Một cách then chốt để phát biểu và hiện thực hóa những ý tưởng này là khái niệm năng lượng tự do biến phân (variational free energy) do Karl Friston đưa ra. Hiểu được thế giới có nghĩa là chúng ta biết nguyên nhân của một thông tin cảm giác đã cho là gì, tất nhiên là theo nghĩa xác suất,</p>
-<h3>Nhận dạng thực (hậu nghiệm): p(c|s) = p(c, s)</h3>
+
 <p>p(s) . (7.86)</p>
 <p>Giờ đây, việc đo lường và mô hình hóa p(c, s) có thể không quá tệ vì chúng ta chỉ việc ghi lại thật nhiều kết hợp giữa nguyên nhân và trạng thái cảm giác, nhưng việc đánh giá tất cả các trạng thái cảm giác khả dĩ để tính phân bố biên p(s) thường là không khả thi về mặt tính toán. Để giải quyết vấn đề này, hãy giới thiệu một mô hình nhận dạng</p>
 <h3>Mô hình nhận dạng: q = p(c|s; w) (7.87)</h3>
@@ -562,10 +562,10 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>p(s) ) (7.89)</p>
 <p>= KL(q, p(s, c)) + ln(p(s)) (7.90) ≤KL(q, p(s, c)) = F (7.91)</p>
 <p>Dòng cuối cùng định nghĩa năng lượng tự do biến phân, thứ do đó là một cận trên của sự khác biệt giữa hậu nghiệm thực và hậu nghiệm mô hình. Việc cực tiểu hóa cận trên này sẽ</p>
-<h3>Đầu vào Bộ ước lượng dự đoán</h3>
-<h3>Bộ ước lượng dự đoán</h3>
-<h3>Dự đoán (Phản hồi)</h3>
-<h3>Dự đoán Dự đoán</h3>
+
+
+
+
 <p>Hình 7.22 Minh họa một mạng nơ-ron mã hóa dự đoán trong đó mạng nơ-ron phân cấp có thể dự đoán đầu vào thị giác bằng cách cực tiểu hóa lỗi dự đoán ở đầu vào và ở mỗi cấp độ biểu diễn. Việc cực tiểu hóa này diễn ra trên thang thời gian ngắn cho nhận dạng và trên thang thời gian dài hơn cho việc học.</p>
 <p>cực tiểu hóa sự khác biệt này. Điều này vẫn để lại cho chúng ta xác suất đồng thời của nguyên nhân và dữ liệu cảm giác, và đây là lúc mô hình não bộ sinh phát huy tác dụng. Chúng ta có thể sử dụng mô hình này cùng với một xác suất tiên nghiệm của các nguyên nhân trong mô hình, p(c; θ).</p>
 <p>mô hình sinh + tiên nghiệm: p(c, s|θ) = p(s|c; θ)p(c; θ). (7.92)</p>
@@ -601,10 +601,10 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Programs/MNISTpredCode.py 1 import numpy as np 2 import m a t p l o t l i b . pyplot as p l t 3 import pandas as pd 4 5 df = pd . r e a d c s v ( ’ mnist 784 . csv ’ ) 6 X = df . i l o c [ : , 0 : 7 8 4 ] . valu es /255 7 X=np . append (X. T , np . a r r a y ( [ np . ones ( 7 0 0 0 0 ) ] ) , a x i s =0) 8 9 # model s p e c i f i c a t i o n s 10 N0=785; N1=128 11 12 # parameter and a r r a y i n i t i a l i z a t i o n 13 N t r i a l s =100 14 w=np . random . randn (N1 , N0) 15 e r r o r =np . a r r a y ( [ ] ) 16 17 f o r t r i a l in range ( N t r i a l s ) : 18 e=0 19 f o r i in range ( 1 0 0 ) : 20 r =np . random . randn (N1) 21 f o r t in range ( 1 0 ) :</p>
 <p>22 dI=X[ : , i ]−w. T@r/ N1 23 r = r +0.1∗w@dI . T 24 w=w+0.1∗np . o u t e r ( r , dI ) 25 e=e+dI@dI 26 e r r o r =np . append ( e r r o r , e ) 27 p l t . p l o t ( np . s q r t ( e r r o r ) )</p>
 <p>Mỗi hình ảnh trong số 100 hình ảnh được đọc vào và so sánh với dự đoán của mô hình. Vì các trọng số được chọn ngẫu nhiên lúc ban đầu, đây chưa phải là một sự tái tạo tốt của các hình ảnh. Lỗi giữa hình ảnh và dự đoán sau đó được sử dụng để cập nhật các kích hoạt của các nơ-ron biểu diễn theo động lực học được suy ra từ hàm năng lượng. Trong ví dụ đơn giản này, chúng ta chỉ lấy lỗi dự đoán mà không có thêm số hạng chính quy hóa nào, và việc chuẩn hóa được chọn một cách tùy ứng (ad hoc) thay vì phương sai ước lượng. Việc cập nhật được thực hiện với kích thước bước là 0.1 cho 10 bước cập nhật này. Sau đó, chúng ta sử dụng lỗi dự đoán sau 10 lần lặp hoạt động để cập nhật các giá trị trọng số với tốc độ học là 0.1. Vì các cập nhật trọng số chỉ được thực hiện sau các cập nhật kích hoạt, tốc độ thay đổi hiệu dụng của các trọng số do đó nhỏ hơn 10 lần so với việc cập nhật các kích hoạt.</p>
-<p>40</p>
-<p>20</p>
-<p>0 25 50 75 100 0</p>
-<h3>Lần thử</h3>
+
+
+
+
 <p>Hình 7.23 Phép tái tạo 14 ví dụ đầu tiên từ tập dữ liệu MNIST các chữ số viết tay (xem Hình 7.10).</p>
 <p>Chương trình in ra diễn biến của lỗi dự đoán ở cuối 10 lần lặp kích hoạt sau mỗi lần thử. Điều này được hiển thị ở phía trên Hình 7.23. Như có thể thấy, lỗi dự đoán này giảm dần, điều này cho thấy quá trình học đang diễn ra. Phép tái tạo 14 hình ảnh đầu tiên của tập dữ liệu MNIST được hiển thị bên dưới, có thể so sánh với các hình ảnh gốc như được hiển thị trong Hình 7.10.</p></div>
 <nav class="chapter-nav"><a href="ch07.html">&#8592; Phần trước</a><a href="index.html">Mục lục</a><a href="ch09.html">Phần sau &#8594;</a></nav></div></body></html>

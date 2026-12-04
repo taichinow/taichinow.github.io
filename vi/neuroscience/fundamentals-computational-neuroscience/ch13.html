@@ -48,88 +48,88 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Đầu vào từ dưới lên cho mô hình đến từ các cảnh thị giác. Trong mô hình, điều này được mô phỏng bằng cách lấy các ảnh đầu vào và phân tách chúng bằng các hàm Gabor. Điều này tương ứng với các biểu diễn ở thể gối ngoài (LGN) vì các đường cong điều chỉnh trong LGN có thể được tham số hóa bằng các hàm Gabor. Các giai đoạn đầu của xử lý vỏ não được biểu diễn bằng một mô-đun gắn nhãn ‘V1–V4’ trong mô hình. Trong bản triển khai mô hình cụ thể được thảo luận ở đây, đây chỉ là một lớp duy nhất. Tuy nhiên, việc triển khai phân cấp</p>
 <p>Fundamentals of Computational Neuroscience. Third edition. Thomas P. Trappenberg, Oxford University Press. © Oxford University Press 2023. DOI:10.1093/oso/9780192869364.003.0012</p>
 <figure class="bookfig"><img src="img/img_p379_1.webp" alt="" loading="lazy"></figure>
-<h3>Ở ĐÂU (WHERE)</h3>
-<h3>Ở ĐÂU (WHERE)</h3>
-<p>Cho trước :</p>
-<p>Cho trước :</p>
-<p>Cho trước :</p>
-<p>Cho trước :</p>
-<h3>Các đặc trưng cụ thể</h3>
-<h3>Các đặc trưng cụ thể</h3>
-<h3>Vị trí không gian cụ thể</h3>
-<h3>Vị trí không gian cụ thể</h3>
-<p>( Đối tượng mục tiêu )</p>
-<p>( đối tượng mục tiêu )</p>
-<p>( Vị trí mục tiêu)</p>
-<p>( vị trí mục tiêu)</p>
-<p>Chức năng :</p>
-<p>Chức năng :</p>
-<p>Chức năng :</p>
-<p>Chức năng :</p>
-<h3>Quét ( Cửa sổ chú ý quét</h3>
-<h3>Quét ( cửa sổ chú ý quét</h3>
-<h3>Gắn kết ( Cửa sổ chú ý gắn kết các đặc trưng để nhận dạng )</h3>
-<h3>Gắn kết ( cửa sổ chú ý gắn kết các đặc trưng</h3>
-<h3>Toàn bộ cảnh )</h3>
-<p>toàn bộ cảnh ) để nhận dạng )</p>
-<h3>CÁI GÌ (WHAT)</h3>
-<h3>CÁI GÌ (WHAT)</h3>
-<h3>Nhận dạng đối tượng</h3>
-<h3>Nhận dạng đối tượng</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.1 Minh họa nhiệm vụ tìm kiếm thị giác và nhiệm vụ nhận dạng đối tượng. Mỗi nhiệm vụ đòi hỏi một chiến lược khác nhau trong việc khám phá cảnh thị giác [hình do Gustavo Deco cung cấp].</p>
 <p>của mô hình này cũng đã được thực hiện nhưng không thiết yếu cho phần thảo luận sau đây. Vai trò chính của phần này trong mô hình là phân tách cảnh thị giác thành các đặc trưng. Điều này được biết là xảy ra ở giai đoạn đầu của quá trình xử lý thị giác ở linh trưởng. Ví dụ, các nơ-ron V1 chủ yếu phản hồi với các đặc trưng đơn giản như hướng của cạnh, và các vùng sau đó thường chuyên biệt để biểu diễn các đặc trưng khác như màu sắc, chuyển động, hoặc sự kết hợp của các đặc trưng cơ bản.</p>
 <p>Dưới góc độ mô hình hóa, không nhất thiết phải tái tạo chính xác mọi chi tiết của biểu diễn trường thị giác trong não, vì chúng ta chủ yếu quan tâm đến các khía cạnh khác của xử lý thị giác. Ở đây chỉ quan trọng rằng biểu diễn đặc trưng trong phần này của mô hình có tính chất địa hình (topographic), theo nghĩa các đặc trưng được biểu diễn trong các phân vùng (được hiển thị dưới dạng các ô trong mô-đun ‘V1–V4’) tương ứng với vị trí của đối tượng trong trường thị giác, như đã thảo luận ở Mục 1.2.6. Mỗi phân vùng biểu diễn một đặc trưng của một phần trường thị giác dưới dạng một vectơ hoạt độ nút. Không có sự cạnh tranh toàn cục giữa các mô-đun; chỉ bên trong mỗi phân vùng mới có một nhóm ức chế giữ cho tính thưa thớt của hoạt độ trong mỗi phân vùng xấp xỉ không đổi như đã thảo luận ở Mục 8.5.1.</p>
 <p>Biểu diễn của trường thị giác, sau khi được phân tách ở ‘V1–V4’, đi vào mô-đun gắn nhãn ‘IT’ trong mô hình. Phần này nhằm mô hình hóa các quá trình trong vỏ não thái dương dưới (inferior-temporal cortex), vốn được biết là tham gia vào nhận dạng đối tượng. Quá trình nhận dạng này được mô hình hóa như một bộ nhớ liên kết như đã phác thảo trong Chương 9. Các điểm hút (point attractors) của những đối tượng cụ thể sau đó được hình thành thông qua các kết nối nhánh bên được huấn luyện theo Hebb bên trong cấu trúc này. Các kết nối giữa ‘V1–V4’ và ‘IT’ cũng có thể được huấn luyện bằng học Hebb. Bằng cách lần lượt đặt một đối tượng tại tất cả các vị trí trong trường thị giác được bao phủ bởi các phân vùng ở ‘V1–V4’, các trọng số giữa các phân vùng trong ‘V1–V4’ và các nút trong ‘IT’ về cơ bản là giống nhau đối với mọi phân vùng. Điều này cho phép mạng điểm hút ‘nhận dạng’ các đối tượng đã được huấn luyện trong các lượt thử nghiệm tại mọi vị trí trong trường thị giác, qua đó mô phỏng khả năng nhận dạng đối tượng bất biến theo phép tịnh tiến. Tuy nhiên, mạng hút cũng đóng góp vào tính bất biến theo phép tịnh tiến</p>
-<h3>Ức chế</h3>
-<h3>IT ( Nhận dạng đối tượng )</h3>
-<h3>Nhóm</h3>
-<h3>PP Vị trí không gian</h3>
-<p>„ “</p>
-<h3>Cái gì</h3>
-<p>( )</p>
-<h3>Vị trí chú ý ưu tiên</h3>
-<p>„ “</p>
-<h3>Ở đâu</h3>
-<h3>Ức chế</h3>
-<p>nhóm</p>
-<h3>V1 V4 (Trích xuất đặc trưng )</h3>
-<p>....</p>
-<h3>Ức chế</h3>
-<p>nhóm ....</p>
-<h3>Ức chế</h3>
-<h3>Bộ lọc Gabor</h3>
-<p>nhóm</p>
-<h3>LGN</h3>
-<h3>Trường thị giác</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.2 Phác thảo một mô hình xử lý thị giác ở linh trưởng nhằm mô phỏng tìm kiếm thị giác và nhận dạng đối tượng. Các phần chính của mô hình được lấy cảm hứng từ các đặc điểm cấu trúc của những vùng vỏ não được cho là trung tâm trong các quá trình này. Chúng bao gồm các vùng thị giác sớm (gắn nhãn ‘V1–V4’) biểu diễn nội dung trường thị giác một cách địa hình với các đặc trưng cơ bản, vỏ não thái dương dưới (gắn nhãn ‘IT’) được biết là đóng vai trò trung tâm trong nhận dạng đối tượng, và vỏ não đỉnh sau (gắn nhãn ‘PP’) gắn liền chặt chẽ với sự chú ý không gian [hình do Gustavo Deco cung cấp].</p>
 <p>của quá trình nhận dạng đối tượng vì mạng hút trong ‘IT’ hoàn thiện một mẫu đầu vào từ ‘V1–V4’ ngay cả khi tập trọng số giữa một phân vùng trong ‘V1–V4’ và các nút trong ‘IT’ yếu hơn các phân vùng khác.</p>
 <p>Sự đóng góp của mạng hút trong ‘IT’ đối với nhận dạng đối tượng bất biến theo phép tịnh tiến giải thích một số phát hiện thực nghiệm gần đây cho thấy kích thước trường tiếp nhận của các nơ-ron thái dương dưới phụ thuộc vào nội dung của trường thị giác và các đặc điểm cụ thể của nhiệm vụ. Ví dụ, nếu một đối tượng đơn lẻ được hiển thị trên màn hình với nền trống, người ta thấy rằng trường tiếp nhận của một nơ-ron phản hồi với đối tượng này có thể rất lớn (lên tới 30 độ hoặc hơn). Một ví dụ về tốc độ phát xung của một nơ-ron thái dương dưới ở linh trưởng không phải người đang thực hiện nhiệm vụ tìm kiếm thị giác được thể hiện bằng đường liền nét trong Hình 12.3A. Điều thú vị là nếu hai đối tượng được trình bày đồng thời, hoặc nếu đối tượng mục tiêu được hiển thị trên một nền phức tạp (có thể xem như một cảnh có nhiều đối tượng), thì kích thước của trường tiếp nhận co lại rõ rệt (xem đường nét đứt trong Hình 12.3A cho trường hợp đối tượng trên nền phức tạp).</p>
 <p>Một lời giải thích khả dĩ cho các phát hiện thực nghiệm được đưa ra bởi mô hình thảo luận trong mục này, vốn dựa trên động lực học hút của mạng tự liên kết trong ‘IT’. Nếu chỉ có một đối tượng được hiển thị, đối tượng đó sẽ kích hoạt đúng điểm hút và do đó gợi nhớ lại đối tượng bất kể vị trí của nó, điều này tương ứng với các trường tiếp nhận lớn. Tuy nhiên, nếu hai hoặc nhiều đối tượng đã huấn luyện được hiển thị, thì trạng thái cuối cùng của mạng hút có khả năng bị chi phối chủ yếu bởi đối tượng gần hố mắt (fovea) nhất, đối tượng nhận được trọng số lớn nhất do sự phóng đại vỏ não.</p>
-<h3>A. Kết quả ghi nhận nơ-ron B. Kết quả mô phỏng mô hình</h3>
-<p>130</p>
-<h3>Nền trống</h3>
-<p>1</p>
-<p>120</p>
-<h3>Nền trống</h3>
-<h3>Tốc độ phát xung trung bình</h3>
-<p>110</p>
-<p>0.8</p>
-<h3>Tương quan</h3>
-<p>100</p>
-<p>0.6</p>
-<p>90</p>
-<p>80</p>
-<h3>Nền tự nhiên</h3>
-<p>0.4</p>
-<p>70</p>
-<h3>Nền tự nhiên</h3>
-<p>0.2</p>
-<p>60</p>
-<p>50</p>
-<h2>0 10 20 30 40 50 60 0</h2>
-<p>0 10 20 30 40 50 60</p>
-<h3>Khoảng cách từ điểm nhìn đến đối tượng mục tiêu</h3>
-<h3>Khoảng cách từ điểm nhìn đến đối tượng mục tiêu</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.3 (A) Ví dụ về tốc độ phát xung trung bình từ các bản ghi của một nơ-ron trong vỏ não thái dương dưới của khỉ khi đáp ứng với một kích thích hiệu quả nằm ở các góc độ khác nhau cách xa hướng nhìn [dữ liệu thực nghiệm do Edmund Rolls cung cấp]. (B) Kết quả mô phỏng của một mô hình với các thành phần thiết yếu của mô hình trong Hình 12.2. Theo đó, độ tương quan là thước đo mức độ trùng khớp giữa hoạt độ của các nút ‘IT’ với biểu diễn của đối tượng mục tiêu đã được sử dụng trong quá trình huấn luyện [phỏng theo Trappenberg, Rolls, and Stringer, Advances in Neural Processing Systems 14, 2002, ].</p>
 <p>Kết quả mô phỏng, được trình bày trong Hình 12.3B, xác nhận giả thuyết này.</p>
 <p>12.1.2 Thiên lệch chú ý trong tìm kiếm thị giác và nhận dạng đối tượng</p>
@@ -137,24 +137,24 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Những kết luận song song có thể được rút ra trong một nhiệm vụ nhận dạng đối tượng, trong đó đầu vào từ trên xuống được đưa vào một vị trí cụ thể trong mô-đun ‘PP’. Nhãn của mô-đun này gợi ý quá trình xử lý ở vỏ não đỉnh sau, vốn là một phần của con đường xử lý thị giác lưng (con đường ‘ở đâu’), và do đó được thích nghi đặc biệt cho các biểu diễn không gian. Phần này được mô hình hóa bằng một tấm thần kinh tổ chức theo không gian, được kết nối với phân vùng tương ứng trong ‘V1–V4’. Hoạt độ này ở ‘PP’ do đó có thể tăng cường hoạt độ thần kinh ở ‘V1–V4’ đối với các đặc trưng của đối tượng nằm tại vị trí tương ứng trong trường thị giác. Hệ quả là mạng ‘IT’ sẽ dễ dàng (nhanh chóng) hơn trong việc hoàn thiện các mẫu đầu vào cho đối tượng, và từ đó ‘nhận dạng’ đối tượng tại vị trí tương ứng.</p>
 <p>Các thiên lệch chú ý có nguồn gốc khác nhau trong mô hình ở Hình 12.2. Thiên lệch chú ý được sử dụng trong tìm kiếm thị giác bắt nguồn từ đầu vào từ trên xuống tới ‘IT’ và dựa trên đối tượng. Thiên lệch chú ý trong nhiệm vụ nhận dạng đối tượng tác động lên ‘PP’ và dựa trên vị trí. Tuy nhiên, có thể khó tách biệt các dạng chú ý khác nhau trong thực nghiệm vì mọi phần của mô hình đều có tính hai chiều, phù hợp với các phát hiện giải phẫu. Ví dụ, một thiên lệch đối tượng tới ‘IT’ trong nhiệm vụ tìm kiếm thị giác cuối cùng sẽ kích hoạt một số hoạt độ ở ‘PP’ tương ứng với vị trí nơi đối tượng đang ở, và bản thân hoạt độ này sẽ hỗ trợ quá trình nhận dạng đối tượng đó.</p>
 <p>Thời gian trôi qua cho đến khi hoạt độ của một nút trong ‘PP’ đạt đến một ngưỡng nhất định có thể được coi là dấu hiệu chỉ báo thời gian phản ứng cần thiết để tìm ra một đối tượng cụ thể trong tìm kiếm thị giác. Deco và cộng sự đã mô phỏng một nhiệm vụ tìm kiếm thị giác trong đó cảnh thị giác</p>
-<h3>A. Tìm kiếm song song B. Tìm kiếm tuần tự</h3>
-<h3>X</h3>
-<h3>F F</h3>
-<h3>F F</h3>
-<h3>E X</h3>
-<h3>E</h3>
-<h3>E</h3>
-<h3>Số lượng mục</h3>
-<h3>Số lượng mục</h3>
-<p>1 2 3</p>
-<p>1 2 3</p>
-<p>2 3</p>
-<h3>Hoạt độ</h3>
-<h3>Hoạt độ</h3>
-<h3>PP</h3>
-<h3>PP</h3>
-<h3>Thời gian</h3>
-<h3>Thời gian</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.4 Các thí nghiệm số trong đó mô hình mô phỏng một nhiệm vụ tìm kiếm thị giác đối với một đối tượng mục tiêu (chữ ‘E’) trong một cảnh thị giác có các yếu tố gây nhiễu thị giác. (A) Trong một thí nghiệm, các yếu tố gây nhiễu gồm các chữ ‘X’, vốn rất khác biệt về mặt thị giác so với chữ mục tiêu. Hoạt độ của một nút ‘PP’ tương ứng với vị trí mục tiêu tăng lên trong các thí nghiệm này độc lập với số lượng yếu tố gây nhiễu, hàm ý tìm kiếm song song. (B) Thí nghiệm thứ hai được thực hiện với các yếu tố gây nhiễu (chữ ‘F’) tương đồng về mặt thị giác với chữ mục tiêu. Thời gian phản ứng, đo từ các nút ‘PP’, phụ thuộc tuyến tính vào số lượng đối tượng, một đặc điểm cũng đặc trưng cho tìm kiếm tuần tự. Tuy nhiên, cả hai chế độ đều hiện diện trong cùng một ‘kiến trúc song song’ [phỏng theo Gustavo Deco, trao đổi cá nhân].</p>
 <p>có một mục tiêu (chữ ‘E’) và một số yếu tố gây nhiễu. Các yếu tố gây nhiễu (chữ ‘X’) trong một thí nghiệm rất khác về mặt thị giác so với mẫu mục tiêu. Thời gian phản ứng mô phỏng trong trường hợp này độc lập với số lượng đối tượng trong cảnh thị giác như chỉ ra trong Hình 12.4A. Ngược lại, thời gian phản ứng tăng tuyến tính theo số lượng yếu tố gây nhiễu khi các đối tượng gây nhiễu (chữ ‘F’) tương đồng về mặt thị giác với mục tiêu (xem Hình 12.4B). Sự gia tăng tuyến tính của thời gian phản ứng theo số lượng đối tượng trong cảnh thị giác thường được gán cho một cơ chế tìm kiếm tuần tự, trái ngược với việc không phụ thuộc của thời gian phản ứng vào số lượng đối tượng vốn chỉ ra tìm kiếm song song.</p>
 <p>Những phát hiện tương tự trong các thí nghiệm tâm vật lý ở người thường được diễn giải là bằng chứng cho các chiến lược tìm kiếm khác nhau được cho là thực hiện bởi các cơ chế thần kinh khác nhau. Tuy nhiên, kết quả mô phỏng chứng minh rằng những kết quả tâm vật lý như vậy nhất quán với một bộ máy thần kinh song song duy nhất, và kiểu tìm kiếm tuần tự bề ngoài chỉ là do nhu cầu giải quyết xung đột gay gắt hơn trong quá trình nhận dạng. Mô hình có thể đưa ra nhiều dự đoán hơn nữa có thể kiểm chứng bằng thực nghiệm, ở mức độ hành vi, bằng các kỹ thuật chẩn đoán hình ảnh não hoặc bằng ghi nhận tế bào. Do đó, mô hình này là một ví dụ tốt về loại mô hình mà chúng ta hy vọng sẽ xuất hiện cho nhiều quá trình não bộ khác.</p>
@@ -162,32 +162,32 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Ngày càng rõ ràng rằng các nhiệm vụ nhận thức phức tạp chỉ có thể được giải quyết nhờ sự hợp tác linh hoạt của nhiều mô-đun chuyên biệt. Trái ngược với hầu hết các mô hình chức năng não hiện có, thật vô cùng hấp dẫn khi quan sát con người chúng ta linh hoạt đến mức nào trong việc đối phó với thế giới phức tạp xung quanh. Trái ngược với phần lớn các mô hình tạo ra hành vi rất rập khuôn, con người thể hiện khả năng làm chủ các chức năng đòi hỏi kỹ năng cao trong khi vẫn duy trì khả năng tạo ra các giải pháp mới chưa từng được huấn luyện chuyên sâu. Ví dụ, chúng ta có thể lái xe hơi dễ dàng đến mức dường như cần rất ít sự chú ý và nỗ lực để làm điều đó. Điều này bất chấp thực tế rằng chúng ta phải phản ứng với môi trường chưa biết, chẳng hạn như đi theo một con đường mà chúng ta chưa từng lái xe qua trước đây. Tuy nhiên, khi những tình huống rất mới và mang tính quyết định xảy ra, chúng ta có thể huy động bản thân với nhiều nguồn lực dành cho vấn đề này, điều thường đi kèm với hoạt động tinh thần rất tập trung và đôi khi rất gian nan.</p>
 <p>12.2.1 Không gian làm việc toàn cục</p>
 <p>Từ góc độ cấp hệ thống, chúng ta kỳ vọng các bộ xử lý chuyên biệt có thể có mức độ tự chủ cao trong khi vẫn có thể tham gia, khi cần thiết, vào các hoạt động hệ thống mang tính toàn cục hơn. Tuy nhiên, phần lớn vẫn chưa rõ làm thế nào sự linh hoạt như vậy có thể đạt được một cách bền vững. Trong phần còn lại của chương này, chúng ta sẽ xem xét một ý tưởng mang tính suy đoán nhưng có tầm ảnh hưởng sâu rộng về cách điều này có thể đạt được trong não, được đề xuất bởi Stanislas Dehaene, Michel Kerzberg và Jean-Piere Changeux. Trong Hình 12.5, chúng tôi đã tái hiện minh họa của họ về ý tưởng chính đằng sau đề xuất này. Trong đó, các tác giả chia các chức năng não thành năm hệ thống con cơ bản, trải dài từ hệ thống tri giác, vốn là cửa sổ của chúng ta hướng ra thế giới, đến hệ thống vận động chịu trách nhiệm thực thi các mục tiêu mong muốn. Ba hệ thống con còn lại là hệ thống trí nhớ, hệ thống đánh giá và hệ thống chú ý, tất cả đều là những thành phần cơ bản cho các nhiệm vụ nhận thức phức tạp theo quan điểm của nhiều nhà khoa học nhận thức. Điểm chính mà Dehaene và các cộng sự đưa ra là các hệ thống con này phải có khả năng hoạt động độc lập hoặc kết hợp với nhau một cách linh hoạt, và họ suy đoán rằng điều này có thể đạt được thông qua một dạng mạng lưới nào đó giữa các hệ thống con. Một mạng lưới liên kết như vậy sẽ tạo thành một không gian làm việc toàn cục (global workspace), vốn là nền tảng cho khả năng giải quyết các nhiệm vụ phức tạp một cách linh hoạt của chúng ta.</p>
-<p>Trái ngược với các mạng xử lý cơ bản mang tính cục bộ hơn tạo nên năm hệ thống con cơ bản như minh họa trong Hình 12.5, không gian làm việc phải là một không gian tính toán mang tính toàn cục hơn trong não. Các đường chiếu giữa các vùng vỏ não thực sự rất dồi dào, và các sợi liên kết của những kết nối vỏ não – vỏ não bắt nguồn chủ yếu từ các nơ-ron tháp ở lớp II và lớp III, như đã đề cập ở Chương 1. Các tác giả gợi ý rằng một phần lớn của không gian làm việc toàn cục do đó có thể định vị bên trong các lớp này. Gợi ý này kéo theo những hệ quả thú vị cho việc diễn giải các phát hiện giải phẫu liên quan đến các lớp đó. Chúng ta đã đề cập rằng mức độ phát triển của các lớp bên trong vỏ não thay đổi đáng kể. Chẳng hạn, lớp II và lớp III được nâng cao (GIÁ TRỊ)</p>
-<h3>Chú ý</h3>
-<h3>Dài hạn</h3>
-<p>hệ thống (Tập trung) trí nhớ (QUÁ KHỨ)</p>
-<h3>Không gian làm việc toàn cục</h3>
-<h3>Hệ thống vận động (TƯƠNG LAI)</h3>
-<h3>Hệ thống tri giác (HIỆN TẠI)</h3>
+<p>Trái ngược với các mạng xử lý cơ bản mang tính cục bộ hơn tạo nên năm hệ thống con cơ bản như minh họa trong Hình 12.5, không gian làm việc phải là một không gian tính toán mang tính toàn cục hơn trong não. Các đường chiếu giữa các vùng vỏ não thực sự rất dồi dào, và các sợi liên kết của những kết nối vỏ não – vỏ não bắt nguồn chủ yếu từ các nơ-ron tháp ở lớp II và lớp III, như đã đề cập ở Chương 1. Các tác giả gợi ý rằng một phần lớn của không gian làm việc toàn cục do đó có thể định vị bên trong các lớp này. Gợi ý này kéo theo những hệ quả thú vị cho việc diễn giải các phát hiện giải phẫu liên quan đến các lớp đó. Chúng ta đã đề cập rằng mức độ phát triển của các lớp bên trong vỏ não thay đổi đáng kể. Chẳng hạn, lớp II và lớp III được nâng cao</p>
+
+
+
+
+
+
 <p>Hình 12.5 Minh họa giả thuyết không gian làm việc. Có thể phân biệt hai không gian tính toán: các mạng con với chuyên môn hóa tính toán cục bộ và đặc thù, và một mạng lưới liên kết đóng vai trò nền tảng của không gian làm việc toàn cục [phỏng theo Dehaene, Kerszberg, and Changeux, Proceedings of the National Academy of Science 95: 14529–34 (1998)].</p>
 <p>ở vỏ não trước trán lưng bên, một vùng đã được chứng minh có liên quan đến nhiều loại xử lý tinh thần phức tạp. Ví dụ, vùng này được thấy trở nên hoạt động trong các giai đoạn đầu của việc học một chuỗi số, và bệnh nhân bị tổn thương ở vùng này được cho là gặp khó khăn khi chuyển đổi giữa các quy tắc khác nhau trong các nhiệm vụ phân loại đầy thách thức hơn. Rất khó để ghi nhận hoạt động não từ các lớp cụ thể, và do đó việc kiểm chứng trực tiếp mô hình thảo luận dưới đây gặp nhiều thách thức. Trong những tình huống như vậy, cần thiết phải xây dựng các dự đoán khác có thể kiểm chứng được bằng thực nghiệm.</p>
 <p>12.2.2 Minh họa không gian làm việc toàn cục trong nhiệm vụ Stroop</p>
 <p>Dehaene và các cộng sự đã minh họa ý tưởng chính một cách chi tiết hơn nhiều bằng một mô hình giúp làm sáng tỏ quá trình xử lý trong nhiệm vụ Stroop khi tuân theo giả thuyết không gian làm việc toàn cục. Nhiệm vụ Stroop được minh họa trong Hình 12.6. Ở dạng phổ biến, nó bao gồm một tập các từ chỉ tên màu sắc, trong đó mỗi từ có thể được in bằng một màu khác. Trong nhiệm vụ Stroop, đối tượng được yêu cầu hoặc đọc từ đó hoặc gọi tên màu mà từ được viết (tất cả đều tương đối nhanh). Chúng ta được rèn luyện rất thuần thục trong việc đọc, nên việc hiển thị một từ không gây ra bất kỳ trở ngại nào khi phát âm từ đó. Tuy nhiên, việc gọi tên màu ban đầu có thể gây ra một số khó khăn vì hình ảnh của từ thúc đẩy chúng ta đọc từ thay vì phớt lờ nội dung và báo cáo màu của các chữ cái. Ban đầu phải mất một chút nỗ lực để ức chế việc đọc từ cho đến khi chúng ta tự động hóa phản hồi sau vài lượt thử. Lời giải thích mà Dehaene và các cộng sự đưa ra là không gian làm việc toàn cục phải trở nên hoạt động để ‘nối dây lại’ cấu hình gọi tên từ vốn thường xuyên hoạt động của bộ não.</p>
-<p>Để minh họa ý tưởng này sâu hơn, các tác giả đã phát triển một mô hình có thể kiểm thử nhiệm vụ đọc tên từ gọi tên màu hình ảnh xám xám đen đen xám đen</p>
+<p>Để minh họa ý tưởng này sâu hơn, các tác giả đã phát triển một mô hình có thể kiểm thử</p>
 <p>Hình 12.6 Trong nhiệm vụ Stroop, một từ chỉ màu sắc, được viết bằng một màu có thể khác với nghĩa của từ đó, được hiển thị cho đối tượng và yêu cầu thực hiện nhiệm vụ đọc tên từ hoặc gọi tên màu.</p>
 <p>trên nhiệm vụ Stroop. Điều này được minh họa trong Hình 12.7. Mô hình bao gồm ba bộ xử lý chuyên biệt: một bộ chỉ báo nghĩa của từ được hiển thị, một bộ chỉ báo màu sắc của từ được hiển thị, và một bộ chỉ báo phản hồi của hệ thống. Trong nhiệm vụ đọc từ chuẩn hơn, chúng ta có thể giả định có một sự ghép nối chặt chẽ giữa bộ xử lý đầu vào thứ nhất và bộ xử lý phản hồi để hệ thống ban đầu có thể dễ dàng báo cáo nội dung của từ. Nhiệm vụ thứ hai, tức là gọi tên màu mà từ được viết, sau đó đòi hỏi sự ức chế các kết nối này và tăng cường các kết nối giữa bộ xử lý đầu vào ‘màu sắc’ và bộ xử lý phản hồi. Điều này đạt được nhờ ảnh hưởng từ trên xuống của các nút không gian làm việc lên các nút trong các bộ xử lý chuyên biệt.</p>
 <figure class="bookfig"><img src="img/img_p385_1.webp" alt="" loading="lazy"></figure>
-<h3>PHẦN THƯỞNG (tín hiệu lỗi)</h3>
-<h3>SỰ CẢNH GIÁC</h3>
-<h3>KHÔNG GIAN LÀM VIỆC</h3>
-<h3>NƠ-RON</h3>
-<p>khuếch đại chú ý ức chế chú ý đối với màu sắc của từ</p>
-<h3>BỘ XỬ LÝ CHUYÊN BIỆT</h3>
-<h3>ĐẦU VÀO & ĐẦU RA</h3>
-<h3>TỪ</h3>
-<h3>MÀU SẮC</h3>
-<h3>PHẢN HỒI ĐỌC TÊN</h3>
-<p>xám đen đen</p>
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.7 Mô hình không gian làm việc toàn cục có khả năng tái tạo nhiều phát hiện thực nghiệm trong nhiệm vụ Stoop [phỏng theo Dehaene, Kerszberg, and Changeux, Proceedings of the National Academy of Sceince 95:14529–34 (1998)].</p>
 <p>Điều gì thúc đẩy các nơ-ron không gian làm việc trở nên hoạt động hoặc thay đổi hành vi của chúng ngay từ đầu? Về cơ bản, hệ thống phải được cho biết cần làm gì. Điều này đạt được dưới dạng một tín hiệu phần thưởng chỉ báo sự sai lệch giữa phản hồi mong muốn và phản hồi thực tế của hệ thống. Tín hiệu lỗi lớn sau đó kích hoạt tham số cảnh giác (vigilance) tăng lên, từ đó cho phép các nơ-ron không gian làm việc trở nên hoạt động để tái cấu hình hệ thống một cách hiệu quả nhằm cho phép phản hồi đúng trong nhiệm vụ yêu cầu. Tham số cảnh giác giảm xuống một khi hệ thống phản hồi đúng. Các tác giả lập luận rằng sự gia tăng cảnh giác (và do đó là sự gia tăng hoạt độ của các nút không gian làm việc) có thể song hành với nỗ lực tinh thần tăng lên mà các đối tượng cảm nhận được trong giai đoạn đầu sau khi chuyển đổi nhiệm vụ.</p>
 <p>Mô hình đưa ra một số dự đoán, chẳng hạn như sự gia tăng hoạt độ trong mạng không gian làm việc ở các nhiệm vụ mới, có thể kiểm chứng được bằng thực nghiệm. Mô hình chứng minh một sự linh hoạt thú vị trong việc giải quyết các nhiệm vụ khác nhau, và chúng ta có thể hình dung cách sự linh hoạt trong việc ghép nối các hệ thống con chuyên biệt trong não có thể chịu trách nhiệm cho khả năng thích ứng của chúng ta với môi trường luôn thay đổi mà chúng ta đang sống.</p>
@@ -199,21 +199,21 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Tuy nhiên, một nhược điểm đáng kể của các hệ thống theo thói quen như vậy là tính thiếu linh hoạt của chúng khi xử lý các tình huống mới và thời gian cần thiết để đi đến quyết định. Để làm điều này tốt hơn, một mô hình về cấu trúc nhân quả của thế giới trở nên hữu ích. Nếu chúng ta hiểu các thành phần của thế giới cùng với những tác động nhân quả khả dĩ của chúng, thì chúng ta có thể cân nhắc một tình huống mới trước khi đưa ra các quyết định theo thói quen đầy rủi ro vốn có thể không phù hợp trong những hoàn cảnh này. Tất nhiên, việc tạo ra hoặc học một mô hình nhân quả của thế giới như vậy là một bài toán hoàn toàn khác. Phần lớn cuốn sách này đã nói về các thành phần cơ chế của một hệ thống như vậy chẳng hạn như học tập biểu diễn, và lát nữa trong chương này chúng ta sẽ đi sâu hơn một chút vào các hệ thống nhận thức trừu tượng hơn và các câu hỏi về học tập nhân quả. Trong Chương 11, chúng ta đã thấy một ví dụ nơi chúng ta biết về thế giới bằng cách biết mọi giá trị và mọi chuyển tiếp khả dĩ trong thế giới và thấy cách điều này có thể được sử dụng về mặt thuật toán. Rõ ràng điều này hữu ích để xây dựng các hệ thống ra quyết định cân nhắc kỹ lưỡng từ một mô hình thế giới nhân quả.</p>
 <p>Linh trưởng dường như có cả hai hệ thống ra quyết định này. Một bằng chứng rõ ràng về các hệ thống theo thói quen là khối lượng lớn các thí nghiệm với điều kiện hóa công cụ trong tài liệu học tập ở động vật. Mặt khác, thật dễ dàng để chúng ta tự chứng thực rằng con người có thể đưa ra các quyết định cân nhắc kỹ lưỡng. Cũng có bằng chứng ở các động vật không phải linh trưởng về sự cân nhắc. Ví dụ, từ lâu người ta đã nhận thấy rằng loài gặm nhấm đôi khi dừng lại tại các điểm ra quyết định như một ngã rẽ trong mê cung. Điều thú vị là trong những khoảng thời gian dường như nghỉ ngơi này, hồi hải mã cho thấy một mẫu phát xung khác biệt rõ rệt so với trong giai đoạn di chuyển. Chúng ta đã phác thảo trong Chương 9 một lý thuyết về hồi hải mã như một bản đồ nhận thức, bao gồm bản đồ không gian–thời gian với các trường vị trí. Do đó, người ta gợi ý rằng hồi hải mã có thể cung cấp ngữ cảnh khám phá được mô phỏng cần thiết cho việc ra quyết định cân nhắc kỹ lưỡng. Điều này cũng khớp đẹp mắt với quan sát rằng đầu vào từ hồi hải mã đi qua vỏ não trước trán giữa vào thể vân lưng giữa, nơi cùng với vỏ não trán ổ mắt, gắn liền chặt chẽ với hệ thống ra quyết định cân nhắc kỹ lưỡng như minh họa trong Hình 12.8.</p>
 <p>Hơn nữa, các lược đồ tác nhân–phê bình (actor-critic) đã được thảo luận trong Chương 11. Hiện ngày càng có nhiều bằng chứng cho thấy các phần cụ thể của thể vân bụng gọi là phần vỏ (shell) và phần lõi (core) ánh xạ rất khớp vào khuôn khổ này. Tất nhiên, sự phức tạp của bộ não và các tương tác bên trong các vùng não bao gồm động lực học của chúng có thể phức tạp hơn những gì được nắm bắt trong Hình 12.8, nhưng việc sàng lọc qua rất nhiều bằng chứng để khám phá các tổ chức và chức năng khả dĩ của não là một phần quan trọng của khoa học thần kinh tính toán.</p>
-<h3>Dự đoán phần thưởng</h3>
-<p>lỗi</p>
-<h3>Theo thói quen</h3>
-<p>lựa chọn hành động</p>
-<h3>Bộ phân xử Tín hiệu lỗi Đối tượng điều khiển</h3>
-<h3>Cân nhắc kỹ lưỡng</h3>
-<p>lập kế hoạch</p>
-<h3>Dự đoán trạng thái</h3>
-<p>lỗi</p>
+
+
+
+
+
+
+
+
+
 <p>Hình 12.9 Hình này phác thảo một hệ thống đã được triển khai trên một cánh tay robot đơn giản để nghiên cứu sự tương tác giữa hệ thống ra quyết định theo thói quen và cân nhắc kỹ lưỡng. Các con đường có mũi tên chéo đối với các hệ thống ra quyết định cho biết khả năng thích nghi (học tập) của chúng [từ Fard & Trappenberg, Frontiers in neurorobotics (2019)].</p>
 <p>Một vấn đề khi có các hệ thống ra quyết định bổ trợ là câu hỏi làm thế nào để điều phối giữa các quyết định của chúng. Khi đó dường như cần thiết phải có một dạng bộ phân xử nào đó như minh họa trong Hình 12.9. Trong đề xuất thể hiện ở hình này, bộ phân xử trao lợi thế cho hệ thống theo thói quen trừ khi hệ thống này cho thấy một độ bất định lớn dưới dạng sai số dự đoán. Trước đây đã có nhận xét rằng độ bất định nên là một yếu tố mạnh mẽ trong việc kích hoạt hệ thống ra quyết định cân nhắc kỹ lưỡng. Một sự kích hoạt như vậy cũng có thể được khởi phát bởi các tín hiệu báo nguy hiểm hoặc bởi các hệ thống chú ý. Một số vùng như vỏ não trước trán và vỏ não vành đai trước đã được liên hệ với một</p>
-<h3>X</h3>
-<h3>A</h3>
-<h3>R</h3>
-<h3>W</h3>
+
+
+
+
 <p>Hình 12.10 Một mạng Bayes với bốn biến ngẫu nhiên (R, mưa; A, áp suất khí quyển; W, bản tin (dự báo) thời tiết; X, các yếu tố nhân quả khác của mưa).</p>
 <p>sự tham gia khả dĩ vào quá trình phân xử.</p>
 <p>12.4 Suy luận xác suất: mô hình nhân quả và mạng Bayes</p>
@@ -221,10 +221,10 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Phần lớn các thảo luận trong cuốn sách này xoay quanh các cơ chế nền tảng của học tập biểu diễn và xử lý thông tin trong các mạng. Tất nhiên, rốt cuộc chúng ta muốn hiểu những cơ chế này cho phép suy luận nhân quả như thế nào. Các mô hình trừu tượng hơn trong khoa học nhận thức thường bắt đầu từ một biểu diễn ký hiệu cho trước của thế giới và mô hình hóa các quá trình nhận thức ở cấp độ trừu tượng hơn này. Một trong những lĩnh vực có ảnh hưởng nhất và khai sáng nhất theo đó là lĩnh vực suy luận Bayes trong các mô hình nhân quả. Mục này phác thảo một số kiến thức nền tảng trong lĩnh vực này. Các mô hình này thường được biểu diễn bằng các đồ thị chỉ rõ các quan hệ xác suất giữa các khái niệm, và do đó những mô hình đó còn được gọi là mô hình đồ thị (graphical models).</p>
 <p>Hãy xét ví dụ về việc dự báo liệu ngày mai trời có mưa hay không. Cụ thể hơn, chúng ta muốn ước lượng xác suất trời mưa khi biết một số quan sát nhất định. Ví dụ, chúng ta có thể đo xu hướng áp suất khí quyển bằng áp kế, hoặc xem bản tin thời tiết trên thời sự buổi tối có dự báo mưa hay không. Vì chúng ta không thể dự đoán giá trị chính xác của các biến này tại bất kỳ thời điểm nào, chúng ta coi các khái niệm này là các biến ngẫu nhiên. Tất nhiên, có nhiều yếu tố ảnh hưởng đến điều kiện thời tiết; áp suất khí quyển là một trong số đó. Ngược lại, mặc dù chúng ta nghĩ (hoặc ít nhất là hy vọng) rằng có mối tương quan cao giữa dự báo thời tiết trên bản tin buổi tối (vốn có xét đến nhiều yếu tố) và xác suất mưa vào ngày hôm sau, dự báo này chắc chắn không phải là nguyên nhân gây ra mưa. Thay vào đó, nó có phần gián tiếp ở chỗ một số nguyên nhân gây mưa ảnh hưởng đến dự báo mưa trên bản tin buổi tối.</p>
 <p>Các quan hệ nhân quả của những yếu tố khác nhau trong ví dụ này được minh họa bằng một mô hình đồ thị trong Hình 12.10. Trong các mạng Bayes như vậy, mỗi vòng tròn biểu diễn một biến ngẫu nhiên (R, mưa; A, áp suất khí quyển; W, bản tin (dự báo) thời tiết; X, các yếu tố nhân quả khác của mưa). Các mũi tên giữa chúng biểu diễn các xác suất có điều kiện.</p>
-<p>... ...</p>
-<h3>R(t-1) R(t) R(t+1)</h3>
-<h3>W(t-1)</h3>
-<h3>W(t) W(t+1)</h3>
+
+
+
+
 <p>Hình 12.11 Một mô hình Bayes động với một biến ẩn (R) và một biến quan sát được (W). Mỗi biến tuân theo điều kiện Markov bậc nhất. Các mô hình như vậy còn được gọi là mô hình Markov ẩn.</p>
 <p>Do đó, hàm mật độ của toàn bộ mô hình có thể được phân tích thành nhân tử nhờ tính độc lập có điều kiện của các nút không có mũi tên nối giữa chúng như sau</p>
 <h3>P(R, A, X, W) = P(R|A, X)P(W|A, X)P(A)P(X). (12.1)</h3>
@@ -232,27 +232,27 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Một biến thể hữu ích của các mô hình nhân quả là mạng Bayes động (DBN), vốn có tính đến các khía cạnh thời gian. Ví dụ, trong mô hình ở Hình 12.11, chúng ta xem xét liệu trời có đang mưa tại điểm đến du lịch yêu thích của chúng ta hay không. Vì không có mặt ở đó, chúng ta chỉ có thể xem kênh thời tiết vốn báo cáo vào ngày hôm đó xem có mưa hay không. Như vậy, chỉ có biến ngẫu nhiên W(t) tại thời điểm t là quan sát được, còn biến ngẫu nhiên R(t) bị ẩn. Thông tin trên kênh thời tiết không hoàn toàn mang tính kết luận, vì bản tin bao phủ một khu vực rộng lớn và có thể không chính xác cho điểm đến du lịch cụ thể của chúng ta. Mô hình có tính đến việc trời có nhiều khả năng mưa hơn nếu ngày hôm trước đã mưa. Các mạng có mẫu kết nối đơn giản như ở Hình 12.11, trong đó các nút độc lập có điều kiện với các nút khác khi biết các nút cha, được gọi là chuỗi Markov. Ngoài ra, chúng ta thường xem xét các mô hình trong đó các quy luật (xác suất có điều kiện) không phụ thuộc vào thời gian (có tính dừng). Các mô hình với những điều kiện này, và với cấu trúc của Hình 12.11 bao gồm một biến ẩn và một biến quan sát được, được gọi là mô hình Markov ẩn (hidden Markov models). Các thuật toán hiệu quả đã được tìm ra để thực hiện suy luận xác suất (suy diễn thống kê), và những mô hình như vậy ngày càng được sử dụng nhiều để mô tả các quá trình tinh thần.</p>
 <p>12.4.2 Ví dụ của Pearl</p>
 <p>Bên cạnh sự bùng nổ thuần túy về số lượng tham số khi độ phức tạp của mô hình xác suất tăng lên, còn có một lý do khác khiến hàm xác suất đồng thời không hẳn là thứ chúng ta cần biết. Các hàm mật độ đồng thời của nhiều biến mô tả sự cùng xuất hiện của các giá trị cụ thể của các biến ngẫu nhiên, và hàm xác suất đồng thời p(X, Y ) do đó đối xứng theo các đối số của nó, p(X, Y ) = p(Y, X). Điều thực tế hơn trong đời sống là suy luận về các quan hệ nhân quả. Ví dụ, chuông báo cháy phải được kích hoạt bởi một đám cháy, mặc dù có một xác suất nhỏ là chuông sẽ không kêu khi thiết bị bị hỏng. Tuy nhiên, (hy vọng là) khó có khả năng âm thanh của chuông báo cháy sẽ gây ra một đám cháy. Thật hữu ích khi minh họa các quan hệ nhân quả như vậy bằng các đồ thị như</p>
-<h3>F A</h3>
-<p>. Trong các mô hình đồ thị như vậy, các nút biểu diễn các biến ngẫu nhiên, và các liên kết giữa chúng biểu diễn các quan hệ nhân quả với xác suất có điều kiện, p(A|F). Vì chúng ta dùng mũi tên trên các liên kết, ở đây chúng ta thảo luận về đồ thị có hướng, và chúng ta cũng giới hạn thảo luận ở các đồ thị không có chu trình, gọi là đồ thị không chu trình. Đồ thị có hướng không chu trình còn được gọi là DAG.</p>
-<h3>P(E)</h3>
-<h3>P(B)</h3>
-<h3>Trộm đột nhập (Burglary)</h3>
-<h3>Động đất (Earthquake)</h3>
-<p>.002</p>
-<p>.001</p>
-<h3>B t t f f</h3>
-<h3>E t f t f</h3>
-<h3>P(A|B,E)</h3>
-<p>.95</p>
-<h3>Báo động (Alarm)</h3>
-<p>.94</p>
-<p>.29 .001</p>
-<h3>A t f</h3>
-<h3>P(J|A) A t f</h3>
-<h3>P(M|A)</h3>
-<p>.90 .05</p>
-<p>.70 .01</p>
-<h3>MaryGọi JohnGọi</h3>
+
+<p>Trong các mô hình đồ thị như vậy, các nút biểu diễn các biến ngẫu nhiên, và các liên kết giữa chúng biểu diễn các quan hệ nhân quả với xác suất có điều kiện, p(A|F). Vì chúng ta dùng mũi tên trên các liên kết, ở đây chúng ta thảo luận về đồ thị có hướng, và chúng ta cũng giới hạn thảo luận ở các đồ thị không có chu trình, gọi là đồ thị không chu trình. Đồ thị có hướng không chu trình còn được gọi là DAG.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.12 Ví dụ về mô hình nhân quả.</p>
 <p>Các mô hình nhân quả dạng đồ thị được Judea Pearl phát triển mạnh mẽ, và ví dụ sau đây được lấy từ cuốn sách Causality: models, reasoning and inference của ông. Mô hình được trình bày trong Hình 12.12. Mỗi nút trong năm nút đại diện cho một biến ngẫu nhiên nhị phân (Trộm đột nhập B={có,không}, Động đất E={có,không}, Báo động A={có,không}, John gọi J={có,không}, Mary gọi M={có,không}). Hình vẽ cũng bao gồm các bảng xác suất có điều kiện (CPT) quy định các xác suất có điều kiện được biểu diễn bởi các liên kết giữa các nút.</p>
 <p>Phân phối đồng thời của năm biến có thể được phân tích thành nhân tử theo nhiều cách tuân theo quy tắc chuỗi (quy tắc Bayes tổng quát) của lý thuyết xác suất, ví dụ như p(B, E, A, J, M) = P(B|E, A, J, M)P(E|A, J, M)P(A|J, M)P(J|M)P(M).</p>
@@ -282,22 +282,22 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Trong ví dụ trên, chúng ta đã chỉ ra cách thực hiện suy luận xác suất với các mạng biến ngẫu nhiên cho trước. Tất nhiên, điều này đòi hỏi phải biết về các phân phối cùng với các tham số liên quan. Do đó, việc ước lượng tham số phân phối từ dữ liệu là thiết yếu. Trước đây chúng ta đã thảo luận cách các hàm có thể được học, đặc biệt là với học có giám sát như trong Chương 7. Trước khi rời khỏi phần thảo luận mô hình hóa xác suất ở đây, chúng tôi muốn đề cập đến thêm một kỹ thuật thường được sử dụng để khớp các phân phối với dữ liệu theo một cách không giám sát nào đó. Quả thực, chiến lược như vậy đã được sử dụng trong phần thảo luận mã hóa dự đoán ở Chương 7. Ở đây chúng ta giả định rằng dạng tổng quát của một phân phối đã được cho trước, và bài toán còn lại là ước lượng các tham số của các mô hình tương ứng theo cách tự giám sát.</p>
 <p>Một kỹ thuật ước lượng tham số được áp dụng rộng rãi trong những tình huống như vậy là cực đại hóa kỳ vọng (expectation maximization - EM). Để giới thiệu ý tưởng đằng sau EM, chúng ta theo dõi một ví dụ về ước lượng mật độ trong một thế giới rất đơn giản. Trong thế giới đơn giản này, dữ liệu được sinh ra với xác suất ngang nhau từ hai phân phối chuẩn (Gaussian), một phân phối có trung bình µ1 = −1 và độ lệch chuẩn σ1 = 2, phân phối kia có trung bình µ2 = 4 và độ lệch chuẩn σ2 = 0.5. Hai phân phối này được minh họa trong Hình 12.13A lần lượt bằng đường nét đứt và đường chấm. Giả sử chúng ta biết rằng thế giới chỉ bao gồm dữ liệu từ hai phân phối chuẩn với xác suất ngang nhau, nhưng chúng ta không biết các hiện thực hóa (tham số) cụ thể của những phân phối này. Tri thức tiền nghiệm về hai phân phối chuẩn mã hóa một giả thuyết cụ thể tạo nên mô hình heuristic này. Trong ví dụ đơn giản này, chúng ta đã chọn các heuristic khớp với hệ thống sinh dữ liệu thực tế (thế giới), tức là chúng ta đã sử dụng tường minh một số hiểu biết về thế giới. Như đã lập luận ở trên, chúng ta có thể coi bộ não là một hệ thống động linh hoạt, mà các tham số của nó có thể được điều chỉnh để khớp với các phân phối của thế giới, và cũng có thể thông qua tiến hóa, hệ thống này đã tiến hóa để tham số hóa các khái niệm phổ biến trong thế giới của chúng ta.</p>
 <p>Việc học các tham số của hai phân phối chuẩn sẽ dễ dàng nếu chúng ta tiếp cận được thông tin về việc điểm dữ liệu nào được tạo ra bởi phân phối chuẩn nào, tức là nguyên nhân nào đã tạo ra các ví dụ cụ thể. Thật không may, chúng ta chỉ có thể quan sát dữ liệu mà không có nhãn giáo viên để giám sát quá trình học. Do đó chúng ta chọn một p(x) p(x) p(x)</p>
-<p>0.8</p>
-<p>0.8</p>
-<p>0.8</p>
-<p>0.6</p>
-<p>0.6</p>
-<p>0.6</p>
-<p>0.4</p>
-<p>0.4</p>
-<p>0.4</p>
-<p>0.2</p>
-<p>0.2</p>
-<p>0.2</p>
-<p>0</p>
-<p>0</p>
-<p>0</p>
-<p>-10 -5 5 -10 0 x -10 -5 5 -10 0 x -10 -5 5 -10 0 x</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 12.13 Ví dụ về thuật toán cực đại hóa kỳ vọng (EM) cho một mô hình thế giới với hai phân phối chuẩn. Các phân phối chuẩn của dữ liệu thế giới (dữ liệu đầu vào) được hiển thị bằng đường nét đứt và đường chấm. (A) Mô hình sinh, hiển thị bằng các đường liền nét có màu, được khởi tạo với các tham số tùy ý. Trong thuật toán EM, dữ liệu đầu vào không nhãn được gắn nhãn bằng một mô hình nhận dạng, mà trong ví dụ này chính là nghịch đảo của mô hình sinh. Dữ liệu đã gắn nhãn này sau đó được dùng để ước lượng tham số cho mô hình sinh. Kết quả học tập được hiển thị ở (B) sau hai vòng lặp, và ở (C) sau bốn vòng lặp.</p>
 <p>chiến lược tự giám sát. Theo đó, chúng ta bắt đầu với các giá trị tùy ý của các tham số mô hình và sau đó lặp lại hai bước sau cho đến khi hội tụ:</p>
 <p>Bước E (E-step): Chúng ta đưa ra các giả định về nhãn huấn luyện (hoặc xác suất dữ liệu được tạo ra bởi một nguyên nhân cụ thể) từ mô hình hiện tại (bước kỳ vọng); và</p>

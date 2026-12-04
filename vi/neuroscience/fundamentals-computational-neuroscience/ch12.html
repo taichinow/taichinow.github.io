@@ -48,14 +48,14 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Việc điều khiển các thiết bị cơ khí hoặc điện tử là một thách thức lớn mà các kỹ sư thường xuyên phải đối mặt. Do đó, không có gì ngạc nhiên khi các kỹ sư đã đóng góp rất nhiều ý tưởng về cách hệ thần kinh có thể điều khiển chuyển động của các chi. Một ví dụ điển hình về hệ thống điều khiển được minh họa trong Hình 11.1.</p>
 <p>Trong ví dụ của phần này, chúng ta chỉ định một tín hiệu xác định trạng thái mong muốn làm đầu vào cho hệ thống. Tín hiệu đầu vào này sau đó được chuyển đổi bởi một mô-đun cụ thể thành một lệnh vận động điều khiển thiết bị mà chúng ta muốn kiểm soát. Chúng ta gọi mô-đun này là bộ tạo lệnh vận động (motor command generator). Lệnh vận động được tạo ra có thể, ví dụ, là tín hiệu kích hoạt các nơ-ron vận động cụ thể trong thân não, từ đó kích thích các sợi cơ. Bộ tạo lệnh vận động có thể được xem như một mô hình nghịch đảo của động lực học</p>
 <p>Fundamentals of Computational Neuroscience. Third edition. Thomas P. Trappenberg, Oxford University Press. © Oxford University Press 2023. DOI:10.1093/oso/9780192869364.003.00 1 1 của đối tượng được điều khiển vì nó nhận một tín hiệu trạng thái và phải tạo ra lệnh vận động phù hợp sao cho đối tượng được điều khiển kết thúc ở trạng thái mong muốn. Do đó, lệnh vận động gây ra một trạng thái mới của đối tượng mà chúng ta đã gắn nhãn là ‘trạng thái thực tế’ (actual state) trong Hình 11.1.</p>
-<h3>Nhiễu loạn</h3>
-<h3>Bộ tạo lệnh vận động Mong muốn</h3>
-<h3>Trạng thái thực tế</h3>
-<h3>Hệ thống cảm giác Lệnh vận động</h3>
-<h3>Đối tượng được điều khiển</h3>
-<p>trạng thái</p>
-<h3>Hướng tâm (Afferent)</h3>
-<h3>Tái hướng tâm (Re-afferent)</h3>
+
+
+
+
+
+
+
+
 <p>Hình 11.1 Điều khiển phản hồi âm và các thành phần của một hệ thống điều khiển tiêu chuẩn.</p>
 <p>Tất nhiên, một câu hỏi lớn là làm thế nào để tìm và triển khai một bộ tạo lệnh vận động phù hợp và chính xác. Về nguyên tắc, chúng ta có thể sử dụng một mạng ánh xạ truyền thẳng được huấn luyện trên các ví dụ về hành động vận động nếu chúng ta có một người giám sát cho hệ thống biết các lệnh vận động đúng là gì. Tuy nhiên, trong thực tế chúng ta không bao giờ nhận được phản hồi chi tiết như vậy. Thay vào đó, phản hồi thường chỉ là một dấu hiệu ‘tốt’ hay ‘xấu’, hoặc liệu mọi thứ đang cải thiện hay trở nên tệ hơn. Cách học bộ tạo điều khiển vận động, còn gọi là tác nhân hành động (actor), từ phản hồi của môi trường sẽ là chủ đề của học tăng cường (RL) được thảo luận ở phần sau của chương này. Ở đây, trước tiên chúng ta thảo luận cách các bộ điều khiển như vậy được nhúng vào các hệ thống điều khiển.</p>
 <p>Một khía cạnh quan trọng của các hệ thống điều khiển tiên tiến là chúng ta cần tính đến sự không chắc chắn trong môi trường. Điều này bao gồm sự không chắc chắn trong quan sát của chúng ta về môi trường, một số tính không thể dự đoán của môi trường như các vật thể di chuyển bất ngờ, và sau này là phản hồi phần thưởng từ môi trường. Trong hệ thống điều khiển được thảo luận ở đây, chúng ta đã đưa vào một số khía cạnh này bằng một tín hiệu nhiễu loạn tác động lên đối tượng được điều khiển, có thể bao gồm nhiễu nội tại, các ảnh hưởng bên ngoài như các tải trọng khác nhau lên hệ thống, sự lão hóa của hệ thống, các nhiệt độ khác nhau làm thay đổi tính chất vật lý, v.v. Trong những trường hợp như vậy, chúng ta có thể không đạt được trạng thái mong muốn và phải khởi phát một chuyển động mới để bù đắp cho sự sai lệch giữa trạng thái mong muốn và trạng thái thực tế của đối tượng được điều khiển. Khi đó, cần phải ước lượng sự sai lệch này, điều này đòi hỏi một hệ thống cảm giác. Đối với chuyển động cánh tay, ví dụ, chúng ta có thể sử dụng phản hồi thị giác như đã đề cập ở trên. Phản hồi cảm giác sau đó được tạo ra bên ngoài cơ thể chúng ta, và chúng ta đưa vào một đường chấm chấm chạy qua hộp hệ thống cảm giác để chỉ các tín hiệu cảm giác bắt nguồn từ bên trong và bên ngoài cơ thể. Đầu vào thị giác về vị trí có thể được chuyển đổi thành một tín hiệu phản hồi mà chúng ta gọi là tái hướng tâm (re-afferent). Phản hồi cảm giác cũng có thể bắt nguồn từ các cảm biến bên trong cơ thể. Ví dụ, các tín hiệu thần kinh được tạo ra bởi sự co cơ được truyền ngược về hệ thần kinh trung ương, gọi là phản hồi cảm thụ bản thể (proprioreceptive feedback). Chúng ta gắn nhãn loại phản hồi cảm giác này là hướng tâm (afferent) trong Hình 11.1.</p>
@@ -65,41 +65,41 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Sơ đồ thứ hai, được hiển thị trong Hình 11.2B, sử dụng một mô hình nghịch đảo (inverse model) thay cho mô hình thuận trong sơ đồ trước và do đó được gọi là bộ điều khiển mô hình nghịch đảo. Mô hình nghịch đảo, được tích hợp như một vòng phụ vào bộ điều khiển phản hồi tiêu chuẩn, học cách hiệu chỉnh phép tính của bộ tạo lệnh vận động. Lý do sơ đồ này hoạt động tương tự như ví dụ trước. Phản hồi cảm giác có thể được sử dụng để làm cho bộ điều khiển mô hình nghịch đảo chính xác hơn trong khi nó cung cấp các tín hiệu hiệu chỉnh cần thiết kịp thời để được đưa vào lệnh vận động. Cả hai hệ thống điều khiển, bộ điều khiển mô hình thuận và bộ điều khiển mô hình nghịch đảo, đều là các bộ điều khiển bền vững và hoàn toàn có thể được triển khai trong não bộ. Ví dụ, các mô hình như vậy đã được thảo luận như những mô hình cho tiểu não, như được phác thảo bên dưới. Sau đó, chúng ta sẽ thảo luận về một hệ thống điều khiển khác, bộ phê bình thích nghi (adaptive critic), đã được đề xuất như một mô hình của hạch nền (basal ganglia).</p>
 <p>11.1.3 Sơ đồ actor–critic</p>
 <p>Trong phần trước, chúng ta đã thảo luận các phương pháp ước lượng hàm giá trị, sau đó có thể được dùng để đánh giá các chính sách (policies). Khi sử dụng học tăng cường để điều khiển, chúng ta muốn thay đổi các chính sách nhằm tối đa hóa lợi tức cho tác tử. Do đó, các phương pháp đầy đủ bao gồm một quy trình xen kẽ, trong đó các chính sách được thay đổi theo các hàm giá trị ước lượng, và sau đó chính sách mới được đánh giá bằng cách ước lượng</p>
-<h3>A. Bộ điều khiển mô hình thuận</h3>
-<h3>Nhiễu loạn</h3>
-<h3>Bộ tạo lệnh vận động Mong muốn</h3>
-<h3>Trạng thái thực tế</h3>
-<h3>Hệ thống cảm giác Lệnh vận động</h3>
-<h3>Đối tượng được điều khiển</h3>
-<p>trạng thái</p>
-<h3>Mô hình động lực học thuận</h3>
-<h3>Mô hình đầu ra thuận</h3>
+
+
+
+
+
+
+
+
+
 <p>+</p>
-<h3>Hướng tâm (Afferent)</h3>
-<h3>Tái hướng tâm (Re-afferent)</h3>
-<h3>B. Bộ điều khiển mô hình nghịch đảo</h3>
-<h3>Mô hình nghịch đảo</h3>
-<h3>Nhiễu loạn</h3>
+
+
+
+
+
 <p>-+</p>
-<h3>Bộ tạo lệnh vận động Trạng thái mong muốn</h3>
-<h3>Trạng thái thực tế</h3>
-<h3>Hệ thống cảm giác Lệnh vận động</h3>
-<h3>Đối tượng được điều khiển</h3>
-<h3>Hướng tâm (Afferent)</h3>
-<h3>Tái hướng tâm (Re-afferent)</h3>
+
+
+
+
+
+
 <p>Hình 11.2 Hai hệ thống điều khiển tiên tiến tích hợp các mô hình để điều chỉnh hiệu chỉnh trong hệ thống. Các mô hình này được huấn luyện bằng phản hồi cảm giác, được chỉ ra bởi các mũi tên đi qua các thành phần này.</p>
 <p>hàm giá trị cho chính sách này. Điều thú vị là không cần thiết phải ước lượng hàm giá trị một cách hoàn hảo cho một chính sách nhất định hoặc tìm trực tiếp chính sách tốt nhất cho một hàm giá trị nhất định. Hệ thống có thể bắt đầu với một hệ thống hoạt động yếu, và học tăng cường sẽ cải thiện hệ thống một cách tăng dần. Có thể chứng minh rằng một hệ thống tự khởi động (bootstrapping) như vậy hội tụ về các giải pháp tối ưu miễn là hệ thống có tính ergodic, nghĩa là mỗi trạng thái khả dĩ của môi trường đều đạt được trong thời gian hữu hạn. Tuy nhiên, thay vì đi theo nhiều ứng dụng kỹ thuật tiên tiến trong lĩnh vực này, chúng ta sẽ thảo luận một số ví dụ có liên quan đến quá trình xử lý của não bộ.</p>
 <p>Hệ thống điều khiển tiên tiến nhất được gọi là sơ đồ actor–critic được minh họa trong Hình 11.3. Một hệ thống điều khiển như vậy đại diện cho một khuôn khổ phù hợp để thảo luận về các chức năng của não bộ. Ở đây chúng ta cung cấp góc nhìn hệ thống điều khiển của phương pháp này, và thảo luận thêm chi tiết bên dưới sau khi chúng ta đã hình thức hóa bối cảnh RL.</p>
 <p>Lưu ý sự tương đồng của sơ đồ điều khiển này với bộ điều khiển mô hình nghịch đảo được phác thảo trong Hình 11.2B. Tuy nhiên, bộ phê bình (critic) được thiết kế để dự đoán lệnh vận động đúng cho các hành động chính xác trong tương lai và do đó có thể giám sát bộ tạo lệnh vận động. Bộ tạo lệnh vận động thường được gọi là bộ hành động (actor) trong khuôn khổ này. Bộ phê bình thích nghi</p>
-<h3>Bộ phê bình (Critic)</h3>
-<h3>Nhiễu loạn Tín hiệu tăng cường</h3>
-<h3>Bộ tạo lệnh vận động (actor) Mong muốn</h3>
-<h3>Trạng thái thực tế</h3>
-<h3>Hệ thống cảm giác Lệnh vận động</h3>
-<h3>Đối tượng được điều khiển</h3>
-<p>trạng thái</p>
-<h3>Hướng tâm (Afferent)</h3>
-<h3>Tái hướng tâm (Re-afferent)</h3>
+
+
+
+
+
+
+
+
+
 <p>Hình 11.3 Bộ điều khiển phê bình thích nghi.</p>
 <p>ước lượng các hàm giá trị và sử dụng chúng để hướng dẫn các hành động của tác tử. Sơ đồ này đã chứng tỏ rất hữu ích trong các ứng dụng kỹ thuật như điều khiển thang máy hoặc điều chỉnh các tham số vận hành của một nhà máy lọc dầu. Các triển khai thần kinh và mối liên hệ với quá trình xử lý của não bộ sẽ được thảo luận bên dưới.</p>
 <p>11.2 Điều kiện hóa cổ điển và học tăng cường</p>
@@ -107,21 +107,21 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Một ví dụ tốt về nhiệm vụ học tập như vậy đối với một tác tử là học chơi quần vợt. Trong trường hợp này, tác tử có thể thử các động tác và được thưởng bằng số điểm mà tác tử ghi được thay vì một giáo viên chỉ định từng chuyển động cơ bắp mà chúng ta cần thực hiện. Hoặc, trong trường hợp của rô-bốt, một kỹ sư thiết kế từng chuỗi kích hoạt động cơ. Một cách tiếp cận giống với học có giám sát là có một huấn luyện viên minh họa các động tác đúng. Loại học có giám sát này được gọi là học bắt chước (imitation learning) trong bối cảnh này. Phần lớn học bắt chước tuân theo thảo luận trước đây nên chúng ta sẽ tập trung trong chương này vào một kịch bản học tập quan trọng, nơi tác tử chỉ nhận được phản hồi đơn giản sau các khoảng thời gian hành động dưới dạng phần thưởng hoặc hình phạt mà không nêu chi tiết hành động nào đã đóng góp vào kết quả. Loại kịch bản học tập này được gọi là học tăng cường (RL).</p>
 <p>Việc học với các tín hiệu phần thưởng đã được các nhà tâm lý học nghiên cứu trong nhiều năm dưới thuật ngữ điều kiện hóa (conditioning). Trong điều kiện hóa cổ điển được minh họa trong Hình 11.4A, một tác tử nhận được phần thưởng sau một tín hiệu gợi ý cụ thể. Ví dụ, trong các thí nghiệm nổi tiếng của Pavlov, một con chó nhận được phần thưởng thức ăn sau khi nghe tiếng chuông reo. Nhờ đó, con chó học được sự liên kết giữa tín hiệu và phần thưởng mà Pavlov đã chứng minh bằng cách đo lượng nước bọt tiết ra như một phản ứng với tiếng chuông reo. Theo một thuật ngữ tổng quát hơn, tác tử phải giải quyết bài toán gán công trạng (credit assignment problem), tức là học xem những sự kiện nào tương quan với việc nhận được phần thưởng. Mặc dù điều này tương tự như học có giám sát theo nghĩa đó, học tăng cường thường cũng phải giải quyết bài toán gán công trạng theo thời gian, trong đó phần thưởng chỉ xuất hiện sau một độ trễ thời gian.</p>
 <p>để nghiên cứu điều kiện hóa công cụ A. Điều kiện hóa cổ điển 5 4 3 6 7</p>
-<p>2</p>
-<p>1</p>
-<p>0</p>
+
+
+
 <p>Hình 11.4 (A) Thiết lập thí nghiệm của điều kiện hóa cổ điển. Các thí nghiệm như vậy không đòi hỏi động vật (tác tử) phải thực hiện một hành động nào. (B) Một thiết lập điều kiện hóa công cụ (instrumental conditioning), trong đó một loài gặm nhấm phải học cách đi qua mê cung và đưa ra quyết định tại ngã ba về hướng đi. Một bài toán ra quyết định như vậy đòi hỏi hành động của một actor.</p>
 <p>Trong bối cảnh hơi khác của điều kiện hóa công cụ, tác tử phải thực hiện một hành động để nhận được phần thưởng. Do đó, điều này buộc tác tử phải đưa ra quyết định. Một thiết lập ví dụ được hiển thị trong Hình 11.4B. Trong thí nghiệm được minh họa, một loài gặm nhấm được đặt trong một mê cung chữ T với lượng thức ăn có kích thước khác nhau ở mỗi đầu nhánh ngang của mê cung chữ T. Con vật có thể đi lang thang xung quanh cho đến khi tìm thấy một số phần thưởng. Đây là giai đoạn khám phá (exploration). Sau khi tìm thấy một số phần thưởng, tác tử sau đó sẽ có thể khai thác (exploit) kiến thức này trong các lần thử tiếp theo.</p>
 <p>Chúng ta đã đưa vào hai kích thước phần thưởng khác nhau trong mê cung chữ T để minh họa một vấn đề phổ biến trong các ứng dụng thực tế. Đó là, nếu chúng ta chỉ khai thác phần thưởng tìm thấy đầu tiên, làm thế nào chúng ta có thể tìm thấy phần thưởng tốt hơn. Do đó, có một sự đánh đổi thú vị giữa khám phá và khai thác (exploration-exploitation trade-off) có thể ảnh hưởng đến các hành vi khác nhau.</p>
 <p>Có hai cách tiếp cận chính để học các hệ thống ra quyết định như vậy mà chúng ta gọi là RL không mô hình (model-free) và RL dựa trên mô hình (model-based). Trong RL không mô hình, chúng ta chỉ đơn giản khai thác trí nhớ về phần thưởng ở các trạng thái cụ thể của môi trường. Ngược lại, một cách tiếp cận dựa trên mô hình nhằm mục đích trước tiên học một mô hình của thế giới, từ đó nó có thể suy luận các hành động tốt để đạt tới các trạng thái có phần thưởng. Từ ‘mô hình’ ở đây đề cập đến một mô hình của môi trường và các hành động khả dĩ mà từ đó có thể tính toán các hành động tối ưu. Một hệ thống cân nhắc kỹ lưỡng như vậy dường như có những lợi thế rõ ràng về tính linh hoạt và khả năng khái quát hóa sang các môi trường mới với các hành vi hướng mục tiêu rõ ràng. Tuy nhiên, cũng rõ ràng là một cách tiếp cận như vậy cần một khuôn khổ mô hình phức tạp hơn, và việc tính toán các phản ứng tối ưu cũng đòi hỏi nỗ lực và có thể mất một khoảng thời gian. Ngược lại, các quyết định không mô hình có thể nhanh chóng vì nó chỉ tự động lặp lại các hành động mang lại phần thưởng trước đó mà không cần cân nhắc nhiều. Các hệ thống ra quyết định như vậy giống với việc ra quyết định theo thói quen hơn nhiều. Có nhiều bằng chứng cho thấy cả hai hệ thống ra quyết định này đều được hiện thực hóa trong não bộ.</p>
 <p>Phần lớn học tăng cường trong tài liệu AI và điều kiện hóa cơ bản trong tài liệu học tập ở động vật đều thảo luận về cách tiếp cận không mô hình, và rất đáng để phác thảo ý tưởng chính ở đây trước khi đi sâu vào chi tiết. Động lực chính trong lý thuyết này là học sai phân thời gian (temporal difference learning). Đối với điều này, chúng ta xem xét một tác tử ở các trạng thái khả dĩ khác nhau s, và tác tử muốn chọn các trạng thái có giá trị lớn. Giá trị V (s) của một trạng thái theo đó được định nghĩa bởi phần thưởng tức thời r(s) cộng với tất cả phần thưởng trong tương lai. Điều này cũng được gọi là lợi tức (return). Chúng ta có thể học hàm giá trị</p>
-<h3>TD</h3>
-<h3>Học</h3>
+
+
 <h3>V</h3>
 <h3>V st</h3>
-<h3>Hành động</h3>
+
 <p>at</p>
-<h3>Quỹ đạo</h3>
+
 <p>Hình 11.5 Minh họa RL không mô hình với một mạng nơ-ron làm bộ xấp xỉ cho hàm giá trị. Việc huấn luyện đạt được thông qua học Sai phân Thời gian (TD), và đầu ra của bộ phê bình (critic) này được sử dụng để hướng dẫn hành vi của tác tử.</p>
 <p>bằng mạng nơ-ron như minh họa trong Hình 11.5. Vấn đề duy nhất là tác tử không có giáo viên cho biết giá trị thực sự của trạng thái là bao nhiêu. Giáo viên chỉ cho biết phần thưởng tức thời. Ý tưởng chính bây giờ là một dạng tự khởi động (bootstrapping), trong đó tác tử ước lượng phần thưởng tương lai từ hàm giá trị ở trạng thái tiếp theo mà tác tử ghé thăm. Do đó, quy tắc học bao gồm hiệu số giữa giá trị mới (được ước lượng) r(s) + γV (s + 1) và giá trị mà nó giả định trước trải nghiệm mới, V (s). Hiệu số này được gọi là lỗi sai phân thời gian (temporal difference error)</p>
 <p>TD = r(s) + γV (s + 1) −V (s), (11.1) và mạng có thể được huấn luyện, ví dụ, bằng cách cực tiểu hóa trung bình bình phương của lỗi sai phân thời gian.</p>
@@ -142,21 +142,21 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>RL đối mặt với một số thách thức. Một thách thức được gọi là bài toán gán công trạng (credit assignment problem). Điều này bao gồm việc hành động nào (gán công trạng không gian) và tại thời điểm nào (gán công trạng thời gian) của hệ thống nên được ghi công cho việc đạt được phần thưởng. Một khía cạnh quan trọng khác hoàn toàn mới so với học có giám sát là tác tử phải tìm kiếm các giải pháp bằng cách thử các hành động khác nhau. Do đó, tác tử nhìn chung phải đóng một vai trò tích cực trong việc khám phá các lựa chọn. Ngay cả khi tác tử tìm thấy một giải pháp mang lại cho nó một số phần thưởng, câu hỏi vẫn có thể đặt ra là liệu đây có phải là một giải pháp tốt hay tác tử nên tìm kiếm một giải pháp tốt hơn hoặc gắn bó với các phần thưởng đã biết. Vấn đề này thường được phát biểu là ‘sự đánh đổi giữa khám phá và khai thác’. Giả sử rằng loài gặm nhấm (tác tử) đã tìm thấy phần thưởng thức ăn nhỏ hơn ở cuối nhánh trái của mê cung chữ T. Khi đó, nhiều khả năng con vật sẽ rẽ trái trong các lần thử tiếp theo để nhận phần thưởng thức ăn. Như vậy, tác tử đã học được rằng hành động rẽ trái và đi đến cuối nhánh gắn liền với phần thưởng thức ăn. Tất nhiên, trong trường hợp này, con vật cũng có thể nhận được phần thưởng lớn hơn khi khám phá nhánh phải của mê cung, điều này một lần nữa minh họa sự đánh đổi khám phá–khai thác trong các bối cảnh học tập như vậy.</p>
 <p>Nhiều ứng dụng của học tăng cường hiện nay áp dụng mạng sâu làm bộ học. Tuy nhiên, chúng ta sẽ bắt đầu hình thức hóa thảo luận về RL bằng biểu diễn dạng bảng truyền thống hơn của các hàm, điều này sẽ cho chúng ta cơ hội thảo luận các ví dụ chính xác mà không cần xấp xỉ hàm. Sau đó chúng ta sẽ quay lại việc sử dụng các bộ xấp xỉ hàm.</p>
 <p>Để minh họa các sơ đồ học tăng cường khác nhau được thảo luận trong chương này, chúng ta sẽ áp dụng các thuật toán này vào một phiên bản đơn giản hóa của ví dụ mê cung chữ T đã đề cập ở trên. Để giữ cho các chương trình tối giản và gọn gàng, chúng ta tập trung vào phần tuyến tính phía trên của mê cung như minh họa trong Hình 11.6. Các trạng thái s của mê cung được gắn nhãn từ 0 đến 4. Một phần thưởng có giá trị 1 được cung cấp ở trạng thái 0 và một phần thưởng có giá trị 2 được cung cấp ở trạng thái 4. Hàm Q rời rạc có 10 giá trị tương ứng với mỗi hành động khả dĩ ở mỗi trạng thái. Ở các trạng thái 1, 2 và 3, đây là các hành động di chuyển sang trái hoặc di chuyển sang phải. Các trạng thái có phần thưởng, trạng thái 0 và 4, là các trạng thái kết thúc và tác tử sẽ ở lại các trạng thái này nếu không được nhắc di chuyển. Chúng ta mã hóa điều này bằng hành động được gắn nhãn là 0 trong hình.</p>
-<h3>Đến</h3>
-<h2>0 2 1 4 3 Trạng thái Hành động</h2>
-<p>s s l r l r l r s s s s l r l r l r s s</p>
-<p>1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1</p>
-<h2>0 1 2 3 4 5 6 7 8 9</h2>
-<h3>Trạng thái x: 0 1 2 3 4</h3>
-<p>0</p>
-<p>1 ρ(x): 1 0 0 0 2</p>
-<h3>Từ</h3>
-<p>2 s s l r l r l r s s Q*(x,u):</p>
-<h2>0 0 1 0.5 0.5 1 0.5 2 0 0</h2>
-<p>3 π(x):</p>
-<p>4</p>
-<h2>Chỉ số</h2>
-<p>0 1 2 3 4 5 6 7 8 9</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 11.6 Thí nghiệm ví dụ với mê cung chữ T đơn giản hóa, trong đó chúng ta tập trung vào phần ngang thú vị hơn của mê cung (mê cung tuyến tính). Phía bên phải hiển thị ma trận chuyển tiếp tương ứng cho chính sách tối ưu.</p>
 <p>Để bắt đầu lập trình các ví dụ này, chúng ta sẽ định nghĩa một số hàm đơn giản như trình bày bên dưới. Hai hàm đầu tiên là các hàm môi trường gồm hàm chuyển tiếp τ(s, a) và hàm phần thưởng ρ(s). Lưu ý rằng các hàm này thường không được tác tử biết trước, nhưng chúng ta sẽ quay lại điểm này. Ngoài ra, chúng ta cung cấp một số hàm trợ giúp, một hàm tính toán chính sách từ hàm giá trị như sẽ thảo luận ngay sau đây, và một hàm idx(a) để biến đổi biểu diễn hành động a ∈{−1, 1} thành các chỉ số tương ứng idx ∈{0, 1}, điều mà chúng ta cần cho việc triển khai cụ thể các hành động trong ví dụ này.</p>
 <p>Listing 11.1 RL.ipynb (Part 1) 1 ## Reinforcement l e a r n i n g in 1d maze 2 import numpy as np 3 import m a t p l o t l i b . pyplot as p l t 4 5 def tau ( s , a ) : 6 i f s==0 or s ==4: r e t u r n ( s ) 7 e l s e : r e t u r n ( s+a ) 8 def rho ( s , a ) : 9 r e t u r n ( s==1 and a==−1)+2∗( s==3 and a == 1) 10 def c a l c p o l i c y (Q) : 11 p o l i c y =np . zeros ( 5 ) 12 f o r s in range ( 0 , 5 ) : 13 a c t i o n i d x =np . argmax (Q[ s , : ] ) 14 p o l i c y [ s ]=2∗a c t i o n i d x −1 15 p o l i c y [0]= p o l i c y [4]=0 16 r e t u r n p o l i c y . astype ( i n t ) 17 def idx ( a ) : 18 r e t u r n ( i n t ( ( a + 1 ) / 2 ) )</p>
@@ -183,11 +183,11 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <h3>Qπ(s, a) = ρ(s, a) + γ</h3>
 <p>γt−1ρ(st, π(st)) t=1</p>
 <p>∞ X</p>
-<p>"</p>
+
 <p># γt−2ρ(st, π(st))</p>
 <p>= ρ(s, a) + γ ρ(τ(s, a), π(τ(s, a))) + γ</p>
-<p>.</p>
-<p>t=2</p>
+
+
 <p>Số hạng trong ngoặc vuông bằng hàm giá trị của trạng thái đạt được sau phép chuyển tiếp τ(s, a)</p>
 <h3>Qπ(τ(s, a), π(τ(s, a))) = V π(τ(s, a)). (11.9)</h3>
 <p>Hàm Q và hàm V ở đây tương đương nhau vì chúng ta đang tuân theo chính sách trong các bước này. Sử dụng thực tế này trong phương trình trên, chúng ta thu được phương trình Bellman π: Qπ(s, a) = ρ(s, a) + γQπ(τ(s, a), π(τ(s, a))). (11.10)</p>
@@ -260,55 +260,55 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Vì vậy, chúng ta thực sự đang đánh giá chính sách tối ưu, điều này đòi hỏi chúng ta phải đưa việc khám phá về 0 ở cuối, ϵ →0. Mã nguồn tương ứng cho SARSA là:</p>
 <p>Listing 11.12 RL.ipynb (Part 12) 1 p r i n t ( ’−−> SARSA’ ) 2 3 Q=np . zeros ( [ 5 , 2 ] ) 4 e r r o r = [ ] 5 alpha =1; 6 f o r t r i a l in range ( 2 0 0 ) : 7 p o l i c y = c a l c p o l i c y (Q) 8 s=2 9 f o r t in range ( 0 , 5 ) : 10 a= p o l i c y [ s ] 11 i f np . random . rand () <0.1: a=−a # e p s i l o n greedy 12 a2=idx ( p o l i c y [ tau ( s , a ) ] ) 13 TD=rho ( s , a )+gamma∗Q[ tau ( s , a ) , a2]−Q[ s , idx ( a ) ] 14 Q[ s , idx ( a )]=Q[ s , idx ( a )]+ alpha ∗TD 15 s= tau ( s , a ) 16 e r r o r . append ( np . sum ( np . sum ( np . abs ( np . s u b t r a c t (Q, Qana ) ) ) ) ) 17 18 p r i n t ( ’Q values : \n ’ , np . t r a n s p o s e (Q) ) 19 p r i n t ( ’ p o l i c y : \n ’ , np . t r a n s p o s e ( p o l i c y ) ) 20 p l t . f i g u r e ( ) ; p l t . p l o t ( e r r o r ) 21 p l t . x l a b e l ( ’ i t e r a t i o n ’ ) ; p l t . y l a b e l ( ’ e r r o r ’ ) với đầu ra --> SARSA Q values: [[0. 1. 0.5 0.5 0. ] [0. 0.5 1. 2. 0. ]] policy: [ 0 -1 1 1 0] Hình 11.7 cho thấy hiệu số giữa giá trị Q của thuật toán này và giá trị Q của nghiệm giải tích tiến về 0 và do đó hội tụ về nghiệm đúng.</p>
 <p>Đôi khi việc này có thể mất nhiều lần lặp hơn vì việc khám phá các trạng thái ngoài chính sách không thường xuyên. Tất nhiên, điều này cũng phụ thuộc vào chiến lược khám phá.</p>
-<p>4</p>
-<p>3 lỗi</p>
-<p>2</p>
-<p>1</p>
-<p>0</p>
-<p>0 50 100 150 200 lần lặp</p>
+
+
+
+
+
+
 <p>Hình 11.7 Đường cong học tập ví dụ của thuật toán SARSA. Lỗi là hiệu số tuyệt đối giữa giá trị Q của thuật toán này và giá trị Q được tính bằng giải tích ở trên.</p>
 <h3>Lưu ý rằng chúng ta đã đặt tốc độ học α = 1 cho ví dụ này, điều này làm cho quy tắc cập nhật trông tương tự như phương pháp lặp của trường hợp dựa trên mô hình</h3>
 <p>Qi+1(si, ai) = (ri+1 + γQi(si+1, ai+1). (11.22)</p>
 <p>Tuy nhiên, có một sự khác biệt lớn. Trước đây chúng ta lặp qua tất cả các trạng thái khả dĩ với kiến thức về hàm chuyển tiếp và hàm phần thưởng; do đó tác tử thực sự không phải khám phá môi trường và chỉ có thể ‘ngồi đó’ và tính toán xem hành động tối ưu là gì. Đây là lợi ích của học tăng cường dựa trên mô hình. Ngược lại, ở đây chúng ta thảo luận trường hợp không biết hàm chuyển tiếp và hàm phần thưởng và do đó phải khám phá môi trường bằng cách hành động trong đó. Vì điều này thường gắn liền với một chuyển động vật lý, nó tốn thời gian và do đó giới hạn việc khám phá mà chúng ta có thể làm. Vì vậy, thông thường một tác tử không thể khám phá tất cả các trạng thái khả dĩ trong các môi trường lớn. Ngoài ra, tốc độ học α = 1 không phải lúc nào cũng được khuyến khích vì một bối cảnh phổ biến hơn là bản thân phần thưởng mang tính xác suất. Một giá trị α nhỏ hơn khi đó đại diện cho một dạng lấy trung bình trượt và do đó ước lượng giá trị kỳ vọng của phần thưởng.</p>
-<h3>r(x): 0 0 0 0 1 π(x):</h3>
-<p>Q(x,u): 0 0 0 0 0 0 0 0</p>
-<p>0 0 0 0 0 0 0</p>
-<p>0 0 0 0 1 1/2 0 0</p>
-<p>0 0 0 1/8</p>
-<p>0 1/4</p>
-<p>1 1/2</p>
-<p>1</p>
-<p>0 0 0 0 0 0 0 0</p>
-<p>0 0 0 0 0 0 0</p>
-<p>1 1/2 0 0</p>
-<p>0 0 0 1/4</p>
-<p>0 1/8</p>
-<p>0</p>
-<p>0 0 1/4</p>
-<p>1 1/2</p>
-<p>1</p>
-<p>0 0 0 0 0 0 0 0</p>
-<p>0 0</p>
-<p>0 0 0 0 1 1/2</p>
-<p>0 0</p>
-<p>0 0 1 1/2</p>
-<p>0 0 1/8</p>
-<p>0 0 0 1/2</p>
-<p>0 1/4</p>
-<p>0 1/4</p>
-<p>0 1/4</p>
-<p>0 0 0</p>
-<p>0 0 0 0 1</p>
-<p>0 0 0 0 1 0 0</p>
-<p>0 0 1 0 0</p>
-<p>0 1</p>
-<p>1/2 0 1/4 1/2</p>
-<p>0 1/8</p>
-<p>0</p>
-<p>1/2</p>
-<h3>0</h3>
-<h3>Tập 1 Tập 2</h3>
-<p>Tập 3 Tập 4</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 11.8 Ví dụ về sự ‘lan truyền ngược’ của phần thưởng (không nên nhầm lẫn với thuật toán lan truyền ngược trong học có giám sát). Trong ví dụ này, một tập luôn bắt đầu ở trạng thái ngoài cùng bên trái và chính sách là luôn đi sang phải. Phần thưởng được nhận ở trạng thái ngoài cùng bên phải.</p>
 <p>Sẽ rất hữu ích khi tự tính qua một vài lần lặp của thuật toán SARSA bằng tay cho ví dụ mê cung tuyến tính. Trong ví dụ minh họa ở Hình 11.8, chúng ta đã thay đổi tình huống thành một mê cung tuyến tính trong đó trạng thái luôn bắt đầu ở trạng thái ngoài cùng bên trái và phần thưởng r = 1 được nhận ở trạng thái ngoài cùng bên phải. Chính sách là luôn đi sang phải, đây cũng là chính sách tối ưu trong tình huống này. Tại bước thời gian đầu tiên của tập đầu tiên, chúng ta đang ở trạng thái ngoài cùng bên trái và đánh giá giá trị của việc đi sang phải. Ở trạng thái tương ứng bên phải không có phần thưởng nào được trao, và hàm giá trị cũng bằng 0. Vì vậy giá trị của cặp trạng thái-hành động này là 0. Điều tương tự cũng đúng cho mỗi bước cho đến khi chúng ta ở trạng thái ngay trước trạng thái phần thưởng. Tại thời điểm này, giá trị được cập nhật thành phần thưởng của trạng thái tiếp theo. Trong tập thứ hai, giá trị của trạng thái thứ nhất và thứ hai vẫn bằng 0, nhưng trạng thái thứ ba được cập nhật thành γ ∗1 vì giá trị của trạng thái tiếp theo tuân theo chính sách được cho là 1, và chúng ta chiết khấu giá trị này theo γ. Đi qua nhiều tập hơn, có thể thấy rằng giá trị ‘lan truyền ngược’ từng bước một trong mỗi tập. Lưu ý rằng sự lan truyền ngược giá trị này không nên nhầm lẫn với thuật toán lan truyền ngược (backpropagation) trong học có giám sát. Ngoài ra, hãy để ý rằng các giá trị của hàm Q cho việc đi sang trái không được cập nhật vì chúng ta chỉ tuân theo chính sách tối ưu một cách tất định. Một số bước khám phá cuối cùng sẽ cập nhật các giá trị này, mặc dù có thể mất một thời gian dài cho đến khi các giá trị này lan truyền qua hệ thống.</p>
 <h3>Có một thuật toán cơ bản quan trọng nữa mà chúng ta cần đề cập trong phần này về học sai phân thời gian. Thuật toán cuối cùng này là sử dụng một cách thay thế để ước lượng hàm giá trị bằng cách tiếp cận ngoài chính sách (off-policy) cho bước ước lượng từ mỗi trạng thái đã ghé thăm. Tức là, chúng ta kiểm tra tất cả các hành động khả dĩ từ trạng thái mà chúng ta đánh giá và cập nhật hàm giá trị với lợi tức kỳ vọng tối đa, h i a′ Qi(si+1, a′) −Qi(si, ai)</h3>
@@ -318,14 +318,14 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>21 p l t . p l o t ( e r r o r , ’ r ’ ) ; 22 p l t . x l a b e l ( ’ i t e r a t i o n ’ ) ; p l t . y l a b e l ( ’ e r r o r ’ ) với đầu ra --> Q-Learning: Q values: [[0. 1. 0.5 0.5 0. ] [0. 0.5 1. 2. 0. ]] policy: [ 0 -1 1 1 0]</p>
 <p>11.3.3.2 TD(λ)</p>
 <p>Ví dụ về mê cung tuyến tính trong phần trước đã cho thấy rằng kỳ vọng phần thưởng lan truyền ngược trong mỗi tập, do đó đòi hỏi nhiều lần lặp lại các tập để đánh giá hàm giá trị. Lý do cho điều này là chúng ta chỉ ghi công cho bước đi đến một trạng thái có giá trị cho bước ngay trước đó và do đó chỉ cập nhật hàm giá trị tương ứng. Một cách tiếp cận khác là theo dõi những trạng thái nào đã dẫn đến phần thưởng và gán công trạng cho từng bước đã được ghé thăm. Tuy nhiên, vì chúng ta chiết khấu phần thưởng tỷ lệ với thời gian cần thiết để đến được trạng thái có phần thưởng, chúng ta cũng cần tính đến điều này.</p>
-<h3>r(x): 0 0 0 0 1 π(x):</h3>
-<p>Q(x,u): e=0</p>
-<p>0 0 0 e=1 e=0 e=0</p>
-<p>0 e=1 e=γ e=0 e=0</p>
-<p>0 0 0 0 e=γ e=γ2 e=0 e=1</p>
-<p>0 0 0 0 e=γ2 e=γ3 e=1 e=γ</p>
-<h3>1/4 1 1/2 1/8</h3>
-<p>Tập 1</p>
+
+
+
+
+
+
+
+
 <p>Hình 11.9 Ví dụ về sự ‘lan truyền ngược’ của phần thưởng trong thuật toán TD(1). So với sự lan truyền ngược chậm chạp trong thuật toán TD(0), như minh họa trong Hình 11.8, bộ nhớ được bổ sung cho phép gán công trạng trong toàn bộ tập.</p>
 <p>Để hiện thực hóa điều này, chúng ta giới thiệu một vết đủ điều kiện (eligibility trace) mà chúng ta gọi là e(s, a). Ban đầu, vết đủ điều kiện này được đặt bằng 0 cho tất cả các trạng thái. Đối với mỗi trạng thái đã ghé thăm, chúng ta đặt trạng thái đủ điều kiện bằng 1 cho trạng thái hiện tại này, và chúng ta chiết khấu tính đủ điều kiện cho tất cả các trạng thái khác theo γ. Điều này được minh họa trong Hình 11.9. Trong hình, chúng ta chỉ ra vết đủ điều kiện tại mỗi bước thời gian. Lưu ý cách vết đủ điều kiện tích tụ trong một tập cho đến khi đạt đến trạng thái có phần thưởng, tại thời điểm đó giá trị của tất cả các trạng thái được cập nhật theo đúng tỷ lệ. Do đó, thuật toán này chỉ cần một tập tối ưu để tìm ra hàm giá trị chính xác, ít nhất là trong trường hợp này với tốc độ học α = 1. Như vậy, để chuyển một thuật toán TD sang TD(1), chúng ta thay đổi việc xây dựng vết đủ điều kiện ở mỗi bước e(s, a) ←e(s, a)γ cho mọi s,a (11.24)</p>
 <h3>và cập nhật tất cả các giá trị Q tỷ lệ với lỗi TD của bước này nhân với vết đủ điều kiện,</h3>
@@ -345,16 +345,16 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Hình 11.10 Ví dụ về các màn hình video của trình mô phỏng trò chơi Atari 2600.</p>
 <p>Để minh họa ý tưởng cơ bản của việc sử dụng mạng nơ-ron với RL, chúng ta quay lại ví dụ mê cung của mình. Dạng cơ bản của việc triển khai hàm Q bằng mạng nơ-ron là tạo ra một mạng nơ-ron nhận đầu vào là một trạng thái và một hành động, sau đó xuất ra các giá trị Q như minh họa trong Hình 11.11 với mạng A. Để huấn luyện mạng này bằng học có giám sát, chúng ta sẽ cần các ví dụ về hàm giá trị, thứ mà tất nhiên chúng ta không có. Tuy nhiên, chúng ta đã thảo luận cách có thể ước lượng các giá trị như vậy bằng sai phân thời gian trong khi khám phá các quỹ đạo trong môi trường. Ví dụ, chúng ta có thể bắt đầu với một hàm Q tùy ý, sử dụng SARSA để ước lượng một phiên bản cải thiện của Q, và sau đó sử dụng phiên bản này làm trạng thái mong muốn trong một hàm mất mát bình phương trung bình. Nghĩa là, chúng ta có thể định nghĩa số hạng lỗi (hàm mất mát) sau đây</p>
 <p>E(st, at) = (rt+1 + γQ(st+1, ut+1; w) −Q(st, at; w))2 (11.27) và sử dụng lan truyền ngược để huấn luyện các trọng số của mạng biểu diễn hàm Q.</p>
-<p>3 Q(a ) Q(a ) s1 a Q Q(a ) Q(a ) s</p>
-<p>1</p>
-<p>1</p>
-<h3>3 A B C</h3>
-<h3>Q(a ) s</h3>
-<p>Q(a ) s s</p>
-<p>2</p>
-<p>2</p>
-<p>2</p>
-<p>3</p>
+
+
+
+
+
+
+
+
+
+
 <p>Hình 11.11 Các cách khác nhau để triển khai một bộ xấp xỉ hàm cho hàm giá trị.</p>
 <h3>Mặc dù cách tiếp cận mạng nơ-ron cho SARSA có thể được áp dụng ngay lập tức cho một không gian trạng thái và hành động liên tục, nhiều ứng dụng có một tập hợp các hành động khả dĩ hữu hạn và tương đối nhỏ, và phổ biến hơn là sử dụng chiến lược Q-learning (ngoài chính sách) trong trường hợp này. Ở đây chúng ta phải so sánh các giá trị Q của tất cả các hành động khả dĩ từ một trạng thái cụ thể. Mặc dù chúng ta có thể chỉ cần lặp qua mạng trước đó, chúng ta cũng có thể học một mạng cung cấp các giá trị Q cho tất cả các hành động khả dĩ. Cách tiếp cận này đã được Riedmiller thực hiện vào năm 2005 với thuật toán lặp Q khớp thần kinh (neurally fitted Q-iteration - NFQ). Ý tưởng cơ bản được hiển thị trong Hình 11.11 với mạng B. Trong trường hợp này, chúng ta có thể huấn luyện mạng với hàm mất mát sau đây a Q(st+1, a; w) −Q(st, at; w))2 (11.28)</h3>
 <p>E(st, at) = (rt+1 + γ max tương ứng với việc huấn luyện các kết nối đến nút chiến thắng cũng như tất cả các kết nối đi vào nó thông qua lan truyền ngược. Để áp dụng chiến lược này cho ví dụ mê cung, ở đây chúng ta sẽ biểu diễn vectơ trạng thái dưới dạng vectơ 1-hot. Ví dụ, nếu tác tử đang ở trạng thái 2 thì chúng ta có thể viết vectơ đầu vào 1-hot cho mạng là s=np.array([0,0,1,0,0]). Một mạng như vậy được minh họa trong Hình 11.11C. Sau đó, chúng ta phải sửa đổi nhẹ các hàm trợ giúp của mình để tính toán trạng thái tiếp theo, và chúng ta cũng cần một hàm nhỏ để xác định xem trạng thái đó có phải là trạng thái cuối cùng hay không.</p>
@@ -383,7 +383,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Có nhiều kỹ thuật khác được sử dụng kết hợp với các mô hình cơ bản. Ví dụ, cắt ngưỡng phần thưởng (clipping rewards) hoặc một số dạng chuẩn hóa mạng có thể giúp ngăn chặn sự tích tụ cực đoan của các giá trị Q. Có những kỹ thuật khác để giữ cho mạng phần nào ổn định vì những thay đổi nhỏ trong phần thưởng có thể gây ra những dao động lớn trong chính sách. Một khía cạnh quan trọng khác của các ứng dụng lớn hơn nữa là tìm một vị trí bắt đầu tốt để tạo ra các phản ứng có giá trị. Nghĩa là, nếu một người bắt đầu chơi trò chơi với các trọng số ngẫu nhiên thì khó có thể đạt đến điểm mà việc học có ý nghĩa có thể diễn ra. Quả thực, AlphaGo đã sử dụng học có giám sát trên dữ liệu chuyên gia để huấn luyện hệ thống ban đầu, trong khi các quy trình RL sau đó có thể tiếp tục và nâng cao hệ thống đến mức nó có thể vượt qua các kỳ thủ con người. Do đó, sự kết hợp giữa RL với học có giám sát dưới dạng học bắt chước là một kỹ thuật phổ biến, đặc biệt trong các ứng dụng rô-bốt. Tuy nhiên, thay vì đi sâu hơn vào các kỹ thuật này ở đây, có hai kỹ thuật lớn khác rất quan trọng và sẽ được thảo luận tiếp theo.</p>
 <p>11.4.3 Bộ hành động (Actors) và tìm kiếm chính sách</p>
 <h3>Cho đến nay chúng ta đã tập trung vào việc tìm một hàm giá trị và suy ra từ đó chính sách tham lam là hành động dẫn đến trạng thái có lợi tức lớn nhất. Hàm giá trị có thể được xem như một bộ phê bình (critic) để điều chỉnh chính sách. Một cách tiếp cận khác, đặc biệt khi sử dụng các bộ xấp xỉ hàm, là xem xét trực tiếp một chính sách được tham số hóa và tìm kiếm các tham số tốt của chính sách. Cách tiếp cận như vậy được gọi là bộ hành động (actor). Chúng ta cần tìm các tham số tối đa hóa phần thưởng nhận được. Chúng ta minh họa một thiết lập như vậy trong Hình 11.13. Bây giờ là lúc nghĩ về việc triển khai bộ hành động này như một mạng nơ-ron sâu nhận các quan sát chẳng hạn như hình ảnh từ camera và tạo ra các đầu ra như lệnh vận động cho một rô-bốt di động.</h3>
-<p>S s quỹ đạo</p>
+
 <p>Hình 11.13 Minh họa một bộ hành động (actor) được triển khai bằng mạng nơ-ron sâu.</p>
 <p>Chúng ta sẽ thảo luận cách tiếp cận này trong một bối cảnh ngẫu nhiên với các tập có chân trời hữu hạn thường được sử dụng cho tìm kiếm chính sách được thảo luận sau đây. Trong bối cảnh ngẫu nhiên, phần thưởng mang tính ngẫu nhiên nên chúng ta cần lấy mẫu trên các quỹ đạo. Một quỹ đạo là danh sách tất cả các trạng thái và hành động được thực hiện trong một tập, x = {s0, a0, s1, a1, ..., sT , aT }. (11.31)</p>
 <h3>Vì chính sách và các phép chuyển tiếp cũng mang tính xác suất, chúng ta có thể viết xác suất của một quỹ đạo p(x) = p(s0, a0, s1, a1, ..., sT , aT ) là</h3>
@@ -437,24 +437,24 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>11.4.6 Tiểu não và điều khiển vận động</p>
 <p>Các sơ đồ điều khiển này có được sử dụng trong não bộ không? Có một số bằng chứng cho thấy các bộ điều khiển thích nghi được hiện thực hóa trong não bộ và đóng vai trò sống còn đối với sự sinh tồn của chúng ta. Sự thích nghi đã đề cập ở trên với các đặc tính vật lý thay đổi của hệ thống được điều khiển (ví dụ: độ cứng của cánh tay) hoặc sự biến đổi của hệ thống cảm giác (kính lăng kính) gợi ý về một hệ thống điều khiển vận động có khả năng thích nghi. Cả hai sơ đồ điều khiển, mô hình thuận và bộ điều khiển mô hình nghịch, đều có thể được hiện thực hóa bằng các mạng ánh xạ, và vấn đề đặt ra là xác định các thành phần và tín hiệu đặc trưng để chỉ ra sơ đồ điều khiển nào được hiện thực hóa trong não bộ.</p>
 <p>Một vùng não từ lâu đã được liên kết với điều khiển vận động là vỏ tiểu não hay tiểu não. Giải phẫu của tiểu não thể hiện tính đều đặn rất cao và được tóm tắt dưới dạng sơ đồ trong Hình 11.16. Các đầu vào từ những nguồn khác nhau đi vào tiểu não qua các sợi rêu (mossy fibres) tiếp xúc với các tế bào hạt (granule cells) và tế bào Golgi. Các tế bào hạt có lẽ là những tế bào đông đảo nhất trong não, ước tính vào khoảng 1010–1011. Số lượng tế bào hạt vượt quá số lượng sợi rêu vài trăm lần, điều này khiến kiến trúc này trở thành ứng cử viên cho việc mã hóa lại mở rộng (expansion re-coding), như đã thảo luận ở Chương 9. Các tế bào hạt, cùng một số nơ-ron trung gian khác, cung cấp đầu vào chính cho các tế bào Purkinje thông qua các sợi song song (parallel fibres), mỗi tế bào Purkinje nhận tới 80.000 đầu vào từ các tế bào hạt khác nhau. Đến lượt mình, các tế bào Purkinje cung cấp đầu ra (ức chế) của tiểu não.</p>
-<h3>Tế bào hình sao (Stellate cell)</h3>
-<h3>Sợi song song</h3>
-<h3>Tế bào giỏ (Basket cell)</h3>
+
+
+
 <p>{</p>
-<h3>Lớp phân tử</h3>
-<h3>Tế bào Golgi Nơ-ron Purkinje</h3>
+
+
 <p>{</p>
-<h3>Lớp Purkinje</h3>
+
 <p>{</p>
-<h3>Lớp hạt</h3>
-<h3>Tế bào hạt</h3>
-<h3>Sợi leo (Climbing fibre)</h3>
-<h3>Sợi rêu (Mossy fibre)</h3>
-<h3>Khớp thần kinh kích thích</h3>
-<h3>Khớp thần kinh ức chế</h3>
-<h3>Các nhân nội tiểu não và tiền đình</h3>
-<h3>Tủy sống Nhân chêm ngoài Các nhân lưới Các nhân cầu não {</h3>
-<h3>Ra Nhân trám dưới</h3>
+
+
+
+
+
+
+
+
+
 <p>Hình 11.16 Minh họa sơ đồ về một số mẫu kết nối trong tiểu não. Lưu ý rằng đầu ra của tiểu não được cung cấp bởi các nơ-ron Purkinje tạo thành các khớp thần kinh ức chế. Các sợi leo là đặc hiệu cho từng nơ-ron Purkinje và đan xen chặt chẽ với cây đuôi gai của chúng [phỏng theo Albus, Mathematical Bioscience 10: 25–61 (1971)].</p>
 <p>Các tế bào Purkinje cũng nhận đầu vào từ cái gọi là các sợi leo xuất phát từ nhân trám dưới (inferior olive), mỗi tế bào có sợi leo riêng. Kiến trúc một-một này là duy nhất trong não bộ, và từ lâu người ta đã suy đoán rằng các sợi leo cung cấp tín hiệu giảng dạy cho các tế bào Purkinje. Tiểu não có thể được xem như một mạng ánh xạ, và các mạng như vậy có thể học cách dự đoán đầu ra cụ thể từ các mẫu đầu vào, như đã thảo luận trong Chương 7. Do đó, có khả năng tiểu não hiện thực hóa một mô hình thuận hoặc mô hình nghịch, hoặc một mô hình thích nghi khác có thể được hệ thống vận động ở não giữa hoặc thân não sử dụng để hướng dẫn các chức năng vận động.</p>
 <p>11.4.7 Các cài đặt thần kinh của học TD</p>
@@ -468,11 +468,11 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>C. Quy tắc sai phân thời gian B. Quy tắc delta thời gian A. Nút dự đoán tuyến tính in r 1 in r 3 in (t) (t) (t) in (t) r 4 in r 1 in r 3 in (t) (t) (t) in (t) r 4 r 2 r 2 in r 1 in r 3 in (t) (t) (t) in (t) r 4 r 2 in(t-1) in(t-1) r j r j r (t) r (t)</p>
 <h3>V(t) V(t)</h3>
 <h3>V(t −1) chậm</h3>
-<p>chậm</p>
+
 <h3>V(t −1)</h3>
-<p>nhanh</p>
+
 <h3>V(t) γ V(t)</h3>
-<p>r (t) r (t)</p>
+
 <p>Hình 11.17 Cài đặt thần kinh của các thuật toán học phần thưởng. (A) Nút dự đoán tuyến tính. (B) Quy tắc delta thời gian với phần thưởng sơ cấp r. Đầu ra của nút dự đoán được chỉ ra tại thời điểm t −1 vì kết nối được xem là chậm. (C) Quy tắc sai phân thời gian với một vòng phụ nhanh.</p>
 <p>Bây giờ hãy xét việc tác tử thực hiện một hành động để đáp lại chính sách dựa trên hàm giá trị này. Hành động này dẫn đến một phần thưởng ở bước thời gian tiếp theo, r(t + 1), và chúng ta muốn cập nhật các trọng số tại thời điểm nhận phần thưởng này để phản ánh kiến thức mới. Trong trường hợp nhận phần thưởng ngay lập tức ở bước thời gian tiếp theo, phần thưởng thực tế có thể được dùng làm đầu ra mong muốn, và chúng ta có thể sử dụng quy tắc delta đã thảo luận ở Chương 7 để huấn luyện perceptron tuyến tính, wt+1 i = wt i + α ∗ˆr(t + 1)rin i (s). (11.46)</p>
 <p>Tham số α là tốc độ học, và chúng ta đưa vào phương trình này tín hiệu củng cố hiệu dụng</p>
@@ -485,31 +485,31 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Bước tiếp theo là tổng quát hóa cài đặt này cho các tình huống phần thưởng bị trì hoãn. Điều này được bao quát bởi dạng tổng quát hơn của học sai phân thời gian, mà trong bối cảnh này chúng ta có thể viết dưới dạng một giá trị được sửa đổi cho ˆr trong quy tắc học phương trình 11.46, cụ thể là sai số sai phân thời gian</p>
 <p>ˆr(t) = r(t) + γV π(t) −V π(t −1). (11.49)</p>
 <p>So với quy tắc delta thời gian (γ = 0), chúng ta chỉ cần thêm giá trị V π(t). Hình 11.17C cho thấy một cài đặt thần kinh khả dĩ của học sai phân thời gian, bao gồm một vòng phụ nhanh với hệ số suy giảm truyền giá trị γV π(t) tới nút tính toán tín hiệu củng cố sơ cấp.</p>
-<h3>Sai số TD Giá trị</h3>
-<p>1.00</p>
-<p>0.2</p>
-<p>0.75</p>
-<p>0.50</p>
-<p>0.1</p>
-<p>0.25</p>
-<h2>0 2 4 0.00</h2>
-<h2>0 25 50 75 100 0.0</h2>
-<h2>1 3 5 Trạng thái (thời gian) Lượt thử</h2>
+
+
+
+
+
+
+
+
+
+
 <p>Hình 11.18 Thí nghiệm ví dụ về việc đi qua năm trạng thái liên tiếp với (các đường cong màu đỏ) quy tắc delta thời gian (γ = 0) và với (các đường cong màu xanh lam) thuật toán học TD (γ = 3).</p>
 <p>. Một ví dụ về việc học các hàm giá trị khi đi qua sáu trạng thái liên tiếp được mã hóa bằng các mẫu ngẫu nhiên được hiển thị trong Hình 11.18. Phần thưởng được trao tại trạng thái 2 và 4 với độ lớn r(2) = 1 và r(4) = 0.5 (các đường cong màu đỏ). Hàm giá trị phản ánh phần thưởng sơ cấp có thể được học bằng quy tắc delta (phương trình 11.47 với γ = 0.) (các đường cong màu xanh lam). Khi học hàm giá trị bằng thuật toán học TD (phương trình 11.49 với γ = 0.3), tất cả các trạng thái đều trở nên có tính dự đoán phần thưởng và do đó ngay cả các trạng thái trung gian cũng mang một số giá trị. Các đường cong học tập chứng minh rằng sai số TD đang giảm dần, mặc dù đường cong cụ thể phụ thuộc nhiều vào các mẫu cụ thể biểu diễn các trạng thái. Các mô phỏng này được tạo bằng chương trình TDexperiment1.py sau đây.</p>
 <p>Programs/TDexperiment1.py 1 import numpy as np 2 import m a t p l o t l i b . pyplot as p l t 3 4 gamma=0 5 w=np . zeros ( 1 0 ) ; 6 Z=np . zeros ( ( 1 0 0 , 6 ) ) ; rhatRec =np . zeros (100) 7 x=np . random . rand (10 ,6) 8 r =np . a r r a y ( [ 0 , 0 , 1 , 0 , 0 . 5 , 0 ] ) 9 10 f o r t r i a l in range ( 1 0 0 ) : 11 V=0; 12 f o r t in range ( 1 , 6 ) : 13 Vlast =V 14 V=w@x[ : , t ] 15 r h a t = r [ t −1]+gamma∗V−Vlast 16 w=w+0.1∗r h a t ∗x [ : , t −1] 17 Z[ t r i a l , t −1]= Vlast 18 rhatRec [ t r i a l ]= rhatRec [ t r i a l ]+ r h a t 19 p l t . f i g u r e ( ) ; p l t . p l o t (Z[ −1 ,:]) 20 p l t . f i g u r e ( ) ; p l t . p l o t ( rhatRec / 5 )</p>
 <p>Thí nghiệm này cho thấy học sai phân thời gian có khả năng chuyển phản ứng phần thưởng sang các tín hiệu dự đoán sớm hơn, và các phản ứng thần kinh đặc trưng như vậy đã được Wolfram Schulz phát hiện ở các nơ-ron dopaminergic tại một số vùng của não giữa gọi là Vùng Trần Bụng (VTA) và Chất Đen (SN). Điều này được minh họa trong Hình 11.19, trong đó phản ứng của các nơ-ron dopaminergic ban đầu thiết lập một liên kết phần thưởng sơ cấp, sau đó dịch chuyển sang một liên kết phần thưởng sớm hơn. Họ thậm chí còn phát hiện ra rằng việc loại bỏ phần thưởng dẫn đến sự ức chế hoạt động, phù hợp với một sai số sai phân thời gian âm. Wolfram Schulz, Peter Dayan và Read Montague đã liên hệ những phát hiện này với học sai phân thời gian và qua đó liên hệ với các phát hiện hành vi được tóm tắt bởi lý thuyết Rescorla–Wagner. Đây là một ví dụ điển hình cho thấy các mô hình tính toán có thể liên kết các phát hiện hành vi với các cơ chế thần kinh như thế nào.</p>
-<h3>CS R</h3>
+
 <figure class="bookfig"><img src="img/img_p373_1.webp" alt="" loading="lazy"></figure>
 <figure class="bookfig"><img src="img/img_p373_2.webp" alt="" loading="lazy"></figure>
-<p>0</p>
-<p>5</p>
-<p>10 lượt thử</p>
-<p>15</p>
-<p>20</p>
-<p>25</p>
-<p>30</p>
-<p>0 5 10 15 20 thời gian</p>
+
+
+
+
+
+
+
+
 <p>Hình 11.19 Minh họa sự chuyển dịch hoạt động của nơ-ron từ việc báo hiệu phần thưởng sơ cấp sang dự đoán phần thưởng với một kích thích có điều kiện. Các bản ghi được lấy từ Schulz, Dayan, Montague, ‘A neural substrate of prediction and reward’, Science 275, 1997, và mô phỏng là một cài đặt đơn giản hóa của mô hình của họ.</p>
 <p>Công trình của họ được minh họa trong Hình 11.19. Ở bên trái là các bản ghi hoạt động của các nơ-ron dopaminergic. Ban đầu không có dự đoán phần thưởng và nơ-ron dopaminergic phản ứng với phần thưởng sơ cấp. Về sau trong lượt thử, nơ-ron phát xung đối với dự đoán phần thưởng sau kích thích có điều kiện (CS).</p>
 <p>Một chương trình mô phỏng gọn nhẹ để minh họa khả năng này với học TD được cung cấp dưới đây.</p>
@@ -519,40 +519,40 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>11.4.8 Hạch nền</p>
 <p>Chất đen thể hiện sai số TD trong não bộ là một phần của tập hợp các cấu trúc dưới vỏ được gọi là hạch nền (basal ganglia). Hạch nền, vốn được biết đến là đóng vai trò thiết yếu trong việc khởi phát các lệnh vận động, có nhiều thành phần cấu trúc cần thiết để hiện thực hóa một critic thích nghi và giám sát các actor có thể điều khiển việc khởi phát các chuyển động vận động. Hạch nền là tập hợp năm nhân dưới vỏ như minh họa trong Hình 11.20. Chúng nhận đầu vào từ vỏ não và đồi thị chủ yếu qua nhân bèo sẫm (putamen) và nhân đuôi (caudate nucleus), gọi chung là thể vân (striatum) cấu thành lớp đầu vào của hạch nền. Luồng thông tin sau đó đi qua cầu nhạt (globus pallidus, gồm phân đoạn trong và phân đoạn ngoài) tới lớp đầu ra chính là chất đen phần lưới (substantia nigra pars reticulata). Vòng phụ bên trong từ cầu nhạt qua nhân dưới đồi (subthalamic nucleus) cũng rất quan trọng cho thảo luận tiếp theo của chúng ta. Ngoài ra, lưu ý rằng chất đen phần đặc (substantia nigra pars compacta) chiếu ngược trở lại thể vân bằng các nơ-ron sử dụng dopamine làm chất dẫn truyền thần kinh.</p>
 <p>Các luồng thông tin bên trong hạch nền được cho là tách biệt (ở một mức độ nhất định) trong các mô-đun xen kẽ nhau được gọi lần lượt là mô-đun chất nền (matrix modules) và mô-đun thể vân nhỏ (striosomal modules). Một cài đặt được đề xuất của sơ đồ actor–critic trong hạch nền được trình bày trong Hình 11.21. Lớp đầu vào của hạch nền rất giàu các nơ-ron gai (SP), nhận lượng lớn kết nối từ vỏ não (C). Các nơ-ron gai trong mô-đun thể vân nhỏ (SPs) cũng nhận các đường chiếu từ các nơ-ron dopaminergic (DA) ở chất đen phần đặc (SNc), tạo khớp thần kinh lên các gai của nơ-ron gai ở nhân đuôi và nhân bèo sẫm. Có khả năng đầu vào dopaminergic có thể làm thay đổi hiệu quả của các đầu vào vỏ não cụ thể được đánh dấu bằng một dấu vết đủ điều kiện. Các nơ-ron được thể hiện trong hạch nền cũng mang tính ức chế sao cho các nơ-ron dopaminergic ở SNc bị ức chế bởi hoạt động của SPs. Ngược lại, vòng phụ dưới đồi giải ức chế DA, điều này có thể dẫn đến sự kích thích nhất định của các nơ-ron DA tỷ lệ thuận</p>
-<h3>Vỏ não</h3>
-<h3>Nhân đuôi</h3>
-<h3>Nhân bèo sẫm</h3>
-<h3>Đồi thị</h3>
-<h3>Nhân dưới đồi</h3>
-<h3>Cầu nhạt</h3>
-<h3>Chất đen</h3>
-<p>( ) phần lưới phần đặc</p>
-<h3>Củ não sinh tư trên</h3>
+
+
+
+
+
+
+
+
+
 <p>Hình 11.20 Tổng quan giải phẫu về các kết nối bên trong hạch nền và các đường chiếu chính cấu thành đầu vào và đầu ra của hạch nền [phỏng theo Kandel, Schwarz và Jessell, Principles of neural science, McGraw-Hill, ấn bản lần thứ 4 (2000)].</p>
-<h3>Vỏ não (trán)</h3>
-<h3>F C C C</h3>
-<h3>TH</h3>
-<h3>Mô-đun thể vân nhỏ</h3>
-<h3>Mô-đun chất nền</h3>
-<h3>SPm SPs</h3>
-<h3>ST</h3>
-<h3>ST</h3>
-<h3>DA PD</h3>
-<h3>Hạch nền</h3>
-<p>(actor) (critic)</p>
-<h3>Củng cố sơ cấp</h3>
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 11.21 Mô hình actor–critic của hạch nền với vỏ não (C), thùy trán (F), đồi thị (TH), nhân dưới đồi (ST), cầu nhạt (PD), các nơ-ron gai trong mô-đun chất nền (SPm), các nơ-ron gai trong mô-đun thể vân nhỏ (SPs), và các nơ-ron dopaminergic (DA) [phỏng theo Houk, Adams và Barto, trong Models of information processing in the basal ganglia, Houk, Davies và Beiser (chủ biên), MIT Press (1995)].</p>
 <p>với các đầu vào từ vòng phụ này và một tín hiệu củng cố sơ cấp. Ngoài ra, nếu vòng phụ nhanh hơn ảnh hưởng trực tiếp SPs–DA, thì có khả năng mô-đun thể vân nhỏ hiện thực hóa critic giúp tối thiểu hóa sai phân thời gian, như đã thảo luận ở trên (so sánh Hình 11.17C).</p>
 <p>Những điểm tương đồng giữa phản ứng phần thưởng của các nơ-ron dopaminergic ở SNc và tín hiệu củng cố hiệu dụng trong học sai phân thời gian đã đóng góp lớn vào giả thuyết về các lý thuyết học tăng cường của hạch nền. Phần này của hệ thống củng cố phần lớn tương ứng với critic trong hệ thống điều khiển. Các cài đặt cụ thể của actor trong hạch nền ít được thảo luận hơn nhiều</p>
-<h3>Vỏ não</h3>
-<p>mã hóa trạng thái / hành động</p>
-<h3>Đồi thị</h3>
-<h3>Thể vân</h3>
-<p>dự đoán phần thưởng</p>
-<h3>SNc</h3>
-<h3>Cầu nhạt</h3>
-<p>lựa chọn hành động</p>
-<h3>Củng cố sơ cấp</h3>
+
+
+
+
+
+
+
+
+
 <p>Hình 11.22 Sơ đồ Q-learning của hạch nền [phỏng theo Doya, HFSP Journal 1: 30–40 (2007)].</p>
 <p>trong tài liệu nghiên cứu. Một trong những gợi ý sớm nhất là mô-đun chất nền có thể hiện thực hóa actor. Các nơ-ron dopaminergic chiếu tới các nơ-ron gai này (SPm) và do đó có thể làm thay đổi trọng số C–SPm theo cách tương tự như trong các kết nối C–SPs. Điểm khác biệt duy nhất là các nơ-ron này chiếu tới phân đoạn trong của cầu nhạt và chất đen phần lưới (SNr), vốn được cho là các lớp đầu ra chính của hạch nền. Đầu ra của hạch nền, theo cách đó, có thể điều khiển việc khởi phát các hành động vận động cụ thể gắn liền với phần thưởng.</p>
 <p>Đề xuất kinh điển về một cài đặt actor–critic trong hạch nền đã thảo luận ở trên để lại nhiều câu hỏi mở và một số giả định còn gây tranh cãi. Mặc dù vẫn còn nhiều câu hỏi mở liên quan đến cài đặt cụ thể của học tăng cường trong hạch nền và vai trò tinh tế hơn của hạch nền trong quá trình xử lý của não bộ, nhưng có một sự đồng thuận rộng rãi rằng hạch nền thực sự đóng góp vào một dạng học tăng cường nào đó. Gần đây hơn, Q-learning cũng đã được ánh xạ lên các chức năng của hạch nền trong công trình của các nhà nghiên cứu hàng đầu như Kenji Doya và Peter Dayan. Một ví dụ được minh họa trong Hình 11.22, nơi thể vân được giả thuyết là tính toán hàm giá trị trạng thái-hành động, và các nơ-ron dopaminergic ở SNc tính toán sai số TD được sử dụng để cập nhật các kết nối vỏ não-thể vân. Hàm giá trị trạng thái-hành động sau đó được sử dụng ở cầu nhạt và đồi thị để lựa chọn hành động ngẫu nhiên. Các nhà nghiên cứu khác, chẳng hạn như Peter Redgrave và Kevin Gurney, cũng chỉ ra rằng hạch nền có thể đóng vai trò lớn trong việc khám phá các hành động mới lạ, điều này cũng rất cần thiết để thiết lập hành vi liên quan đến nhiệm vụ. Lĩnh vực này là một ví dụ tuyệt vời cho thấy nghiên cứu lý thuyết và thực nghiệm hỗ trợ lẫn nhau mạnh mẽ như thế nào.</p>

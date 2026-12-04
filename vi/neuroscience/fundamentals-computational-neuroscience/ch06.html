@@ -49,9 +49,9 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Trong khi sự tích tụ dưới ngưỡng của điện thế màng được mô hình hóa khá chi tiết, một sự đơn giản hóa lớn được thực hiện ngay khi điện thế màng đủ lớn để kích hoạt một điện thế hoạt động. Tại thời điểm này, ở Chương 4 chúng ta đã sử dụng bộ phương trình Hodgkin–Huxley đầy đủ để mô hình hóa hình dạng của xung. Tuy nhiên, bây giờ chúng ta chỉ quan tâm đến thực tế là một xung đã được tạo ra tại thời điểm tf khi ngưỡng θ đạt được. Về mặt toán học, chúng ta có thể viết điều này là v(tf) = θ. (5.2)</p>
 <p>Giả định rằng có một ngưỡng cố định chỉ là một phép xấp xỉ thô của quá trình phát sinh xung thực tế. Các phương trình Hodgkin–Huxley đã chỉ ra rằng giá trị không thể quay lại (value of no return) — tức lượng tích tụ mà từ đó không thể ngăn chặn việc phóng xung bằng cách tắt kích thích — phụ thuộc vào hình dạng (hoặc độ cong) của quá trình tích tụ dòng điện. Ngoài ra, một số neuron vỏ não in vivo thể hiện sự biến thiên mạnh mẽ của ngưỡng này cũng như các biến thiên khác vốn bị bỏ qua ở đây.</p>
 <p>Để hoàn thiện mô hình, chúng ta cũng phải đặt lại điện thế màng sau khi một neuron đã phóng xung. Nhiều cơ chế có thể được xem xét ở đây và sẽ được khám phá sâu hơn bên dưới. Một lựa chọn đặc biệt đơn giản là đặt lại điện thế màng về một giá trị cố định vres ngay sau một xung, ví dụ, v(tf + δ) = vres, (5.3) trong đó δ là một bước thời gian nhỏ vô cùng trong dạng liên tục, hoặc một bước thời gian hữu hạn trong các phiên bản rời rạc, như được sử dụng trong các mô phỏng số. Chúng ta có thể tích hợp thời gian trơ tuyệt đối bằng cách giữ cho điện thế màng không đổi, v = vres, trong một khoảng thời gian nhất định sau xung. Một tính trơ tiệm tiến hơn có thể được mô phỏng bằng một mô tả hàm mượt mà hơn thay vì sự đặt lại đột ngột của điện thế màng, nhưng hầu hết các mô phỏng được thảo luận trong cuốn sách này sẽ không phụ thuộc cốt yếu vào những chi tiết này. Các phương trình 5.1–5.3 định nghĩa neuron tích phân-và-phóng xung (có rò rỉ), mặc dù một tên gọi chính xác hơn có lẽ là neuron tích phân-phóng xung-và-đặt lại có rò rỉ. Nó cũng thường được viết tắt là neuron LIF hoặc neuron IF. Một neuron mô hình như vậy được minh họa sơ đồ trong Hình 5.1.</p>
-<p>Mặc dù dạng của neuron IF được trình bày ở đây khá tổng quát, mô hình neuron này thường được sử dụng kết hợp với các dòng điện đầu vào cụ thể cho các nghiên cứu mô hình hóa cụ thể. Ví dụ, chúng ta có thể coi dòng điện này được cung cấp từ bên ngoài trong các thí nghiệm hoặc chúng ta có thể mô tả dòng điện được tạo ra từ các α1 w1 w2 w3 α2</p>
+<p>Mặc dù dạng của neuron IF được trình bày ở đây khá tổng quát, mô hình neuron này thường được sử dụng kết hợp với các dòng điện đầu vào cụ thể cho các nghiên cứu mô hình hóa cụ thể. Ví dụ, chúng ta có thể coi dòng điện này được cung cấp từ bên ngoài trong các thí nghiệm hoặc chúng ta có thể mô tả dòng điện được tạo ra từ các</p>
 <h3>Σ</h3>
-<p>α3 wn αn</p>
+
 <p>Hình 5.1 Minh họa sơ đồ của một neuron tích phân-và-phóng xung có rò rỉ. Mô hình neuron này tích hợp (tính tổng) đầu vào bên ngoài, với mỗi kênh được nhân trọng số với các hệ số trọng số synap tương ứng wi, và tạo ra một xung đầu ra nếu điện thế màng đạt đến ngưỡng phóng xung.</p>
 <p>quá trình chuyên biệt của các tế bào cảm giác. Trong nhiều mô phỏng mạng lưới, chúng ta chủ yếu quan tâm đến tổng các dòng điện synap được tạo ra bởi sự phóng xung của các tế bào tiền synap. Tổng các dòng điện synap này phụ thuộc vào hiệu lực của từng synap riêng lẻ, được mô tả bằng một giá trị cường độ synap, wj, cho mỗi synap, được gắn nhãn bằng chỉ số j đại diện cho mỗi neuron tiền synap. Chúng ta cũng gọi giá trị này là cường độ kết nối, hiệu lực synap, hoặc đơn giản là giá trị trọng số. Sau đây, chúng ta giả sử rằng không có sự tương tác giữa các synap để có thể viết tổng dòng điện đầu vào của neuron đang xét dưới dạng tổng của từng dòng điện synap riêng lẻ, trong đó mỗi đáp ứng hậu synap đối với một sự kiện tiền synap, được viết dưới dạng hàm α mà chúng ta đã thảo luận trong Mục 4.2.3, được nhân với một giá trị trọng số (hiệu quả synap)</p>
 <h3>X</h3>
@@ -59,7 +59,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>wjα(t −tf</p>
 <h3>I(t) =</h3>
 <p>j). (5.4) j tf j</p>
-<h3>Biến tf</h3>
+
 <p>j ký hiệu thời điểm phóng xung của neuron tiền synap của synap j, trái ngược với thời điểm phóng xung của neuron hậu synap ở trên vốn không có chỉ số. Do đó, chúng ta đã tham số hóa diễn biến theo thời gian của đáp ứng synap bằng hàm α(t) như được sử dụng trong phương trình 4.1. Ngoài ra, chúng ta có thể sử dụng mô hình synap dựa trên độ dẫn như trong các phương trình 4.4–4.5. Sự đơn giản hóa chính của các neuron IF là quá trình phát sinh xung được thay thế đơn giản bằng một ghi nhận rằng một xung đã xảy ra và một sự đặt lại điện thế.</p>
 <p>5.1.1 Đáp ứng của các neuron IF đối với các dòng điện đầu vào rất ngắn và không đổi</p>
 <p>Tầm quan trọng và tính đơn giản mang tính minh họa của mô hình LIF cho phép suy diễn chi tiết hơn về một số hành vi của nó. Toàn bộ hệ phương trình mô tả một neuron IF là phi tuyến do sự đặt lại điện thế màng sau mỗi xung, và thường phải được tích phân bằng phương pháp số. Tuy nhiên, phương trình động lực học cho điện thế màng dưới ngưỡng dẫn đến một xung, phương trình 5.1, về mặt toán học là một phương trình vi phân tuyến tính không thuần nhất có thể giải được bằng giải tích. Để đơn giản hóa các phương trình sau đây, chúng ta sẽ đặt EL = 0 sao cho điện thế màng v được đo tương đối so với điện thế nghỉ này. Chúng ta thảo luận các nghiệm trong mục này cho một số trường hợp mang tính hướng dẫn.</p>
@@ -71,29 +71,29 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Chúng ta đã chọn điều kiện trong đó dòng điện đầu vào đủ nhỏ để không gây ra xung. Điều kiện này giờ đây có thể được chỉ rõ hơn là RI < θ. Chúng ta mới chỉ tính nghiệm cân bằng của điện thế màng sau khi một dòng điện không đổi được áp dụng trong một thời gian dài. Phương trình vi phân cho đầu vào không đổi cũng có thể được giải cho mọi thời điểm sau khi dòng điện không đổi Iext = const được áp dụng, như trong v(t) = RI(1 −e−t/τm + v(t = 0)</p>
 <h3>RI e−t/τm), (5.9)</h3>
 <p>điều này có thể được kiểm chứng bằng cách thế nghiệm này vào phương trình vi phân. Nghiệm này có hai phần: số hạng cuối mô tả sự suy giảm theo hàm mũ của điện thế tại v(t = 0) như trước đây, và số hạng đầu mô tả sự tăng lên của điện thế màng do dòng điện đầu vào. Nghiệm này được minh họa trong Hình 5.2A. Neuron không phóng xung trong trường hợp này vì chúng ta đã sử dụng một dòng điện đầu vào tương đối nhỏ so với ngưỡng phóng xung của neuron, RI < θ. Ngược lại, nếu dòng điện bên ngoài trung bình lớn hơn ngưỡng, RI > θ, thì neuron phóng xung đều đặn với một khoảng thời gian không đổi giữa các xung, gọi là khoảng cách giữa các xung (interspike interval). Điều này được thể hiện trong Hình 5.2B từ các mô phỏng bằng chương trình mô phỏng LIF.py.</p>
-<h3>Xung</h3>
-<h3>Xung</h3>
-<p>55</p>
-<p>55 v [mV] v [mV]</p>
-<p>60</p>
-<p>60</p>
-<p>65</p>
-<p>65</p>
-<h2>0 200 400 600 800 1000 Thời gian [ms]</h2>
-<h2>0 200 400 600 800 1000 Thời gian [ms]</h2>
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.2 Các chuỗi xung và điện thế màng được mô phỏng của một neuron tích phân-và-phóng xung có rò rỉ. Ngưỡng được đặt ở θ = 10 mV và được biểu thị bằng đường nét đứt. (A) Đầu vào không đổi với cường độ RIext = 8 mV, quá nhỏ để gây ra xung. (B) Đầu vào không đổi có cường độ RIext = 12 mV, đủ mạnh để gây ra các xung theo những khoảng thời gian đều đặn. Lưu ý rằng chúng ta không đưa hình dạng của bản thân xung vào trong hình mà chỉ đặt lại điện thế màng đồng thời biểu thị rằng một xung đã xảy ra bằng cách vẽ một dấu chấm ở hình phía trên.</p>
 <p>Programs/LIF.py 1 # Simulation of ( leaky ) i n t e g r a t e −and−f i r e neuron 2 import numpy as np 3 import m a t p l o t l i b . pyplot as p l t 4 5 # parameters of the model 6 dt =0.1 # i n t e g r a t i o n time s t e p [ms] 7 tau =10 # time c o n s t a n t [ms] 8 E L=−65 # r e s t i n g p o t e n t i a l [mV] 9 t h e t a =−55 # f i r i n g t h r e s h o l d [mV] 10 RI ext =8 # c o n s t a n t e x t e r n a l i n p u t [mA/Ohm] 11 12 # I n t e g r a t i o n with Euler method 13 v r e c =np . a r r a y ( [ ] ) 14 t r e c =np . a r r a y ( [ ] ) 15 s r e c =np . a r r a y ( [ ] ) 16 t s t e p =0; v=E L 17 f o r t in range ( i n t (100/ dt ) ) : 18 s=v>t h e t a 19 v=s∗E L+(1−s ) ∗( v−dt / tau ∗( ( v−E L)−RI ext ) ) 20 v r e c =np . append ( v rec , v ) 21 t r e c =np . append ( t r e c , t ) 22 s r e c =np . append ( s rec , s ) 23 24 # P l o t t i n g r e s u l t s 25 ax1 = p l t . axes ( [ 0 . 2 , 0. 7 , 0.7 , 0 . 2 ] ) 26 ax1 . p l o t ( t r e c , s rec , ’ . ’ , markersize =20) 27 ax1 . a x i s ( [ 0 , 100/ dt , 0 .5 , 1 . 5 ] ) 28 p l t . x t i c k s ( [ ] , [ ] ) ; p l t . y t i c k s ( [ ] , [ ] ) 29 p l t . y l a b e l ( ’ Spikes ’ ) 30 31 ax2 = p l t . axes ( [ 0 . 2 , 0. 2 , 0.7 , 0 . 5 ] ) 32 ax2 . p l o t ( t r e c , v r e c ) 33 ax2 . p l o t ( [ 0 , 100/ dt ] ,[ −55 , −55], ’−−’ ) ; 34 ax2 . a x i s ( [ 0 , 100/ dt , −66, −53]) 35 p l t . x l a b e l ( ’Time [ms] ’ ) ; p l t . y l a b e l ( ’v [mV] ’ )</p>
 <p>5.1.2 Hàm khuếch đại tốc độ</p>
 <p>Chúng ta có thể tính thời gian một neuron IF cần để một dòng điện đầu vào không đổi đạt tới ngưỡng, được gọi là thời gian vượt ngưỡng lần đầu (first passage time), từ nghiệm trong phương trình 5.9. Chúng ta có thể chọn thang thời gian sao cho xung cuối cùng xảy ra tại t = 0, đây cũng là thời điểm mà điện thế màng được đặt lại, v(t = 0) = vres. Thời gian vượt ngưỡng lần đầu, tf, khi đó được cho bởi thời điểm khi điện thế màng đạt đến ngưỡng phóng xung, v(tf) = θ. Điều này được tính từ phương trình 5.9 là tf = −τm ln θ −RI vres −RI , (5.10) trong đó ln là logarit tự nhiên (logaritmus naturalis), là hàm ngược của hàm mũ. Nghịch đảo của thời gian vượt ngưỡng lần đầu xác định tốc độ phóng xung,</p>
 <p>¯r = (tref −τm ln θ −RI vres −RI )−1, (5.11) trong đó chúng ta đã đưa vào một thời gian trơ tuyệt đối tref. Hàm này là hàm kích hoạt của một neuron IF, được minh họa trong Hình 5.3 đối với một vài giá trị của điện thế đặt lại, vres, và thời gian trơ tuyệt đối, tref. Hàm này nhanh chóng đạt đến hành vi tuyến tính tiệm cận sau một khởi phát nhanh với các dòng điện bên ngoài vượt quá giá trị ngưỡng. Một hàm tuyến tính theo ngưỡng (threshold-linear function) thường được sử dụng để xấp xỉ hàm kích hoạt của các neuron IF.</p>
-<p>0.25 v res = 0; t ref = 0</p>
-<h3>Tốc độ phóng xung trung bình [τ -1]</h3>
-<p>0.2 m vres= 5</p>
-<p>0.15 t ref = 1</p>
-<p>0.1 tref = 5</p>
-<p>0.05</p>
-<p>0 5 10 15 20 25 30 0</p>
-<h3>RI ext</h3>
+
+
+
+
+
+
+
+
 <p>Hình 5.3 Hàm kích hoạt của một neuron tích phân-và-phóng xung có rò rỉ đối với một vài giá trị của điện thế đặt lại vres và thời gian trơ tref. Tốc độ phóng xung được cho theo đơn vị nghịch đảo của hằng số thời gian. Neuron chỉ phóng xung khi đầu vào đủ mạnh để điện thế màng đạt đến ngưỡng (RIext = 10 trong trường hợp này). Tốc độ phóng xung trung bình tăng đối với các điện thế đặt lại lớn hơn và thời gian trơ ngắn hơn.</p>
 <p>Hàm kích hoạt của một neuron có thể được đo bằng thực nghiệm, tương tự như các mô phỏng bằng cách áp dụng các dòng điện bên ngoài không đổi có độ lớn khác nhau lên một neuron cô lập trong đĩa Petri. Các bản ghi in vitro như vậy có thể được sử dụng để kiểm tra các tham số thần kinh chính mà chúng ta cần hiểu cho các mô phỏng trung thực về mặt sinh học. Tuy nhiên, chúng ta đã thấy rằng các hàm kích hoạt như vậy cũng phụ thuộc vào nhiễu trong hệ thống, như đã được minh họa cho một neuron Hodgkin–Huxley trong Hình 4.10. Bây giờ chúng ta sẽ thảo luận về một số mô hình nhiễu có thể được sử dụng để hiệu chỉnh hàm kích hoạt này.</p>
 <p>5.1.3 Mô hình đáp ứng xung ⋄</p>
@@ -124,7 +124,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>0 với t ≤tf</p>
 <p>   </p>
 <p>0 với t ≤tf</p>
-<p> </p>
+
 <p>−(t−tf )</p>
 <p>1 τm với tf < t ≤td τm với tf < t ≤td</p>
 <p>1 −e α(t) = ϵ(t) =</p>
@@ -134,8 +134,8 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p></p>
 <p>   τm với t > td τm )e (1 −e</p>
 <p>0 với t ≤tf</p>
-<p> </p>
-<p> </p>
+
+
 <p>0 với t ≤tf</p>
 <p>−(t−tf )</p>
 <p>−(t−tf ) α(t) = τs với t > tf ϵ(t) =</p>
@@ -176,30 +176,30 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <h3>CV = σ</h3>
 <p>µ. (5.32)</p>
 <p>Giá trị này là CV ≈1.09 đối với dữ liệu tế bào được hiển thị trong Hình 5.4A. Các bản ghi trong não thường cho thấy giá trị biến thiên cao như CV ≈0.5–1 đối với các neuron phóng xung đều đặn</p>
-<p>0.16</p>
-<p>0.16</p>
-<h3>CV =1.09</h3>
-<p>0.14</p>
-<p>0.14</p>
-<h3>C =0.97 V</h3>
-<p>0.12</p>
-<p>0.12</p>
-<h3>P (ISI)</h3>
-<p>0.1</p>
-<h3>P (ISI)</h3>
-<p>0.1</p>
-<p>0.08</p>
-<p>0.08</p>
-<p>0.06</p>
-<p>0.06</p>
-<p>0.04</p>
-<p>0.04</p>
-<p>0.02</p>
-<p>0.02</p>
-<h2>0 50 100 150 200 250 300 0</h2>
-<h2>0 50 100 150 200 250 300 0</h2>
-<h3>ISI [ms]</h3>
-<h3>ISI [ms]</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.4 Các biểu đồ tần suất chuẩn hóa của khoảng cách giữa các xung (ISI). (A) Dữ liệu từ bản ghi của một tế bào vỏ não (vùng 46 của Brodmann) phóng xung không có đặc điểm liên quan đến tác vụ với tốc độ phóng xung trung bình khoảng 15 xung/giây. Hệ số biến thiên của chuỗi xung là CV ≈1.09 [dữ liệu do Stefan Everling cung cấp]. (B) Dữ liệu mô phỏng từ một chuỗi xung phân bố Poisson trong đó có tính đến một thời gian trơ Gaussian. Đường nét liền biểu diễn hàm mật độ xác suất của phân bố mũ khi được chia tỷ lệ để khớp với biểu đồ tần suất chuẩn hóa của chuỗi xung. Lưu ý rằng sự sai lệch đối với các khoảng cách giữa các xung nhỏ là do việc đưa vào thời gian trơ.</p>
 <p>trong vỏ não thị giác sơ cấp (V1) và thùy thái dương giữa (MT), như đã được Softky và Koch (1993) chỉ ra. Sự phóng xung đều đặn của một neuron IF có giá trị không nhất quán là CV = 0.</p>
 <p>Phân bố khoảng cách giữa các xung được hiển thị trong Hình 5.4A cho thấy một đuôi suy giảm theo hàm mũ sau một sự khởi phát nhanh được xác định bởi giai đoạn trơ. Phân bố mũ, hay chính thức hơn là hàm mật độ xác suất của phân bố này, được cho bởi pdfexponential(x; λ)(x) = λe−λx, (5.33) chỉ có một tham số, λ = 1/b, trong đó b bằng giá trị trung bình, và đồng thời là độ lệch chuẩn của một biến ngẫu nhiên phân bố mũ. Do đó, hệ số biến thiên của phân bố mũ là CV = 1. Số lượng sự kiện, khi thời gian giữa các sự kiện tuân theo phân bố mũ, được cho bởi phân bố Poisson, x X λi e−λ pdfPoisson(x; λ)(x) = i! , (5.34) i=1 và các chuỗi xung trong các nghiên cứu tính toán thường được tạo ra bằng một quá trình Poisson. Quá trình Poisson là một quá trình tạo ra một biến phân bố theo Poisson. Một đặc điểm quan trọng của quá trình Poisson là không có ký ức về các sự kiện trong quá khứ. Nghĩa là, tại bất kỳ thời điểm nào cũng có khả năng như nhau để xung tiếp theo xảy ra. Tất nhiên, điều này không đúng trong thời gian trơ, vốn giải thích cho sự suy giảm số lượng các khoảng cách giữa các xung nhỏ. Phân bố mũ được hiển thị trong Hình 5.4B, cùng với một mô phỏng tương ứng của quá trình Poisson hiệu chỉnh được mô tả chi tiết hơn bên dưới.</p>
@@ -211,31 +211,31 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>2. Đặt lại ngẫu nhiên (Random reset): Chúng ta có thể đặt lại điện thế màng về một điện thế đặt lại ngẫu nhiên vres →ures + η(2)(t). (5.36)</p>
 <p>3. Tích hợp có nhiễu (Noisy integration): Các cơ chế tích hợp trong neuron có thể có nhiễu sao cho bộ tích phân có rò rỉ của các neuron IF có thể được mô tả tốt hơn bằng một phương trình vi phân ngẫu nhiên (điều này tương đương với việc nói rằng bộ tích phân không có nhiễu nhưng nó tích hợp các đầu vào có nhiễu) dv dt = −v + RIext + η(3)(t). (5.37) τm</p>
 <p>Với các lựa chọn phù hợp cho hàm phân bố của các biến ngẫu nhiên η(1), η(2), và η(3), chúng ta có thể tạo ra các kết quả tương đương cho các quá trình ngẫu nhiên của một neuron, mặc dù cùng một phân bố xác suất cho mỗi biến ngẫu nhiên có thể tạo ra các kết quả khác nhau đối với từng mô hình nhiễu. Trong thực tế, chúng ta muốn chọn các phân bố phù hợp để nắm bắt dữ liệu thực nghiệm, vì vậy việc chọn mô hình nhiễu nào chủ yếu là vấn đề thuận tiện. Đối với các xử lý giải tích, việc sử dụng mô hình ngưỡng ngẫu nhiên thường thuận tiện nhất. Mặc dù có rất ít bằng chứng cho thấy ngưỡng phóng xung của các neuron thực thay đổi theo thời gian, mô hình nhiễu này tương đương với các mô hình nhiễu khác, nên việc mô hình hóa các quá trình ngẫu nhiên trong neuron có thể được thực hiện theo</p>
-<h3>A. Ngưỡng ngẫu nhiên</h3>
-<h3>Điện thế màng</h3>
-<p>η ϑ tf</p>
-<h3>Thời gian</h3>
-<h3>B. Đặt lại ngẫu nhiên</h3>
-<h3>Điện thế màng</h3>
-<p>ϑ η tf</p>
-<h3>Thời gian</h3>
-<h3>C. Tích hợp có nhiễu</h3>
-<h3>Điện thế màng</h3>
-<p>ϑ η tf</p>
-<h3>Thời gian</h3>
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.5 Ba mô hình nhiễu khác nhau của các neuron tích phân-và-phóng xung. (A) Ngưỡng ngẫu nhiên, (B) đặt lại ngẫu nhiên, và (C) tích hợp có nhiễu. tf là thời điểm phóng xung, θ là ngưỡng phóng xung, và η là một biến ngẫu nhiên [phỏng theo W. Gerstner, trong Pulsed neural networks, Maass và Bishop (chủ biên), MIT Press (1998)].</p>
 <p>cách này. Các nghiên cứu số thường xuyên sử dụng đầu vào có nhiễu để mô hình hóa các quá trình ngẫu nhiên trong não. Mô hình này có cách diễn giải đơn giản là sự truyền dẫn synap có nhiễu có thể quan sát được trong các hệ thần kinh thực. Các xử lý giải tích của mô hình này rất khó khăn, mặc dù việc tích hợp nhiễu theo cách này trong các nghiên cứu số lại rất đơn giản, như được trình bày bên dưới.</p>
 <p>5.2.3 Mô phỏng sự biến thiên của các neuron thực</p>
 <p>Mặc dù việc lựa chọn mô hình nhiễu chủ yếu phụ thuộc vào sự thuận tiện, một câu hỏi quan trọng còn lại là lựa chọn phù hợp cho quá trình ngẫu nhiên, bao gồm phân bố xác suất, và thang thời gian mà trên đó những thăng giáng này có liên quan. Chúng ta không thể đưa ra câu trả lời chung cho những câu hỏi này vì lựa chọn cụ thể phụ thuộc mạnh mẽ vào bản chất của câu hỏi và hệ thần kinh cụ thể đang được nghiên cứu. Các lựa chọn phù hợp phải được thực hiện để khớp với dữ liệu thực nghiệm bất cứ khi nào hình dạng chính xác của các thăng giáng có liên quan. Sau đây, chúng ta chỉ nêu một nét khái quát về tác động của việc đưa nhiễu vào mô hình IF bằng cách xem xét đầu vào có nhiễu (mô hình nhiễu 3). Trong</p>
-<h3>C = 0.43 V</h3>
-<h3>Hàm mật độ xác suất</h3>
-<p>0.08</p>
-<p>0.06</p>
-<h3>Phân bố log-chuẩn</h3>
-<p>0.04</p>
-<p>0.02</p>
-<h2>0 10 20 30 40 50 60 0</h2>
-<h3>Khoảng cách giữa các xung [ms]</h3>
+
+
+
+
+
+
+
+
+
 <p>Hình 5.6 Phân bố khoảng cách giữa các xung (ISI) được mô phỏng của một neuron IF có rò rỉ với ngưỡng θ = 10 mV và hằng số thời gian τm = 10 ms. Chuỗi xung nền được tạo ra với đầu vào có nhiễu xung quanh giá trị trung bình RI = 12. Các thăng giáng do đó được phân bố theo một phân bố chuẩn tiêu chuẩn. Biểu đồ tần suất ISI thu được được xấp xỉ tốt bằng một phân bố log-chuẩn (đường nét liền). Hệ số biến thiên của chuỗi xung mô phỏng là CV ≈0.43.</p>
 <p>ví dụ sau đây chúng ta sử dụng một dòng điện đầu vào phân bố chuẩn được tạo ra bằng cách cộng nhiễu trắng vào một dòng điện đầu vào không đổi,</p>
 <h3>Iext = ¯Iext + η với η ∈N(0, 1). (5.38)</h3>
@@ -246,8 +246,7 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>2π e</p>
 <p>2σ2 . (5.39)</p>
 <p>Một đường khớp dữ liệu với phân bố này được hiển thị dưới dạng đường nét liền trong Hình 5.6. Hệ số biến thiên của dữ liệu này là CV ≈0.43, tiệm cận đầu dưới của sự biến thiên khoảng cách giữa các xung ở vỏ não. Điều này thật đáng chú ý vì chúng ta chỉ xem xét một nguồn nhiễu duy nhất. Ví dụ, chúng ta có thể giả sử nhiễu này bắt nguồn từ các cơ chế tích hợp bên trong có nhiễu của neuron, và sau đó chúng ta có thể xem xét thêm đầu vào có nhiễu từ sự biến thiên trong chính các chuỗi xung đầu vào. Có một số cách khác để tăng sự biến thiên của các xung trong các neuron IF đơn giản, chẳng hạn như sử dụng sự đặt lại một phần và có nhiễu sau khi một xung xảy ra. Điều này làm tăng hiệu quả độ khuếch đại trong mối quan hệ giữa dòng điện đầu vào và tần số xung đầu ra và đã được lập luận là mô tả rất tốt sự biến thiên quan sát được trong các thí nghiệm.</p>
-<p>Ví dụ cuối cùng mà chúng ta muốn thảo luận là một neuron IF được kích thích bởi các chuỗi xung tiền synap độc lập với các khoảng cách giữa các xung tuân theo phân bố mũ (các chuỗi xung Poisson). Kết quả từ các mô phỏng như vậy được hiển thị trong Hình 5.7. Ở đó, chúng ta đã lấy làm đầu vào 500 chuỗi xung phân bố Poisson có hiệu chỉnh thời gian trơ như đã thảo luận ở trên. Tốc độ phóng xung trung bình của các neuron đầu vào được đặt ở mức 20 Hz, mức này giảm nhẹ xuống còn</p>
-<p>19.3 Hz do thời gian trơ Gaussian với hằng số thời gian 2 ms. Chúng ta chỉ tính đến 500 chuỗi xung tiền synap độc lập vì chúng nên đại diện cho tỷ lệ các neuron tiền synap đang hoạt động trong một tác vụ cụ thể (ví dụ, 10% đầu vào của một neuron có 5000 neuron tiền synap). Mỗi xung tiền synap được thiết lập để gây ra một EPSP dưới dạng hàm α (phương trình 4.1) với biên độ w = 0.5 và hằng số thời gian 2 ms cho tất cả các synap. Đầu vào synap của tất cả các chuỗi xung đầu vào khi đó đủ lớn để giữ cho dòng điện đi vào trung bình, tức là tổng trên tất cả các EPSP, lớn hơn ngưỡng phóng xung của neuron.</p>
+<p>Ví dụ cuối cùng mà chúng ta muốn thảo luận là một neuron IF được kích thích bởi các chuỗi xung tiền synap độc lập với các khoảng cách giữa các xung tuân theo phân bố mũ (các chuỗi xung Poisson). Kết quả từ các mô phỏng như vậy được hiển thị trong Hình 5.7. Ở đó, chúng ta đã lấy làm đầu vào 500 chuỗi xung phân bố Poisson có hiệu chỉnh thời gian trơ như đã thảo luận ở trên. Tốc độ phóng xung trung bình của các neuron đầu vào được đặt ở mức 20 Hz, mức này giảm nhẹ xuống còn 19.3 Hz do thời gian trơ Gaussian với hằng số thời gian 2 ms. Chúng ta chỉ tính đến 500 chuỗi xung tiền synap độc lập vì chúng nên đại diện cho tỷ lệ các neuron tiền synap đang hoạt động trong một tác vụ cụ thể (ví dụ, 10% đầu vào của một neuron có 5000 neuron tiền synap). Mỗi xung tiền synap được thiết lập để gây ra một EPSP dưới dạng hàm α (phương trình 4.1) với biên độ w = 0.5 và hằng số thời gian 2 ms cho tất cả các synap. Đầu vào synap của tất cả các chuỗi xung đầu vào khi đó đủ lớn để giữ cho dòng điện đi vào trung bình, tức là tổng trên tất cả các EPSP, lớn hơn ngưỡng phóng xung của neuron.</p>
 <p>Tổng của các EPSP trong 1000 ms đầu tiên của thí nghiệm này được minh họa bằng đường cong phía trên trong Hình 5.7A, và ngưỡng phóng xung được biểu thị bằng đường nét đứt. Giá trị trung bình vượt quá ngưỡng phóng xung của neuron IF, và điều này đến lượt nó dẫn đến một mẫu phóng xung đều đặn với tốc độ phóng xung cao khoảng 118 Hz. Kết quả này tương tự như đáp ứng của một neuron IF đối với một đầu vào không đổi như đã thảo luận trong Mục 5.1.1. Phân bố ISI, được vẽ trong Hình 5.7B, có phương sai thấp, và hệ số biến thiên của neuron mô hình này chỉ là CV = 0.12. Lưu ý rằng các mô phỏng này không bao gồm bất kỳ nhiễu nào trong bản thân mô hình neuron; chúng chỉ bao gồm nhiễu trong các dòng điện đầu vào kích thích. Nhiễu trong mô hình neuron sẽ làm tăng thêm hệ số biến thiên.</p>
 <p>Nếu chúng ta giảm tác động của mỗi xung đi vào bằng cách hạ biên độ của hàm α xuống w = 0.25, thì chúng ta thu được một dòng điện hậu synap trung bình, được hiển thị cho 1000 ms đầu tiên của mô phỏng ở đường cong phía dưới của Hình 5.7A. Tổng trung bình của các EPSP là RIext = 9.7 mV trong mô phỏng này, nằm ngay dưới ngưỡng phóng xung của neuron. Các thăng giáng do các quá trình ngẫu nhiên của các chuỗi xung đi vào khi đó trở nên cốt yếu, và neuron thể hiện một mẫu phóng xung không đều đặn với tốc độ phóng xung trung bình là 16 Hz. Biểu đồ tần suất ISI tương ứng được hiển thị trong Hình 5.7C. Hệ số biến thiên là CV = 0.58, vượt qua giới hạn dưới tìm thấy trong các thí nghiệm. Câu hỏi đặt ra, tất nhiên, là làm thế nào một neuron có thể điều chỉnh cường độ kết hợp của các xung đi vào để hoạt động trong chế độ cân bằng, thực tế hơn về mặt sinh học này. Khá khó để đạt được mức cường độ đầu vào phù hợp, vì nó dường như đòi hỏi sự tinh chỉnh thủ công tham số cường độ. Vấn đề điều chỉnh tỷ lệ synap (synaptic scaling) phải được nghiên cứu sâu hơn, và các yếu tố khả dĩ cần được xem xét bao gồm sự ức chế trong mạng lưới, tính dẻo synap, cũng như các cơ chế điều chỉnh tỷ lệ tường minh.</p>
 <p>5.2.4 Hàm kích hoạt phụ thuộc vào đầu vào</p>
@@ -255,46 +254,46 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <h3>Z (θ−R¯Iext)/σ</h3>
 <p>√πev2[1 + erf(v)]dv)−1, (5.40)</p>
 <p>¯r = (tref + τm (vres−R¯Iext)/σ</p>
-<p>30</p>
-<p>25</p>
-<p>20</p>
-<h3>RI ext</h3>
-<p>15</p>
-<p>10</p>
-<h3>Ngưỡng</h3>
-<p>5</p>
-<p>0 200 400 600 800 1000 0</p>
-<h3>Thời gian [ms]</h3>
-<h3>B. Biểu đồ tần suất chuẩn hóa của ISI C. Biểu đồ tần suất chuẩn hóa của ISI</h3>
-<p>0.6</p>
-<p>0.2</p>
-<h3>C = 0.58 V</h3>
-<h3>C = 0.12 V</h3>
-<p>0.5</p>
-<p>0.15</p>
-<p>0.4</p>
-<h3>P(ISI)</h3>
-<h3>P(ISI)</h3>
-<p>0.3</p>
-<p>0.1</p>
-<p>0.2</p>
-<p>0.05</p>
-<p>0.1</p>
-<p>0 5 10 15 20 0</p>
-<p>0 50 100 150 200 250 300 0</p>
-<h3>ISI [ms]</h3>
-<h3>ISI [ms]</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.7 Các mô phỏng của một neuron IF không có nhiễu nội tại nhưng được kích thích bởi 500 chuỗi xung đi vào độc lập với phân bố Poisson có hiệu chỉnh. (A) Tổng các EPSP, được mô phỏng bằng một hàm α cho mỗi xung đi vào với biên độ w = 0.5 cho đường cong phía trên và w = 0.25 cho đường cong phía dưới. Ngưỡng phóng xung cho neuron được biểu thị bằng đường nét đứt. Các biểu đồ tần suất ISI từ các mô phỏng tương ứng được vẽ trong (B) cho neuron có biên độ EPSP w = 0.5 và trong (C) cho neuron có biên độ EPSP w = 0.25.</p>
 <p>trong đó σ là phương sai của tín hiệu Gaussian và erf là hàm sai số như được mô tả trong Chương 3.5, phương trình 3.54. Tốc độ phóng xung không chỉ là một hàm của dòng điện đầu vào trung bình, mà còn phụ thuộc vào các mômen bậc cao hơn (ví dụ: phương sai, độ lệch, v.v.) của phân bố mô tả tín hiệu đầu vào. Kết quả quan trọng cần ghi nhớ là thời gian phóng xung trung bình của một neuron IF phụ thuộc vào hình dạng chính xác của chuỗi xung đầu vào, chứ không chỉ phụ thuộc vào tốc độ phóng xung trung bình của các đầu vào,</p>
 <p>¯r = ¯r(µ, σ, ...). (5.41)</p>
 <p>Một số ví dụ về tốc độ phóng xung trung bình của một neuron IF như một hàm của tốc độ phóng xung trung bình, µ, của các chuỗi xung tiền synap, như được quy định bởi phương trình 5.40, được minh họa trong Hình 5.8. Hình này cho thấy các đường cong đáp ứng đối với ba giá trị khác nhau của độ lệch chuẩn sigma của các lần phóng xung tiền synap. Hàm kích hoạt cho một chuỗi xung đầu vào có phương sai thấp có sự chuyển tiếp sắc nét, như chúng ta đã thấy trước đây trong Hình 5.3, và tốc độ phóng xung của neuron sẽ sớm tiệm cận tốc độ phóng xung cực đại của nó, được xác định bởi nghịch đảo của thời gian trơ tuyệt đối đối với các giá trị trung bình của dòng điện đầu vào vượt quá ngưỡng phóng xung. Cũng lưu ý rằng ngưỡng hiệu dụng, điểm mà sự tăng mạnh của tốc độ phóng xung theo đầu vào bên ngoài bắt đầu, thấp hơn ngưỡng cứng được áp đặt lên mô hình neuron IF. Khi phương sai tăng lên, đáp ứng phi tuyến mạnh sẽ được</p>
-<p>0.2 σ = 4 σ = 2 σ = 1</p>
-<p>0.15</p>
-<h3>Tốc độ phóng xung trung bình</h3>
-<p>0.1</p>
-<p>0.05</p>
-<h2>0 5 10 15 0</h2>
-<h3>Đầu vào trung bình</h3>
+
+
+
+
+
+
+
 <p>Hình 5.8 Hàm kích hoạt của một neuron IF được kích thích bởi một dòng điện bên ngoài tuân theo phân bố chuẩn với giá trị trung bình µ = R¯I và phương sai σ2. Điện thế đặt lại được đặt thành vres = 5mV và ngưỡng phóng xung của neuron IF được đặt thành θ = 10mV. Ba đường cong tương ứng với ba tham số phương sai khác nhau.</p>
 <p>‘tuyến tính hóa’, tương tự như sự tuyến tính hóa bởi nhiễu trong mô hình Hodgkin–Huxley (xem Hình 4.10). Trong các mô hình quần thể được giới thiệu bên dưới, chúng ta có thể tính đến cấu trúc của các tín hiệu kích thích bằng các hàm kích hoạt phụ thuộc vào dòng điện đầu vào trung bình cũng như các mômen bậc cao hơn của phân bố tín hiệu đầu vào. Đáng tiếc là điều này thường bị bỏ qua khi áp dụng các mô hình như vậy trong tài liệu khoa học.</p>
 <p>5.3 Các mô hình tích phân-và-phóng xung nâng cao</p>
@@ -303,45 +302,45 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Tuy nhiên, Eugene Izhikevich đã đề xuất một mô hình trung gian vừa hiệu quả về mặt tính toán vừa vẫn có khả năng nắm bắt được nhiều đặc tính đáp ứng đa dạng của các neuron thực.</p>
 <p>Mô hình neuron này được mô tả bởi hai phương trình vi phân ghép nối, một cho điện thế màng v, và một cho biến phục hồi u, dv(t) dt = 0.04v2(t) + 5v(t) + 140 −u + I(t) (5.42) du(t) dt = a(bv −u), (5.43) cùng với các điều kiện đặt lại tương ứng, v(v > 30) = c và u(v > 30) = u + d. (5.44)</p>
 <p>Các phương trình mô tả điện thế màng v theo mV đối với một dòng điện bên ngoài cho trước I theo mA, và thang thời gian tương ứng với ms, đồng thời bao gồm bốn tham số a, b, c, và d. Trái ngược với neuron IF, và nhất quán hơn với các neuron thực cũng như các mô hình kiểu Hodgkin–Huxley, mô hình này không có ngưỡng phóng xung không đổi. Điện thế đặt lại v = 30 cao hơn nhiều so với vùng mà sự phát sinh xung có thể bị dừng lại bằng cách loại bỏ dòng điện bên ngoài. Do đó, mô hình tích hợp tốt hơn vùng tới hạn của sự khởi phát xung. Hơn nữa, thông qua việc đưa vào một biến phục hồi mô hình hóa sự bất hoạt của các kênh natri và các kênh kali gây tăng phân cực, các mẫu phóng xung điển hình của các neuron sinh học có thể được mô phỏng. Các giá trị hằng số trong phương trình 5.42 được chọn sao cho mô hình có thể khớp với nhiều hành vi thần kinh khác nhau.</p>
-<h3>A. Phóng xung nhanh B. Phóng xung đều đặn C. Bùng phát (chattering/bursting)</h3>
-<p>50</p>
-<p>50</p>
-<p>50</p>
-<p>0</p>
-<p>0</p>
-<p>0</p>
-<h3>V [mV]</h3>
-<h3>V [mV]</h3>
-<h3>V [mV]</h3>
-<p>-50</p>
-<p>-50</p>
-<p>-50</p>
-<p>0 100 200 300 -100</p>
-<p>0 100 200 300 -100</p>
-<p>0 100 200 300 -100</p>
-<h3>Thời gian [ms]</h3>
-<h3>Thời gian [ms]</h3>
-<h3>Thời gian [ms]</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.9 Các mẫu xung khác nhau của một neuron Izhikevich bằng cách thay đổi một số tham số xung quanh các giá trị cơ sở của chúng là a = 0.02, b = 0.2, c = −65 và d = 2. Thanh ở phía dưới các đồ thị biểu thị các khoảng thời gian mà dòng điện không đổi 10 mA được áp dụng. (A) Phóng xung nhanh là kết quả của hằng số phục hồi nhanh, a = 0.1. (B) Phóng xung đều đặn với giá trị đặt lại lớn của biến phục hồi, d = 8. (C) Hành vi bùng phát xung được mô phỏng với d = 2 và giá trị cao cho điện thế đặt lại, c = −50.</p>
 <p>Bốn tham số a, b, c, và d có thể được thiết lập để mô phỏng các loại neuron khác nhau. Hình 5.9 cho thấy các ví dụ với các giá trị cơ sở được khuyến nghị là a = 0.02, b = 0.2, c = −65 và d = 2, trừ khi có quy định khác. Tham số a thiết lập thang thời gian của biến phục hồi với các giá trị thấp tương ứng với sự phục hồi chậm. Ví dụ, giá trị a = 0.1 dẫn đến sự phóng xung nhanh như được thể hiện trong Hình 5.9A, trong đó thanh ở phía dưới biểu thị khoảng thời gian khi dòng điện I = 10 được áp dụng. Sự phóng xung nhanh với ít thích nghi thời điểm xung như vậy tương tự như neuron IF cơ bản có hằng số thời gian nhỏ và phổ biến ở một số loại neuron ức chế. Phổ biến hơn đối với các neuron kích thích ở vỏ não là tốc độ phóng xung có sự mệt mỏi đối với đầu vào không đổi, như được thể hiện trong Hình 5.9B. Để mô phỏng neuron này, các tham số cơ sở đã được sử dụng ngoại trừ tham số mô tả sự đặt lại của biến phục hồi, d, được đặt thành d = 8. Một hành vi bùng phát xung thú vị (Hình 5.9C) có thể được thấy khi sử dụng giá trị cao cho tham số đặt lại điện thế, c = −50, và giá trị đặt lại biến phục hồi vừa phải là d = 2. Tham số b, không thay đổi trong các mô phỏng này, mô tả độ nhạy của biến phục hồi đối với các thăng giáng của điện thế màng. Mô hình này được triển khai trong chương trình Izhikevich.py.</p>
 <p>Programs/Izhikevich.py 1 # I z h i k e v i c h model 2 import m a t p l o t l i b . pyplot as p l t 3</p>
-<h3>A. Thụ thể kéo giãn trên cơ ếch</h3>
-<h3>B. Đường cong điều chỉnh của neuron V1 ở mèo</h3>
-<p>60</p>
-<p>150</p>
-<p>50</p>
-<h3>Tốc độ phóng xung [Hz]</h3>
-<h3>Tốc độ phóng xung [Hz]</h3>
-<p>40</p>
-<p>100</p>
-<p>30</p>
-<p>20</p>
-<p>50</p>
-<p>10</p>
-<p>0</p>
-<p>0</p>
-<h2>1 2 3 0 Trọng lượng [g]</h2>
-<h2>40 20 0 20 40 Hướng [độ]</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.10 (A) Dữ liệu từ công trình gốc của Adrian cho thấy tốc độ phóng xung của một thụ thể kéo giãn trên cơ ếch như một hàm của tải trọng đặt lên cơ [vẽ lại từ Adrian, Journal of Physiology (Lond.) 61: 49–72 (1926)]. (B) Đáp ứng (đường cong điều chỉnh) của một neuron trong vỏ não thị giác sơ cấp của mèo như một hàm của hướng của một kích thích ánh sáng dưới dạng một thanh chuyển động [dữ liệu từ Henry, Dreher, và Bishop, Journal of Neurophysiology 37: 1394–1409 (1974)].</p>
 <p>4 # Parameters and i n i t i a l i z a t i o n 5 a =0.02; b = 0 . 2 ; c=−65; d=2 6 I e x t = 1 0 . ; v=[ −65]; u=[−65∗b ] ; t = [ 0 ] ; dt =0.5 7 8 f o r s t e p in range (1 , i n t (200/ dt ) ) : 9 # recor d time s t e p s 10 t . append ( t [ step −1]+ dt ) 11 # numerical i n t e g r a t i o n and r e c o r d i n g of I z h i k e v i c h e q u a t i o n s 12 v . append ( v [ step −1] + 13 dt ∗(0.04∗v [ step −1]∗∗2+5∗v [ step −1]+140−u [ step −1]+ I e x t ) ) 14 u . append ( u [ step −1]+ dt ∗a ∗( b∗v [ step −1]−u [ step −1])) 15 i f v [ s t e p ] >30: 16 v [ step −1]=30; v [ s t e p ]= c 17 u [ s t e p ]= u [ s t e p ]+ d 18 19 # P l o t t i n g r e s u l t s 20 p l t . p l o t ( t , v ) ; p l t . x l a b e l ( ’ t ’ ) ; p l t . y l a b e l ( ’v ’ )</p>
 <p>5.4 Mã thần kinh và giả thuyết tốc độ phóng xung</p>
@@ -351,41 +350,41 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Quá trình xử lý thông tin trong não thường bao gồm các sự điều biến của tốc độ phóng xung. Điều này không quá ngạc nhiên vì chúng ta kỳ vọng sự biến thiên về số lượng xung khi dòng điện đầu vào thay đổi. Tuy nhiên, chúng ta muốn đặt câu hỏi liệu có phải chỉ tốc độ phóng xung mới được sử dụng trong não để truyền tải thông tin hay không. Một ví dụ hiếm hoi mà tốc độ phóng xung không thể hiện thông tin liên quan được trình bày trong Hình 5.11. Hình này hiển thị đáp ứng của hai neuron trong vỏ não thính giác sơ cấp đối với một âm 4 kHz có đường bao biên độ được hiển thị ở phía trên. Hình 5.11B cho thấy tốc độ phóng xung trung bình ở các khoảng 5 ms qua nhiều lần thử cho mỗi neuron. Không có sự biến thiên đáng kể nào về tốc độ phóng xung có thể thấy được ở cả hai neuron. Tuy nhiên, một số biến thiên khóa theo kích thích trong quá trình phóng xung tương đối của hai neuron có thể thấy được khi vẽ tốc độ của các xung từ một neuron xảy ra trong một khoảng cố định ngắn của quá trình phóng xung của neuron tham chiếu kia (Hình 5.11C). Tốc độ này biểu thị xác suất đồng xuất hiện của các xung của hai neuron, đây là một ví dụ hay trong đó các tương quan hành vi chỉ có thể được nhìn thấy trong mối tương quan giữa các mẫu phóng xung của hai neuron.</p>
 <p>Ngược lại, đối với các neuron IF có rò rỉ tiếp nhận tín hiệu, sự gần gũi về mặt thời gian của các xung là có liên quan. Một bộ tích phân hoàn hảo, cộng dồn đầu vào synap mà không bị rò rỉ, được minh họa cho trường hợp hai đầu vào kích thích trong Hình 5.12A. Điện thế màng tích lũy các dòng điện synap được kích hoạt bởi các xung tiền synap và do đó đếm số lượng xung tiền synap kể từ lần đặt lại điện thế màng cuối cùng. Trong trường hợp của một bộ tích phân có rò rỉ, được minh họa trong Hình 5.12B, điện thế màng suy giảm sau một sự gia tăng do các xung tiền synap gây ra, và neuron trở nên nhạy cảm với thời điểm tương đối của các xung từ các neuron tiền synap khác nhau. Một bộ tích phân có rò rỉ với hằng số thời gian nhỏ như vậy có thể được sử dụng như một bộ phát hiện trùng hợp (coincidence detector).</p>
 <p>Một neuron tạo ra một xung sau khi điện thế màng đạt đến ngưỡng, tại thời điểm đó điện thế màng phải được đặt lại (không được bao gồm trong Hình 5.12). Với các ngưỡng được biểu thị bằng các đường nét đứt trong Hình 5.12, cả hai neuron, bộ tích phân và bộ phát hiện trùng hợp, sẽ phóng xung cùng một lúc. Tuy nhiên, lý do cho sự phóng xung sẽ rất khác nhau trong hai trường hợp. Trong trường hợp đầu tiên, trường hợp của một bộ tích phân hoàn hảo, neuron phóng xung vì bốn xung tiền synap đã xảy ra kể từ lần phóng xung cuối cùng của neuron. Neuron này cũng sẽ phóng xung tại thời điểm này nếu một trong hai xung đồng thời cuối cùng xảy ra vào một thời điểm sớm hơn. Ngược lại, xung của bộ tích phân có rò rỉ chỉ xảy ra do sự xuất hiện của hai xung tiền synap đồng thời. Với ngưỡng phóng xung cao hơn, lớn hơn tác động của tổng hai EPSP đồng thời, cũng có thể sử dụng một neuron tích phân có rò rỉ như vậy để phát hiện sự trùng hợp của</p>
-<h3>A. Đường bao kích thích</h3>
-<h3>B. Tốc độ của từng chuỗi xung riêng lẻ</h3>
+
+
 <figure class="bookfig"><img src="img/img_p134_1.webp" alt="" loading="lazy"></figure>
-<p>50</p>
-<h3>Tốc độ phóng xung [Hz]</h3>
-<p>0</p>
-<p>50</p>
-<p>0</p>
-<h3>C. Tốc độ kích hoạt theo xung</h3>
-<h3>Tốc độ phóng xung tương đối [Hz]</h3>
-<p>50</p>
-<p>40</p>
-<p>30</p>
-<p>0 1 2 9 8 7 6 5 4 3 20</p>
-<h3>Thời gian [s]</h3>
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.11 Một ví dụ về đáp ứng của một số neuron trong vỏ não thính giác sơ cấp không cho thấy các biến thiên đáng kể để đáp ứng với sự khởi phát của một âm 4 kHz có đường bao biên độ được hiển thị trong (A). (B) Tốc độ phóng xung trung bình trong các khoảng 5 ms của hai neuron khác nhau. (C) Tốc độ trung bình kích hoạt theo xung biểu thị một số tương quan giữa sự phóng xung của hai neuron có tương quan đáng kể với việc trình bày kích thích [từ DeCharms và Merzenich, Science 381: 610–13 (1996)].</p>
 <p>nhiều hơn hai xung. Cửa sổ thời gian trùng hợp phụ thuộc vào hằng số suy giảm và diễn biến theo thời gian của các EPSP. Do đó, sự gần gũi về mặt thời gian của các xung có thể tạo ra sự khác biệt trong quá trình xử lý thông tin của não bộ.</p>
-<h3>A. Bộ tích phân hoàn hảo B. Bộ phát hiện trùng hợp</h3>
-<p>v(t) v(t) t t Chuỗi xung</p>
+
+
 <p>Hình 5.12 Minh họa sơ đồ của (A) một bộ tích phân hoàn hảo và (B) một bộ tích phân có rò rỉ có thể được sử dụng làm bộ phát hiện trùng hợp. Trong ví dụ này, điện thế màng v(t) tích hợp các xung dòng điện ngắn của hai chuỗi xung được hiển thị ở phía dưới.</p>
 <p>5.4.2 Thời điểm phóng xung chính xác đến mức nào?</p>
 <p>Một niềm tin phổ biến là việc phóng xung thần kinh không đáng tin cậy lắm, và có rất nhiều biến thiên trong các đáp ứng thần kinh. Một minh họa khác về sự biến thiên thời điểm phóng xung, từ các thí nghiệm của Buraˇcas và các đồng nghiệp, được hiển thị trong Hình 5.13 đối với các đáp ứng của một tế bào trong vùng thái dương giữa (MT) vốn đáp ứng với chuyển động của các kích thích thị giác. Đồ thị trên cùng của Hình 5.13A cho thấy đáp ứng của neuron qua nhiều lần thử đối với một kích thích có vận tốc không đổi, như được biểu thị ở phía dưới. Đồ thị ở giữa cho thấy giá trị trung bình qua các lần thử. Dữ liệu cho thấy một đáp ứng thần kinh ban đầu đáng tin cậy. Sau đáp ứng ban đầu này, neuron vẫn phóng xung nhanh chóng; tuy nhiên, thời điểm của các xung này khác nhau trong mỗi lần thử. Một số người tìm kiếm mã thần kinh trong mẫu phóng xung của các neuron đáp ứng với một mẫu không đổi. Dữ liệu trong Hình 5.13A chỉ ra rằng có thể không có nhiều thông tin trong mẫu phóng xung tiếp diễn của neuron do sự biến thiên to lớn.</p>
-<h3>A. Kích thích không đổi B. Kích thích thay đổi nhanh</h3>
+
 <figure class="bookfig"><img src="img/img_p135_1.webp" alt="" loading="lazy"></figure>
-<h3>Lần thử</h3>
-<h3>Xung</h3>
-<p>s</p>
-<p>100</p>
-<p>0</p>
-<p>Kích thích</p>
-<p>0.5 s</p>
-<h3>Thời gian Thời gian</h3>
+
+
+
+
+
+
+
+
 <p>Hình 5.13 Các chuỗi xung (trên cùng) và đáp ứng trung bình qua các lần thử (ở giữa) của một neuron MT đối với một kích thích thị giác có vận tốc không đổi (A) hoặc vận tốc thay đổi (B) như được biểu thị ở đồ thị dưới cùng [phỏng theo Buraˇcas và cs., Neuron 20: 959–69 (1998)].</p>
 <p>Những dữ liệu như trong Hình 5.13A dẫn đến ấn tượng rằng thời điểm phóng xung của neuron rất biến thiên và không chính xác. Tuy nhiên, điều này phải được xem xét trong mối liên hệ với tình huống thực nghiệm. Hình 5.13B cho thấy đáp ứng của cùng một neuron đối với một kích thích biến thiên nhanh. Đáp ứng của neuron bám theo các biến thiên trong kích thích một cách nhanh chóng với rất ít sự rung giật (jitter). Mỗi neuron không phải lúc nào cũng đáp ứng bằng một xung đối với vận tốc thay đổi của kích thích, và một số xung vẫn xảy ra xen giữa các thay đổi kích thích. Tuy nhiên, phần lớn các xung bám theo kích thích đang thay đổi một cách nhanh chóng. Do đó, các sự kiện cảm giác có thể gây ra một chuỗi hoạt động thần kinh nhanh chóng xuyên qua một mạng lưới neuron, và đến lượt nó có thể dẫn đến việc huy động nhanh chóng các neuron dọc theo các con đường xử lý. Nói cách khác, các quần thể neuron có thể truyền tải thông tin một cách nhanh chóng trong một mạng thần kinh.</p>
-<p>t</p>
+
 <p>Hình 5.14 Trung bình theo thời gian của một chuỗi xung đơn lẻ với một cửa sổ thời gian ∆T phải lớn so với khoảng cách trung bình giữa các xung.</p>
 <p>5.5 Động lực học quần thể: mô hình hóa hành vi trung bình của các neuron</p>
 <p>Việc mô phỏng các mạng lưới gồm nhiều nghìn neuron phóng xung đã trở nên khả thi trên các hệ thống máy tính gần đây. Tuy nhiên, ngay cả với sức mạnh ngày càng tăng của máy tính kỹ thuật số, chúng ta cũng khó có thể mô phỏng các hệ thống thần kinh với các neuron phóng xung ở quy mô của các đơn vị chức năng trong não, chưa nói đến các mô hình ở quy mô tương đương với hệ thần kinh trung ương. Hơn nữa, như đã thảo luận trong Chương 1, mục tiêu của chúng ta không hẳn là tái tạo bộ não trong mọi chi tiết của nó, mà là rút ra các nguyên lý về tổ chức và chức năng của nó. Do đó, nhiều mô hình trong khoa học thần kinh tính toán, đặc biệt là ở cấp độ nhận thức, dựa trên các mô tả không tính đến từng xung riêng lẻ của các neuron, mà thay vào đó mô tả hoạt động trung bình của các neuron hoặc các quần thể thần kinh.</p>
@@ -416,8 +415,8 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <h3>N</h3>
 <p>i=1 mà chúng ta sẽ sử dụng sau này để suy diễn các công thức cho động lực học quần thể.</p>
 <p>Khó có thể xác minh phỏng đoán này một cách trực tiếp bằng thực nghiệm, vì điều này đòi hỏi phải ghi đồng thời nhiều nghìn neuron. Việc ghi bằng nhiều điện cực phần lớn vượt quá khả năng thực nghiệm hiện tại, và việc chụp ảnh não hiện nay lấy trung bình trên quá nhiều neuron nên không thể xác minh phỏng đoán của chúng ta. Các điện thế trường cục bộ (local field potentials) có thể tiến gần nhất đến các bản ghi quần thể như vậy, khi các quần thể được định vị về mặt không gian. Tuy nhiên, phỏng đoán này được hỗ trợ gián tiếp bởi một số sự kiện thực nghiệm đã biết, chẳng hạn như sự tồn tại của các cột vỏ não</p>
-<h3>Nhóm cục bộ</h3>
-<p>t</p>
+
+
 <p>Hình 5.15 Nhóm hoặc quần thể neuron cục bộ có các đặc tính đáp ứng tương tự nhau. Giá trị trung bình của nhóm được định nghĩa là tốc độ phóng xung trung bình trên các neuron trong nhóm trong một cửa sổ thời gian tương đối nhỏ [phỏng theo W. Gerstner, trong Pulsed neural networks, Maass và Bishop (chủ biên), MIT Press (1998)].</p>
 <p>nơi tìm thấy các neuron có đáp ứng rất giống nhau. Phần còn lại của chương này dành để giới thiệu các mô hình động lực học cho các quần thể như vậy.</p>
 <p>5.5.2 Động lực học quần thể cho đầu vào biến thiên chậm</p>
@@ -444,32 +443,32 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>−∞</p>
 <p>Động lực học này là chính xác trong giới hạn của một nhóm neuron vô hạn, và phương trình có thể được giải cho các mật độ xác suất cụ thể, Pv(t|tf), được suy ra từ các mô hình nhiễu. Có thể sử dụng trực tiếp các mô tả như vậy trong các mô phỏng, mặc dù nó đòi hỏi việc tính toán các tổng lớn, vốn rất tốn kém về mặt tính toán. Do đó, vẫn cần thiết phải suy diễn các phép xấp xỉ của động lực học quần thể ở dạng vi phân, và việc suy diễn từ các phương trình tích phân cho phép chỉ rõ chính xác các giả định phải được thực hiện. Wulfram Gerstner đã thảo luận vấn đề này rất chi tiết (xem ‘Đọc thêm’). Ông đã chỉ ra rằng, trong giới hạn đoạn nhiệt (adiabatic limit), trong đó tập hợp tế bào chỉ đáp ứng chậm với các đầu vào biến thiên chậm mà không gây ra các hiện tượng tập thể cụ thể của các neuron trong tập hợp tế bào (chẳng hạn như đồng bộ hóa hoặc khóa pha), động lực học quần thể có thể được xấp xỉ bằng các phương trình vi phân dưới dạng phương trình 5.49 với một hàm kích hoạt có dạng g(x) = 1 tref −τ log(1 − 1 τx), (5.55) trong đó tref là thời gian trơ tuyệt đối. Kết quả này cho chúng ta biết rằng hàm kích hoạt trung bình của quần thể tương tự như hàm kích hoạt của một neuron IF đơn lẻ (so sánh với phương trình 5.11), mặc dù chỉ trong giới hạn đoạn nhiệt. Hàm kích hoạt này, phương trình 5.55, được vẽ trong Hình 5.16A với thời gian trơ tuyệt đối là tref = 1 ms và hằng số thời gian là τ = 5 ms.</p>
 <p>Một số hàm kích hoạt của các neuron đơn lẻ đã được đo bằng điện sinh lý học cho thấy các đặc tính đáp ứng tương tự. Một ví dụ về hàm kích hoạt được đo từ một tế bào tháp vùng hồi hải mã được hiển thị trong Hình 5.16B. Hình này cho thấy tốc độ phóng xung tức thời (tần số phóng điện) của một neuron như vậy để đáp ứng với một kích thích dòng điện hình chữ nhật dài 1.5 s, với các biên độ khác nhau được đo bằng nanoampe (nA). Tốc độ phóng xung tức thời được suy ra từ nghịch đảo của khoảng cách giữa các xung đầu tiên. Neuron nhanh chóng thích nghi với kích thích (không được hiển thị trong hình) nên sự phóng xung tức thời dựa trên các xung tiếp theo sẽ nhỏ hơn nhiều. Hãy nhớ rằng chúng ta đang so sánh hai định nghĩa khác nhau về hàm kích hoạt trong Hình 5.16, một đáp ứng quần thể trong Hình 5.16A với một đáp ứng neuron đơn lẻ được lấy trung bình trong Hình 5.16B. Sự tương đồng về hình dạng có thể là kết quả của cách thức cụ thể mà các phép đo được thực hiện. Các hàm kích hoạt thường được đo trong các thí nghiệm với các neuron cô lập, điều này có thể giải thích sự tương đồng của đáp ứng này với đáp ứng trung bình của một quần thể đối với các đầu vào biến thiên chậm. Các phép đo thực nghiệm như vậy bỏ qua các tương tác khả dĩ in vivo vốn có thể làm thay đổi đáng kể hàm khuếch đại hiệu dụng. Điều quan trọng là phải ghi nhớ các cách diễn giải khác nhau của các hàm kích hoạt được sử dụng trong các mô hình sau đây. Thường xuyên nhất, chúng ta sẽ xem xét các mô hình quần thể với các đầu vào biến thiên chậm.</p>
-<p>Trong mục này, chúng ta đã mô tả dòng tư duy để suy diễn các mô hình quần thể từ việc lấy trung bình trên các quần thể. Mặc dù các lập luận từ dưới lên (bottom-up) này có tầm quan trọng lớn neuron tháp giá trị trung bình trong giới hạn đoạn nhiệt</p>
-<h3>Tần số phóng điện [Hz]</h3>
-<p>0.7</p>
-<p>0.6</p>
-<h3>Kích hoạt</h3>
-<p>200</p>
-<p>0.5</p>
-<p>0.4</p>
-<p>0.3</p>
-<p>100</p>
-<p>0.2</p>
-<p>0.1</p>
-<h2>0 0.5 1 1.5 2 2.5 3 0</h2>
-<p>0.5 1.0 1.5 2.0 2.5 Dòng điện [nA]</p>
-<h3>Đầu vào</h3>
+<p>Trong mục này, chúng ta đã mô tả dòng tư duy để suy diễn các mô hình quần thể từ việc lấy trung bình trên các quần thể. Mặc dù các lập luận từ dưới lên (bottom-up) này có tầm quan trọng lớn</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.16 (A) Hàm kích hoạt của phương trình 5.55 có thể được sử dụng để xấp xỉ động lực học của một đáp ứng quần thể đối với các đầu vào biến thiên chậm (giới hạn đoạn nhiệt). (B) Các ví dụ về hàm kích hoạt sinh lý từ một tế bào tháp hồi hải mã. Tần số phóng điện dựa trên nghịch đảo của khoảng cách giữa các xung đầu tiên sau khi tế bào bắt đầu đáp ứng với các xung dòng điện hình chữ nhật có cường độ khác nhau [vẽ lại từ Lanthorn, Storm, và Anderson, Experimental Brain Research 53: 431–43 (1984)].</p>
 <p>và đã dẫn đến nhiều tiến bộ trong lĩnh vực này, nhưng rõ ràng là nhiều phép xấp xỉ và giả định phải được thực hiện để cho phép các xử lý giải tích đối với các hệ thống như vậy. Tuy nhiên, chúng ta không nên quên rằng nhiều nghiên cứu mô phỏng đã chỉ ra rằng các phát hiện của mô hình quần thể có thể được tái tạo bằng các mô hình neuron phóng xung. Hơn nữa, nhiều ví dụ trong phần còn lại của cuốn sách này chứng minh rằng các mô hình quần thể, hoặc mô hình tốc độ, có thể nắm bắt được dữ liệu hành vi và các đặc điểm của quá trình xử lý thần kinh trong não. Động lực từ trên xuống (top-down) của các mô hình như vậy — khả năng của các mô hình trong việc nắm bắt một loạt các dữ liệu thần kinh — cũng nên được tính đến cho các mô hình như vậy.</p>
 <p>5.5.4 Đáp ứng nhanh của các quần thể</p>
 <p>Chúng ta đã nhấn mạnh nhiều lần rằng động lực học quần thể của phương trình 5.49 chỉ nên đúng đối với các đầu vào biến thiên chậm, và thực tế có thể sụp đổ trong một số hoàn cảnh. Để minh họa điều này, chúng ta xem xét một nhóm các neuron IF tương đương nhau, tất cả đều có cùng hằng số thời gian τm = 10 ms, và tất cả đều nhận cùng một đầu vào có nhiễu Iext = ¯Iext + η với η = N(0, 1). Một mô phỏng của ‘mạng lưới’ gồm các neuron mô hình độc lập như vậy (không có kết nối giữa các neuron) được hiển thị trong Hình 5.17. Trong mô phỏng này, chúng ta đã chuyển đầu vào bên ngoài, tại thời điểm t = 100 ms, từ độ lớn thấp R¯Iext = 11 mV sang độ lớn cao hơn R¯Iext = 16 mV. Số lượng xung bám theo bước nhảy trong đầu vào gần như tức thời. Lý do cho điều này là tại mỗi thời điểm đều có một tập hợp con các neuron nằm gần ngưỡng. Những neuron này có thể đáp ứng nhanh chóng với đầu vào, và các neuron khác có thời gian để theo sau nhanh chóng. Tốc độ quần thể được tính bằng động lực học quần thể trong phương trình 5.49 chỉ bám theo sự thay đổi đầu vào này một cách chậm chạp khi hằng số thời gian được đặt thành τ = τm. Mô phỏng chứng minh rằng các hằng số thời gian rất ngắn, ngắn hơn nhiều so với các hằng số thời gian màng điển hình, phải được xem xét khi sử dụng mô hình này để xấp xỉ động lực học của các đáp ứng quần thể đối với các đầu vào biến thiên nhanh.</p>
-<h3>Tốc độ xung quần thể trung bình từ các neuron IF</h3>
-<h3>Tốc độ quần thể</h3>
-<p>0.1</p>
-<h3>Động lực học quần thể (phương trình 3.37)</h3>
-<p>0.05</p>
-<p>0 50 100 150 200 0</p>
-<h3>Thời gian [ms]</h3>
+
+
+
+
+
+
+
 <p>Hình 5.17 Mô phỏng một quần thể gồm 1000 neuron tích phân-và-phóng xung độc lập với hằng số thời gian màng τm = 10 ms và ngưỡng θ = 10 mV. Mỗi neuron nhận một đầu vào có nhiễu trắng xung quanh giá trị trung bình R¯Iext. Giá trị trung bình này được chuyển từ R¯Iext = 11 mV sang R¯Iext = 16 mV tại t = 100 ms. Số lượng xung của quần thể gần như tức thời bám theo bước nhảy này trong đầu vào, trong khi tốc độ quần thể trung bình, được tính từ phương trình 5.49 với một hàm kích hoạt tuyến tính, chỉ bám theo sự thay đổi đầu vào này một cách chậm chạp khi hằng số thời gian được đặt thành τ = τm.</p>
 <p>Chúng ta đã sử dụng nhiễu trong các mô hình neuron phóng xung trong khi loại bỏ hoàn toàn nhiễu khỏi mô hình cho giá trị trung bình quần thể. Lý do cho điều này là nhiễu là thiết yếu cho lập luận với các neuron phóng xung. Chúng ta đã không đưa nhiễu vào động lực học quần thể để phác thảo đáp ứng trung bình của nút. Việc thêm nhiễu đưa vào các thăng giáng trong đường cong này khiến nó có vẻ giống với các thăng giáng trong giá trị trung bình của các nút phóng xung. Tuy nhiên, việc phân tích đáp ứng trung bình chắc chắn sẽ làm lộ ra sự khác biệt. Việc thêm nhiễu vào nút quần thể chỉ để làm cho nó trông thực tế hơn sẽ chỉ làm lu mờ lập luận chung. Ngược lại, nhiễu trong một quần thể các neuron phóng xung có thể rất thiết yếu cho việc xử lý thông tin trong não.</p>
 <p>Mặc dù mô phỏng chứng minh rằng mô hình quần thể đơn giản nhất không mô tả được sự khởi phát nhanh của các đáp ứng thần kinh trong các quần thể neuron phóng xung, chúng ta cũng nên nhấn mạnh rằng sự gia tăng tiệm cận của đáp ứng quần thể được nắm bắt tốt bởi nút quần thể. Đối với nhiều mô hình trong khoa học thần kinh nhận thức, chính thực tế này được mô hình hóa và do đó đủ cho nhiều lời giải thích về các quá trình ở cấp độ hệ thống. Ngoài ra, các đáp ứng nhanh hơn có thể được mô hình hóa bằng các hằng số thời gian τ phụ thuộc đầu vào hoặc bằng đầu vào phụ thuộc tường minh vào các thăng giáng trong đầu vào, ví dụ như được nắm bắt bởi phân tích trường trung bình của Brunel và Wang.</p>
@@ -511,27 +510,27 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Đây là một ví dụ về ức chế chia (divisive inhibition), mô hình hóa các tác động của ức chế rẽ nhánh như đã đề cập trong Chương 4. Các synap ức chế trên thân tế bào thường có các tác động rẽ nhánh như vậy (xem Hình 5.18A), trong khi các synap ức chế ở các phần xa của sợi nhánh được mô tả tốt hơn bằng ức chế trừ (subtractive inhibition). Có khả năng các synap ở khoảng giữa có các tác động nội suy giữa hai thái cực này.</p>
 <p>5.6.3 Các nguồn khác của tác động điều biến giữa các đầu vào synap</p>
 <p>Sự tương tác giữa các synap có thể bắt nguồn từ nhiều nguồn khác nhau trong các neuron sinh học. Một nguồn hiển nhiên là các synap phụ thuộc điện thế nằm gần nhau về mặt vật lý như được minh họa trong Hình 5.18B. Một ví dụ điển hình là các thụ thể NMDA vốn bị chặn đối với các điện thế màng thấp. Nếu điện thế màng được nâng lên bởi</p>
-<p>D.</p>
-<p>Liên kết khung xương tế bào E.</p>
-<h3>Kênh ion biến hướng (chất truyền tin thứ hai)</h3>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+ +</p>
-<p>+ +</p>
-<p>+ +</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
-<p>+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Hình 5.18 Một số nguồn gây ra các tác động phi tuyến (điều biến) giữa các synap được mô hình hóa bởi các nút sigma–pi. (A) Ức chế rẽ nhánh (chia), thường được ghi nhận là tác động của các synap ức chế trên thân tế bào. (B) Tác động của các synap kích thích đóng mở theo điện thế được kích hoạt đồng thời nằm gần nhau về mặt vật lý (các cụm synap) có thể lớn hơn tổng tác động của từng synap riêng lẻ. Ví dụ là các cụm synap loại AMPA và NMDA. (C) Một số đầu tận cùng synap vỏ não có các thụ thể acetylcholine nicotinic (ACh). Sự giải phóng ACh của các sợi hướng tâm cholinergic do đó có thể tạo ra dòng chảy ra lớn hơn của chất dẫn truyền thần kinh và qua đó làm tăng các EPSP trong neuron hậu synap của đầu tận cùng synap này. D. Các thụ thể biến hướng (metabotropic) có thể kích hoạt các chất truyền tin nội bào có thể ảnh hưởng đến độ khuếch đại của các kênh ion. (E) Các kênh ion có thể được liên kết với khung xương tế bào bên dưới bằng các protein tiếp hợp và do đó có thể ảnh hưởng đến các kênh ion khác thông qua liên kết này.</p>
 <p>một EPSP từ một synap không phải NMDA khác ở vùng lân cận, thì có khả năng sự phong tỏa được gỡ bỏ sao cho tác động kết hợp của một synap không phải NMDA cùng với synap NMDA lớn hơn nhiều so với tổng sự kích hoạt thông qua từng synap riêng lẻ. Sự gần gũi về mặt vật lý là cần thiết vì EPSP trong một sợi nhánh thụ động suy giảm theo khoảng cách, nên các tác động phi tuyến là lớn nhất đối với các synap gần nhau. Các tác động phi tuyến cũng có thể đạt đến khoảng cách lớn hơn giữa các synap với các sợi nhánh chủ động cục bộ có thể kích hoạt các sợi nhánh ở xa hơn thông qua sự lan truyền xung chủ động.</p>
 <p>Các ví dụ về ảnh hưởng trực tiếp của các sợi hướng tâm cụ thể lên sự giải phóng chất dẫn truyền thần kinh bởi các đầu tận cùng tiền synap cũng đã được biết đến. Điều này được minh họa sơ đồ trong Hình 5.18C. Một ví dụ là các sợi hướng tâm cholinergic phát ra acetylcholine (ACh). Chất này có thể gắn vào các thụ thể ACh tại một đầu tận cùng tiền synap làm mở các kênh canxi. Lượng canxi dư thừa trong đầu tận cùng tiền synap sau đó kích hoạt sự giải phóng tăng cường các chất dẫn truyền thần kinh bởi một điện thế hoạt động tiền synap. Đây là một ví dụ về sự điều biến của một synap hướng ion (ionotropic). Một sự điều biến khuếch tán hơn có thể đạt được với các thụ thể biến hướng (metabotropic) (xem Hình 5.18D). Các thụ thể như vậy khởi phát các phản ứng hóa học nội bào dẫn đến các chất truyền tin thứ hai có thể ảnh hưởng đến hiệu quả hoặc độ khuếch đại của các kênh ion khác nhau. Một sự liên kết trực tiếp hơn giữa các kênh ion có thể thực hiện được thông qua các protein tiếp hợp liên kết các kênh ion với khung xương tế bào bên dưới trong một neuron (Hình 5.18E). Cần nhiều nghiên cứu hơn để hiểu tất cả các chi tiết của các cơ chế như vậy. Ở đây chúng ta chủ yếu quan tâm đến tiềm năng nguyên lý của các tác động điều biến như vậy giữa các hoạt động của neuron tiền synap, và chúng ta sẽ sử dụng các cơ chế như vậy trong một số mô hình được thảo luận trong các chương sau.</p></div>
