@@ -77,14 +77,14 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <h3>X</h3>
 <p>(a ∗b)ij = aikbkj. (3.6) k</p>
 <p>Do đó, phép nhân ma trận chỉ được định nghĩa khi nhân hai ma trận a và b mà số cột của ma trận a bằng số hàng của ma trận b. Ví dụ, đối với hai ma trận vuông có hai hàng và hai cột, tích của chúng được cho bởi</p>
-<p> a11b11 + a12b21 a11b12 + a12b22 a21b11 + a22b21 a21b12 + a22b22</p>
-<p> a ∗b = (3.7)</p>
+<p> a11b11 + a12b21 a11b12 + a12b22 a21b11 + a22b21 a21b12 + a22b22</p>
+<p> a ∗b = (3.7)</p>
 <p>Một quy tắc tiện lợi cho phép nhân ma trận được minh họa trong Hình 3.1. Mỗi thành phần trong ma trận kết quả được tính từ tổng của hai số hạng nhân. Quy tắc nhân hai ma trận tuy hơi dài dòng nhưng rất thẳng thắn và có thể dễ dàng cài đặt trên máy tính. Khi sử dụng mảng numpy, phép nhân ma trận được chỉ định bằng ký hiệu ‘@’ thay vì ký hiệu ‘*’. Ký hiệu ‘*’ dùng để chỉ phép nhân theo từng thành phần đối với các mảng có cùng kích thước.</p>
 <p>a 11 b11 a 12 b21 + a 11 b12 a 12 b22 + a 11 a 12 b11 b12 = a 21 b11 a 21 b21 + a 21 b12 a 22 b22 + a 22 a 21 b22 b21</p>
 <p>Hình 3.1 Minh họa phép nhân ma trận. Mỗi phần tử trong ma trận kết quả bao gồm các số hạng được lấy từ hàng tương ứng của ma trận thứ nhất và cột tương ứng của ma trận thứ hai. Do đó, trong ví dụ này, chúng ta tính phần tử được tô sáng từ các thành phần của hàng thứ nhất của ma trận thứ nhất và cột thứ hai của ma trận thứ hai. Từ hàng và cột này, chúng ta cộng tất cả các số hạng bao gồm phép nhân theo từng phần tử của các thành phần đó.</p>
 <p>Một định nghĩa hữu ích khác là chuyển vị của ma trận. Trong ký hiệu toán học, thường có một dấu phẩy (′) hoặc một chỉ số trên (t) gắn vào ma trận. Trong Python, phép toán này được áp dụng bằng cách gắn toán tử ‘.T’ vào ma trận. Lấy chuyển vị của một ma trận có nghĩa là ma trận được xoay 90 độ; hàng thứ nhất trở thành cột thứ nhất, hàng thứ hai trở thành cột thứ hai, v.v. Ví dụ, chuyển vị của ví dụ trong 3.3 là</p>
-<p></p>
-<p></p>
+<p></p>
+<p></p>
 <p>41 7 13 12 45 9 a′ = (3.8)</p>
 <p>Phép chuyển vị của một vector biến đổi một vector cột thành một vector hàng và ngược lại.</p>
 <p>Như đã đề cập, ma trận được phát minh để đơn giản hóa ký hiệu cho các hệ phương trình đại số ghép cặp. Chẳng hạn, hãy xét hệ ba phương trình</p>
@@ -163,18 +163,18 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>Trước tiên, chúng ta so sánh nghiệm Euler xEuler với nghiệm giải tích xAna. Nghiệm Euler với bước thời gian ∆t = 0.1 được hiển thị trong Hình 3.3A dưới dạng đường cong màu đỏ, trong khi nghiệm giải tích được hiển thị bằng màu xanh lam. Mặc dù cả hai đường cong đều thể hiện hành vi hàm mũ, nghiệm Euler ngày càng lệch khỏi nghiệm giải tích của hệ liên tục. Tại thời điểm này, điều tốt nên nhớ là nghiệm liên tục sẽ được khôi phục khi ∆t →0. Hình 3.3B cho thấy sai số tương đối (xAna − xEuler)/xAna đối với hai mức ∆t khác nhau. Đúng như kỳ vọng, sai số nhỏ dần khi kích thước bước giảm xuống.</p>
 <p>A. B. C.</p>
 <p>1e 8 (xAna-xODEint)/xAna (xAna-xEuler)/xAna</p>
-<p>0</p>
-<p>15</p>
+
+
 <p>0.10 xEuler, xAna</p>
-<p>10</p>
-<p>2</p>
-<p>0.05</p>
-<p>5</p>
-<p>4</p>
-<p>0.00</p>
+
+
+
+
+
+
 <p>0 2 t</p>
 <p>0 2 t t</p>
-<p>0 2</p>
+
 <p>Hình 3.3 (A) Nghiệm giải tích (đường cong màu xanh lam) và nghiệm Euler (∆t = 0.1, đường nét đứt màu đỏ) với τ = 1 cho bài toán giá trị ban đầu trong phương trình 3.33 (B) Hiệu số tương đối giữa nghiệm giải tích và nghiệm Euler với ∆t = 0.1 (đường cong màu đỏ) và ∆t = 0.01 (đường cong màu xanh lam) (C) Sai số tương đối giữa nghiệm giải tích và nghiệm số với cài đặt LSODA trong odeint.</p>
 <p>Chúng ta sẽ sử dụng phương trình vi phân cơ bản của hàm mũ nhiều lần trong cuốn sách này, đặc biệt là ở dạng có số mũ âm. Ví dụ, hãy xét một tín hiệu đầu vào với các sự kiện rời rạc, như một chuỗi xung (spike train),</p>
 <h3>X</h3>
@@ -185,17 +185,17 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>τ dx dt = −x + X(t) (3.38) thường được gọi là bộ tích phân rò rỉ (leaky integrator). Bộ tích phân này có thể được cài đặt bằng chương trình sau.</p>
 <p>Programs/LeakyIntegrator.py 1 import numpy as np 2 import m a t p l o t l i b . pyplot as p l t 3 4 tmax =10; dt =1; tau =2 5 X = np . zeros ( tmax∗i n t ( 1 / dt ) ) ; 6 a=np . a r r a y ( [ 1 , 3 , 8 ] ) / dt ; X[ a . astype ( i n t )]=1 7 8 x = np . a r r a y ( [ 0 ] ) ; 9 f o r t in range (0 , tmax∗i n t ( 1 / dt ) ) : 10 x = np . append ( x , x [ t ]+ dt ∗( −1/ tau ∗x [ t ])+X[ t ] ) 11 12 p l t . p l o t ( x ) ; 13 p l t . x l a b e l ( ’ t in u n i t s of dt ’ ) ; p l t . y l a b e l ( ’x ( t ) ’ ) 14 p l t . s a v e f i g ( ’ l i 1 . pdf ’ )</p>
 <p>Đây một lần nữa là một cài đặt của phương pháp Euler. Lưu ý rằng lượng suy giảm phụ thuộc vào tỷ lệ tau/dt ngoại trừ số hạng X(t) vì số hạng này được tạo thành từ các hàm delta. Bản chất của hàm delta là nó có giá trị bằng 1 trong khoảng thời gian nhỏ nhất, bất kể khoảng thời gian này nhỏ đến mức nào. Các nghiệm với hai bước thời gian khác nhau được hiển thị trong Hình 3.4.</p>
-<h2>0 50 100</h2>
+
 <p>1.0 x(t)</p>
-<p>0.5</p>
-<p>0.0</p>
+
+
 <p>0 5 10 t tính theo đơn vị dt</p>
 <p>Hình 3.4 Ví dụ về một bộ tích phân rò rỉ với các đầu vào delta tại ba thời điểm với dt=1 (đường cong và thang đo màu xanh lam) và dt=0.1 (đường cong và thang đo màu đỏ).</p>
 <p>Một lưu ý nhanh về hiệu quả của chương trình. Tất nhiên tốt nhất là sử dụng các nghiệm giải tích khi chúng tồn tại. Chẳng hạn, trong bộ tích phân rò rỉ, chúng ta có thể chỉ cần sử dụng nghiệm giải tích giữa các thời điểm phát xung, và đặt lại giá trị x tại các thời điểm phát xung. Điều này thường làm tăng tốc độ và độ chính xác của mô phỏng. Chúng ta hầu hết sẽ không sử dụng những kỹ thuật nâng cao như vậy trong các mô phỏng của mình vì chúng ta muốn tập trung vào các nguyên lý đằng sau các mô phỏng chứ ít tập trung vào các thủ thuật số chính xác.</p>
 <p>3.4.4 Các phương pháp bậc cao hơn</p>
 <p>Trong phương pháp Euler vừa phác thảo, chúng ta đã tính đến đạo hàm bậc nhất của hàm f (độ dốc của hàm) và sử dụng nó để ngoại suy tuyến tính giá trị của x ở bước thời gian tiếp theo t + ∆t. Điều này dẫn đến sai số tích phân nếu hàm không tuyến tính giữa các điểm tích phân. Chúng ta có thể cải thiện độ chính xác của phép xấp xỉ theo nhiều cách. Một cách là tính đến độ cong thông qua đạo hàm bậc hai hoặc bậc cao hơn. Chúng ta có thể hình thức hóa điều này bằng cách xét khai triển Taylor của hàm xung quanh thời điểm mà chúng ta muốn ước lượng giá trị. Khai triển Taylor được cho bởi</p>
-<p>2(∆t)2 d2x dt2 + O x(t + ∆t) = x(t) + ∆tdx dt + 1 (∆t)3</p>
-<p>  , (3.39) trong đó số hạng cuối cùng đại diện cho tất cả các số hạng bậc cao hơn khả dĩ. Phương trình với hai số hạng đầu tiên chính là phương pháp Euler (phương trình 3.32) vì đạo hàm được cho bởi f(x, t) như được phát biểu bởi phương trình 3.26. Nếu chúng ta xét số hạng bậc tiếp theo trong khai triển Taylor cho ví dụ của mình, ta thu được phép xấp xỉ x(t + ∆t) = x(t) + (1 −x + t)∆t + 1</p>
+<p>2(∆t)2 d2x dt2 + O x(t + ∆t) = x(t) + ∆tdx dt + 1 (∆t)3</p>
+<p> , (3.39) trong đó số hạng cuối cùng đại diện cho tất cả các số hạng bậc cao hơn khả dĩ. Phương trình với hai số hạng đầu tiên chính là phương pháp Euler (phương trình 3.32) vì đạo hàm được cho bởi f(x, t) như được phát biểu bởi phương trình 3.26. Nếu chúng ta xét số hạng bậc tiếp theo trong khai triển Taylor cho ví dụ của mình, ta thu được phép xấp xỉ x(t + ∆t) = x(t) + (1 −x + t)∆t + 1</p>
 <p>2(1 −x)(∆t)2, (3.40) biểu thức này cộng thêm một số hạng tỷ lệ với (∆t)2 vào biểu thức trước đó. Hiệu số tương đối bậc hai giữa nghiệm bậc hai và nghiệm chính xác cũng được hiển thị trong Hình 3.3B dưới dạng đường cong màu xanh lục. Mặc dù phương pháp này tốt hơn một chút cho ví dụ này ở các thời gian ngoại suy trung gian, sai số lại tăng lên đối với các thời gian lớn.</p>
 <p>Nếu sử dụng các số hạng bậc cao hơn, chúng ta có thể cải thiện hơn nữa phép xấp xỉ nghiệm chính xác. Phương pháp này đòi hỏi chúng ta phải biết tường minh các đạo hàm bậc cao hơn của hàm f. Trong trường hợp chúng khó tính bằng giải tích, chúng ta cũng có thể ước lượng chúng bằng số, mặc dù điều này đưa thêm vào các sai số số. Do đó, phương pháp này không được sử dụng trực tiếp mà được dùng gián tiếp theo cách sau. Nếu chúng ta chỉ sử dụng đạo hàm bậc nhất (độ dốc) của hàm tại thời điểm t, ta giả định rằng giá trị này không đổi cho các thời điểm tiếp theo. Nếu độ dốc này thay đổi (chẳng hạn, nếu hàm có độ cong) thì chúng ta sử dụng độ dốc tại một thời điểm giữa t và t + ∆t như một ước đoán tốt hơn cho độ dốc trung bình trong khoảng này. Do đó, thay vì sử dụng f(x, t) trong phương trình 3.32, chúng ta nên sử dụng f(x, t) →f(˜x, t + α∆t), (3.41) trong đó α là một tham số. Giá trị ˜x phải là giá trị của x tại t + α∆t, tức là,</p>
 <p>˜x = x(t + α∆t), giá trị mà chúng ta không biết trước. Tuy nhiên, chúng ta có thể ước đoán giá trị này bằng phương pháp Euler bậc nhất, tức là,</p>
@@ -265,13 +265,13 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>P(thành công) = p; P(thất bại) = 1 −p trung bình: p phương sai: p(1 −p)</p>
 <p>3.5.3.4 Phân phối nhị thức</p>
 <p>Số lần thành công trong n phép thử Bernoulli với xác suất thành công p tuân theo phân phối nhị thức. Lưu ý rằng hệ số nhị thức được định nghĩa là</p>
-<p> n</p>
-<p></p>
+<p> n</p>
+<p></p>
 <p>= n! x!(n −x)! (3.52) x và được cho bởi hàm Python np.random.binomial(n, p, size)</p>
 <h3>P(x)</h3>
 <p>Hàm xác suất:</p>
-<p> n</p>
-<p> px(1 −p)n−x</p>
+<p> n</p>
+<p> px(1 −p)n−x</p>
 <h3>P(x) =</h3>
 <p>x trung bình: np phương sai: np(1 −p) x np</p>
 <p>3.5.3.5 Phân phối đa thức</p>
@@ -320,17 +320,17 @@ h1,h2,h3,.chapter-title,.tocwrap h2,.book-meta-details h1{font-family:'Be Vietna
 <p>−ln y) = (3.60) Hàm mật độ xác suất của Y là đạo hàm của hàm này,</p>
 <p>1 −√−ln y với e−1 ≤y ≤1, 0 trong trường hợp khác. (3.61) pY (y) =</p>
 <p>Các hàm mật độ xác suất của X và Y được hiển thị bên dưới.</p>
-<p>4</p>
-<p>1</p>
-<p>3</p>
-<h3>Y=e-X 2</h3>
+
+
+
+
 <p>p (x) X p (y) Y</p>
-<p>2</p>
-<p>0.5</p>
-<p>1</p>
-<p>0</p>
-<p>0</p>
-<p>0 0.5 1</p>
+
+
+
+
+
+
 <p>-0.5 0 0.5 1 1.5 y x</p>
 <p>Một hàm đặc biệt của các biến ngẫu nhiên, vốn đặc biệt được quan tâm vì nó có thể xấp xỉ nhiều quá trình trong tự nhiên, là tổng của nhiều biến ngẫu nhiên. Chẳng hạn, một tổng như vậy xuất hiện nếu chúng ta tính giá trị trung bình từ các đại lượng đo được, tức là, n X</p>
 <p>¯X = 1</p>
