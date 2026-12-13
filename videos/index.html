@@ -472,6 +472,14 @@ body {
   font-size: 0.8rem;
   color: #a1a1aa;
 }
+.btn-modal-yt {
+  color: #a1a1aa;
+  font-size: 1.1rem;
+  padding: 4px 8px;
+  margin-left: auto;
+  text-decoration: none;
+}
+.btn-modal-yt:hover { color: #ffffff; }
 .btn-close-modal {
   background: none;
   border: none;
@@ -2745,10 +2753,11 @@ body {
         <h4 id="modalVideoTitle">Video Title</h4>
         <span id="modalChannelName">Channel Name</span>
       </div>
+      <a id="modalWatchLink" href="#" target="_blank" rel="noopener" class="btn-modal-yt" title="Watch on YouTube"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       <button class="btn-close-modal" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="video-frame-wrap">
-      <iframe id="videoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="videoIframe" src="" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 </div>
@@ -2767,7 +2776,8 @@ const modalChannel = document.getElementById('modalChannelName');
 function openVideoModal(videoId, title, channel) {
   modalTitle.textContent = title;
   modalChannel.textContent = channel;
-  iframe.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&rel=0';
+  iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+  document.getElementById('modalWatchLink').href = 'https://www.youtube.com/watch?v=' + videoId;
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 }
